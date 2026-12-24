@@ -101,7 +101,7 @@ async function salva(page, file, clip) {
 // Ritagli senza barra laterale: 900 px di larghezza, a partire dal titolo o dal tasto Indietro
 const RITAGLI = {
   'pickup-dettaglio': ['pickup', 600],
-  pipeline: ['pipeline', 520],
+  pipeline: ['pipeline', 550],
   sal: ['sal', 500],
   learn: ['learn', 580],
   time: ['time', 620],
@@ -116,13 +116,9 @@ async function ritaglio(page, nome, altezza) {
     ancora = main.locator('h1').first()
     const b = await ancora.boundingBox()
     sopra = 18.5 - b.height / 2
-  } else if (nome === 'notes') {
-    ancora = main.locator('button').first()
-    sopra = 6
   } else {
     ancora = main.locator('button').first()
-    const b = await ancora.boundingBox()
-    sopra = 15.5 - b.height / 2
+    sopra = 6
   }
   await ancora.evaluate((el) => el.scrollIntoView({ block: 'start' }))
   await page.evaluate((y) => {
