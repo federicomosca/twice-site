@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "scatta": "node scatta.mjs" },
+  "dependencies": { "playwright-core": "^1.57.0" }
+}

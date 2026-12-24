@@ -1,0 +1,170 @@
+// Dati inventati delle schermate. Ogni testo è una coppia [italiano, inglese].
+
+export const OGGI = '2026-12-15'
+
+export function riempi(db, lingua) {
+  const t = (it, en) => (lingua === 'it' ? it : en)
+  const quando = (giorno, ora = '09:00:00') => `2026-${giorno}T${ora}`
+  const metti = (tabella, riga) => {
+    const k = Object.keys(riga)
+    db.run(
+      `INSERT INTO ${tabella} (${k.join(',')}) VALUES (${k.map(() => '?').join(',')})`,
+      Object.values(riga),
+    )
+  }
+
+  for (const [id, name, color] of [
+    ['nord', 'NORDCOOP', '#2f7d5d'],
+    ['blu', 'BLUFORGE', '#3d6ea8'],
+    ['int', t('INTERNO', 'INTERNAL'), '#5c6b7a'],
+    ['agri', 'AGRIVERDE', '#c46a3a'],
+  ])
+    metti('accounts', { id, name, color, created_at: quando('09-01') })
+
+  ;[
+    ['soci', 'nord', t('Portale Soci', 'Member Portal'), 1, 0, 1],
+    ['crm', 'blu', 'CRM Marketing', 1, 1, 0],
+    ['iso', 'int', t('Certificazione ISO', 'ISO Certification'), 0, 0, 0],
+    ['erp', 'agri', t('Integrazione ERP', 'ERP Integration'), 0, 0, 1],
+    ['mag', 'agri', t('Magazzino', 'Warehouse'), 0, 0, 0],
+  ].forEach(([id, account_id, name, hot, hot_sort_order, online], i) =>
+    metti('projects', {
+      id, account_id, name, hot, hot_sort_order, online,
+      created_at: quando('09-01', `09:0${i}:00`),
+    }),
+  )
+
+  // id, progetto, titolo, priorità, scadenza, fase
+  ;[
+    ['accesso', 'soci', t('Accesso con identità digitale', 'Login with digital identity'), 1, '12-18', 'collaudo'],
+    ['download', 'soci', t('Area download documenti', 'Document download area'), 2, '12-23', 'sviluppo'],
+    ['punteggio', 'crm', t('Punteggio dei contatti', 'Lead scoring'), 1, '12-17', 'sviluppo'],
+    ['consenso', 'crm', t('Consenso newsletter', 'Newsletter consent'), 2, '12-22', 'collaudo'],
+    ['ordini', 'erp', t('Sincronizzazione ordini', 'Order sync'), 2, '12-21', 'sviluppo'],
+    ['audit', 'iso', t('Preparazione audit', 'Audit preparation'), 2, '12-29', null],
+  ].forEach(([id, project_id, title, priority, scadenza, stage], i) =>
+    metti('temi', {
+      id, project_id, title, priority, stage,
+      due_at: quando(scadenza, '00:00:00'),
+      created_at: quando('11-02', `09:0${9 - i}:00`),
+      updated_at: quando('12-10', `0${9 - i}:00:00`),
+    }),
+  )
+
+  let n = 0
+  const item = (id, project_id, tema_id, title, status, extra = {}) => {
+    const creato = quando('11-05', `10:${String(n++).padStart(2, '0')}:00`)
+    metti('items', {
+      id, project_id, tema_id, title, status,
+      created_at: creato, updated_at: creato, ...extra,
+    })
+  }
+  const entro = (g) => ({ due_at: quando(g, '00:00:00') })
+
+  // Lavoro ancora aperto
+  item('token', 'soci', 'accesso', t('Gestire il token di sessione scaduto', 'Handle expired session token'), 'in_progress', entro('12-16'))
+  item('uat', 'soci', 'accesso', t('Fare il collaudo con il cliente', 'Walk through UAT with the customer'), 'todo', entro('12-17'))
+  item('pdf', 'soci', 'download', t('Anteprima PDF', 'PDF preview'), 'todo')
+  item('elenco', 'soci', 'download', t('Elencare i documenti per anno', 'List documents by year'), 'todo', entro('12-21'))
+  item('regole', 'crm', 'punteggio', t('Concordare le regole con le vendite', 'Agree scoring rules with sales'), 'in_progress', entro('12-16'))
+  item('notturno', 'crm', 'punteggio', t('Calcolo notturno del punteggio', 'Nightly score calculation'), 'todo', entro('12-17'))
+  item('testo', 'crm', 'consenso', t('Testo del consenso dal legale', 'Consent text from legal'), 'suspended')
+  item('doppi', 'erp', 'ordini', t('Ordini inviati due volte', 'Orders sent twice'), 'todo', entro('12-18'))
+  item('riprova', 'erp', 'ordini', t('Riprovare gli invii falliti', 'Retry failed sends'), 'todo')
+  item('accessi', 'iso', 'audit', t('Aggiornare l’elenco degli accessi', 'Update access list'), 'todo', entro('12-29'))
+
+  // Componenti finiti, nel Ciclo di vita
+  const pezzo = (id, progetto, tema, stage, nome, titolo = nome) =>
+    item(id, progetto, tema, titolo, 'done', {
+      stage, crm_artifact: nome, to_release: 1, end_date: quando('12-09', '17:00:00'),
+    })
+  pezzo('p1', 'erp', 'ordini', 'sviluppo', t('Servizio OrderSync', 'OrderSync service'))
+  pezzo('p2', 'crm', 'punteggio', 'sviluppo', t('Vista HotLeads', 'HotLeads view'))
+  pezzo('p3', 'crm', 'punteggio', 'sviluppo', t('Form Contatto', 'Lead main form'))
+  pezzo('p4', 'soci', 'download', 'sviluppo', t('Ruolo ArchiveReader', 'ArchiveReader role'))
+  pezzo('p5', 'crm', 'consenso', 'collaudo', 'ConsentPlugin')
+  pezzo('abbina', 'soci', 'accesso', 'collaudo', 'MemberMatchPlugin', t('Abbinare identità e anagrafica socio', 'Match identity with member record'))
+  pezzo('p7', 'soci', 'accesso', 'collaudo', 'auth-redirect.js')
+  pezzo('p8', 'erp', 'ordini', 'produzione', t('Mappa CustomerCode', 'CustomerCode map'))
+  pezzo('p9', 'soci', 'download', 'produzione', t('Tabella Documenti', 'Documents table'))
+
+  // Ore di dicembre. L'ultima voce è l'attività che il timer propone di riprendere.
+  let e = 0
+  const ore = (item_id, giorno, da, minuti) => {
+    const fine = da * 60 + minuti
+    const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}:00`
+    metti('time_entries', {
+      id: `e${e++}`, item_id,
+      started_at: quando(giorno, hm(da * 60)), ended_at: quando(giorno, hm(fine)),
+    })
+  }
+  ore('token', '12-02', 9, 240)
+  ore('abbina', '12-03', 9, 240)
+  ore('uat', '12-04', 9, 185) // Portale: 11h 05m
+  ore('notturno', '12-07', 9, 240)
+  ore('testo', '12-08', 9, 240)
+  ore('doppi', '12-09', 9, 240)
+  ore('riprova', '12-10', 9, 70) // ERP: 5h 10m
+  ore('accessi', '12-11', 9, 70) // ISO: 1h 10m
+  ore('regole', '12-14', 14, 200) // CRM: 11h 20m
+
+  // SAL di oggi
+  metti('sals', {
+    id: 'sal', day: OGGI, title: `${OGGI} SAL`,
+    created_at: quando('12-15'), updated_at: quando('12-15'),
+  })
+  ;[
+    ['soci', 1, 0, 1, '#2f7d5d', t('Collaudo con il cliente giovedì.\nPoi: correggere il token scaduto e rilasciare venerdì.', 'UAT with the customer on Thursday.\nNext: fix the expired token, then go-live on Friday.')],
+    ['crm', 1, 1, 0, '#3d6ea8', t('Regole del punteggio da confermare con le vendite.\nIn attesa del testo del consenso dal legale.', 'Scoring rules to confirm with sales.\nWaiting for the consent text from legal.')],
+    ['erp', 0, 1, 0, '#c46a3a', t('Ordini duplicati: causa trovata, correzione prevista questa settimana.', 'Duplicate orders: cause found, fix planned this week.')],
+  ].forEach(([project_id, hot, developments, uat, color, notes], sort_order) =>
+    metti('sal_entries', {
+      id: `s-${project_id}`, sal_id: 'sal', project_id, hot, developments, uat, color, notes, sort_order,
+    }),
+  )
+
+  // Note
+  const nota = (id, kind, title, body, creata, aggiornata) =>
+    metti('notes', { id, kind, title, body, created_at: creata, updated_at: aggiornata })
+  nota('oggi', 'daily', OGGI, '', quando('12-15', '08:30:00'), quando('12-15', '08:30:00'))
+  nota(
+    'query', 'knowledge',
+    t('Query utili per l’archivio soci', 'Useful queries for the member archive'),
+    [
+      t('Da usare per [Abbinare identità e anagrafica socio](twice://item/abbina).', 'To use for [Match identity with member record](twice://item/abbina).'),
+      '',
+      '```sql',
+      t('SELECT id, nome, attivo\nFROM soci\nWHERE attivo = 1\nORDER BY nome;', 'SELECT id, name, active\nFROM members\nWHERE active = 1\nORDER BY name;'),
+      '```',
+      '',
+      t('- [x] provata sui dati di test\n- [ ] chiedere un indice su **nome**', '- [x] tried on the test data\n- [ ] ask for an index on **name**'),
+    ].join('\n'),
+    quando('12-15', '08:40:00'), quando('12-15', '10:00:00'),
+  )
+  nota(
+    'domanda', 'question',
+    t('Chi approva il testo del consenso?', 'Who approves the consent text?'), '',
+    quando('12-15', '10:30:00'), quando('12-15', '10:30:00'),
+  )
+
+  // Libri
+  const libro = (id, title, color, pagine) => {
+    metti('books', { id, title, color, created_at: quando('10-01'), updated_at: quando('10-01') })
+    pagine.forEach((titolo, i) => {
+      const data = quando('11-20', `1${9 - i}:00:00`)
+      metti('lessons', { id: `${id}-${i}`, book_id: id, title: titolo, created_at: data, updated_at: data })
+    })
+  }
+  libro('aut', t('Autenticazione', 'Authentication'), '#2f7d5d', [
+    t('Provare il login da una finestra privata', 'Try the login from a private window'),
+    t('Abbinare gli utenti su un id stabile, mai sull’email', 'Match users on a stable id, never on the email'),
+    t('Avvisare l’utente prima che scada la sessione', 'Warn the user before the session expires'),
+    t('Rinnovare il token prima della chiamata, non dopo l’errore', 'Refresh the token before the call, not after the error'),
+  ])
+  libro('intg', t('Integrazioni', 'Integrations'), '#3d6ea8', [
+    t('Aumentare l’attesa a ogni tentativo', 'Increase the delay at every retry'),
+    t('Inviare sempre una chiave di idempotenza', 'Always send an idempotency key'),
+    t('Scrivere nel log il numero dell’ordine', 'Write the order number in the log'),
+    t('Un timeout non vuol dire che l’ordine è perso', 'A timeout does not mean the order was lost'),
+  ])
+}
