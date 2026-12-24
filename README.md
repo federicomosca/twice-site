@@ -1,6 +1,6 @@
 # twice-site
 
-Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHub Pages su [www.twice-app.com](https://www.twice-app.com/).
+Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHub Pages su [twice-app.com](https://twice-app.com/).
 
 - `index.html` è la pagina in italiano, `en/index.html` quella in inglese. Ogni modifica va fatta in entrambe.
 - `style.css` e `page.js` sono condivisi.
