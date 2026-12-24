@@ -32,7 +32,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .intro{text-align:center;padding-top:clamp(32px,5vw,64px);display:grid;justify-items:center;gap:20px}
 .intro p{max-width:62ch;font-size:19px;color:#d9ebe2}
 .intro p:not(.fine){margin-bottom:56px}
-.intro h1 img{width:clamp(230px,32vw,400px)}
+.intro h1 img{width:clamp(270px,41vw,517px)}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:12px;background:var(--mint);color:#0b2c1f;font-weight:600;text-decoration:none}
 .btn:hover{background:#fff}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
