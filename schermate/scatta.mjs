@@ -42,7 +42,7 @@ async function vault(browser, lingua) {
 }
 
 // Ordine dei nove bottoni nella barra laterale
-const BOTTONI = ['time', 'pipeline', 'calendar', 'learn', 'sal', 'notes', 'accounts', 'projects', 'pickup']
+const BOTTONI = ['time', 'pipeline', 'calendar', 'learn', 'sal', 'notes', 'documents', 'projects', 'pickup']
 
 async function apri(browser, { lingua, tema, dati, scala }) {
   const context = await browser.newContext({
@@ -107,6 +107,7 @@ const RITAGLI = {
   time: ['time', 620],
   calendar: ['calendar', 640],
   notes: ['notes', 640],
+  documents: ['documents', 520],
 }
 
 async function ritaglio(page, nome, altezza) {

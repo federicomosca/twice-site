@@ -147,6 +147,22 @@ export function riempi(db, lingua) {
     quando('12-15', '10:30:00'), quando('12-15', '10:30:00'),
   )
 
+  // Documenti: collegati a un progetto, a un Topic, a un Item, a una nota o a niente
+  const file = (tabella, id, name, mime, kb, giorno, legame = {}) =>
+    metti(tabella, {
+      id, name, mime, content_b64: 'eA==', size_bytes: kb * 1024,
+      created_at: quando(giorno), ...legame,
+    })
+  const pdf = 'application/pdf'
+  const excel = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  const word = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  file('project_documents', 'd1', t('Specifiche Portale Soci.pdf', 'Member Portal specification.pdf'), pdf, 842, '12-14', { project_id: 'soci' })
+  file('entity_documents', 'd2', t('Regole punteggio.xlsx', 'Scoring rules.xlsx'), excel, 38, '12-11', { owner_kind: 'tema', owner_id: 'punteggio' })
+  file('entity_documents', 'd3', t('Verbale di collaudo.docx', 'UAT report.docx'), word, 64, '12-10', { owner_kind: 'item', owner_id: 'uat' })
+  file('note_documents', 'd4', t('Schema archivio soci.png', 'Member archive schema.png'), 'image/png', 215, '12-09', { note_id: 'query' })
+  file('project_documents', 'd5', t('Tracciato ordini.csv', 'Order record layout.csv'), 'text/csv', 12, '12-04', { project_id: 'erp' })
+  file('loose_documents', 'd6', t('Modello informativa privacy.docx', 'Privacy notice template.docx'), word, 47, '12-02')
+
   // Libri
   const libro = (id, title, color, pagine) => {
     metti('books', { id, title, color, created_at: quando('10-01'), updated_at: quando('10-01') })
