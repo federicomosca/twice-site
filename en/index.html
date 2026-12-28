@@ -9,48 +9,50 @@
 <link rel="canonical" href="https://twice-app.com/en/">
 <link rel="alternate" hreflang="it" href="https://twice-app.com/">
 <link rel="alternate" hreflang="en" href="https://twice-app.com/en/">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=b9e94837">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=0fc55b50">
 <!-- versione.py changes ?v= at every release -->
-<link rel="stylesheet" href="../style.css?v=b9e94837">
+<link rel="stylesheet" href="../style.css?v=0fc55b50">
 <script>
 // The page opens dark; a visitor who picked the light theme gets it back
 try{if(localStorage.getItem('tema')==='chiaro')document.documentElement.dataset.theme='light'}catch{}
 </script>
 </head>
 <body>
-<header class="top">
- <svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" stroke-width="58"><circle cx="500" cy="500" r="470" stroke="#174e38"/><circle cx="500" cy="500" r="350" stroke="#1f6247"/><circle cx="500" cy="500" r="230" stroke="#2f7d5b"/></g></svg>
- <div class="wrap">
-  <nav aria-label="Main">
-   <a href="#console">Console</a><a href="#dati">Your data</a><a href="#funzioni">Features</a><a class="gh" href="https://github.com/federicomosca/twice">GitHub</a>
+<div class="bar"><div class="wrap">
+  <nav aria-label="Sections">
+   <a class="brand" href="#overview" data-view="panoramica" aria-label="Twice, home"><img src="../twice.svg?v=0fc55b50" alt="" width="530" height="132"></a><div class="tabs"><a href="#overview" data-view="panoramica">Overview</a><a href="#funzioni" data-view="funzioni">Features</a><a href="#news" data-view="novita">What’s new</a><a href="#dati" data-view="dati">Data and privacy</a></div><a class="gh" href="https://github.com/federicomosca/twice">GitHub</a>
    <div class="flags" role="group" aria-label="Language"><a href="../" lang="it" hreflang="it" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></svg></a><a href="./" lang="en" hreflang="en" aria-label="English" title="English" aria-current="page"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
   </nav>
+</div></div>
+<header class="top" id="overview" data-tab="panoramica">
+ <svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" stroke-width="58"><circle cx="500" cy="500" r="470" stroke="#174e38"/><circle cx="500" cy="500" r="350" stroke="#1f6247"/><circle cx="500" cy="500" r="230" stroke="#2f7d5b"/></g></svg>
+ <div class="wrap">
   <div class="intro">
-   <h1><img src="../twice.svg?v=b9e94837" alt="Twice" width="530" height="132"></h1>
+   <h1><img src="../twice.svg?v=0fc55b50" alt="Twice" width="530" height="132"></h1>
    <p>The essential app for your IT projects.</p>
    <div class="acts"><a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Download for Windows</a><a class="btn line" href="https://github.com/federicomosca/twice">View on GitHub</a></div>
    <p class="fine">It’s free and requires no sign-up. No in-app agent.</p>
   </div>
   <div class="hero">
    <div class="seg" role="group" aria-label="Theme"><button type="button" id="scuro" aria-pressed="true">Dark</button><button type="button" id="chiaro" aria-pressed="false">Light</button></div>
-   <button class="shot" type="button"><img id="heroimg" src="../img/en/pickup-scuro.webp?v=b9e94837" width="2560" height="1600" alt="The Pickup page in Twice: open tasks, grouped by project and customer"></button>
+   <button class="shot" type="button"><img id="heroimg" src="../img/en/pickup-scuro.webp?v=0fc55b50" width="2560" height="1600" alt="The Pickup page in Twice: open tasks, grouped by project and customer"></button>
   </div>
  </div>
 </header>
 
 <main>
-<section class="paper"><div class="wrap org">
+<section data-tab="panoramica" class="paper"><div class="wrap org">
  <h2>Plan</h2>
  <div class="why"><p>Twice gives you the essential tools to carry out a project: split it into steps, note what you need and keep track of what is left to do.</p><p>It is designed for people who work on their own or in a small team.</p></div>
 </div></section>
 
-<section id="console"><div class="wrap console">
+<section data-tab="panoramica" id="console"><div class="wrap console">
  <div><h2>The console</h2><p>Every page is one click away.<br>You can try it here.</p>
   <div class="keys" role="group" aria-label="Twice console"><button type="button" data-go="time" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8V6M18 6.5l1.5-1.5"/></svg><span>Time</span></button><button type="button" data-go="pipeline" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="3.6" height="10" rx="1.2"/><rect x="11" y="17.9" width="10" height="3.6" rx="1.2"/><path d="M6.1 4.5H11a8.5 8.5 0 0 1 8.5 8.5v4.9M6.1 11.5H11a1.5 1.5 0 0 1 1.5 1.5v4.9"/></svg><span>Pipeline</span></button><button type="button" data-go="calendar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10.2h17M8 3v4M16 3v4"/><rect x="13" y="13" width="4.5" height="4.5" rx="1" fill="currentColor"/></svg><span>Calendar</span></button><button type="button" data-go="learn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 22 9l-10 4.5L2 9Z"/><path d="M6.5 11.2v5c3 2.8 8 2.8 11 0v-5M21.5 9.5v6"/></svg><span>Books</span></button><button type="button" data-go="sal" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" opacity="0.3" d="M4.5 6h15M4.5 12h15M4.5 18h15"/><path stroke-width="3" d="M4.5 6h12M4.5 12h8M4.5 18h4"/></svg><span>Progress</span></button><button type="button" data-go="notes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h13a2 2 0 0 1 2 2V14L14 20.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M20.5 14H16a2 2 0 0 0-2 2v4.5"/></svg><span>Notes</span></button><button type="button" data-go="documents" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg><span>Documents</span></button><button type="button" data-go="projects" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>Projects</span></button><button type="button" data-go="pickup" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M5 5v14"/><path d="M10 5.5 20 12l-10 6.5Z"/></svg><span>Pickup</span></button></div></div>
- <div class="stage"><button class="shot" type="button"><img id="pagina" loading="lazy" src="../img/en/console/pickup-scuro.webp?v=b9e94837" width="1600" height="1000" alt="The Pickup page in Twice" data-alt="The {} page in Twice"></button></div>
+ <div class="stage"><button class="shot" type="button"><img id="pagina" loading="lazy" src="../img/en/console/pickup-scuro.webp?v=0fc55b50" width="1600" height="1000" alt="The Pickup page in Twice" data-alt="The {} page in Twice"></button></div>
 </div></section>
 
-<section class="data" id="dati"><div class="wrap">
+<section data-tab="dati" class="data" id="dati"><div class="wrap">
  <h2>Data and privacy</h2>
  <div class="duo">
   <div><h3>Data on your PC</h3><p>No cloud and no account. What you write stays under your control.</p></div>
@@ -65,27 +67,30 @@ try{if(localStorage.getItem('tema')==='chiaro')document.documentElement.dataset.
  </ul>
 </div></section>
 
-<section class="paper band" id="funzioni"><div class="wrap"><h2>Features</h2></div></section>
+<section data-tab="funzioni" class="paper band" id="funzioni"><div class="wrap"><h2>Features</h2></div></section>
 
-<section><div class="wrap">
+<section data-tab="funzioni"><div class="wrap">
+
+ <article class="step"><div><h3>Knowledge</h3><p>For each project, what the software does today: areas, properties and resources on one page, with the Topics behind them. It exports to an open document (.odt).</p></div>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/manual-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="The Knowledge of a project: properties, resources and areas, one under the other"></button></article>
 
  <article class="step"><div><h3>Pickup</h3><p>All your open tasks on one page, project by project.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="../img/en/pickup-dettaglio-scuro.webp?v=b9e94837" width="1800" height="1200" alt="Pickup: two highlighted projects with their tasks"></button></article>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/pickup-dettaglio-scuro.webp?v=0fc55b50" width="1800" height="1200" alt="Pickup: two highlighted projects with their tasks"></button></article>
 
  <article class="step"><div><h3>Pipeline</h3><p>Finished components, split by environment: you see what still has to be released.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="../img/en/pipeline-scuro.webp?v=b9e94837" width="1800" height="1100" alt="Pipeline: finished components split by stage"></button></article>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/pipeline-scuro.webp?v=0fc55b50" width="1800" height="1100" alt="Pipeline: finished components split by stage"></button></article>
 
  <article class="step"><div><h3>Progress</h3><p>For each project, the phase, what happened and what comes next.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="../img/en/sal-scuro.webp?v=b9e94837" width="1800" height="1000" alt="Progress of the day: phase and notes for each project"></button></article>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/sal-scuro.webp?v=0fc55b50" width="1800" height="1000" alt="Progress of the day: phase and notes for each project"></button></article>
 
  <article class="step"><div><h3>Books</h3><p>Solutions to solved problems, collected in pages and books.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="../img/en/learn-scuro.webp?v=b9e94837" width="1800" height="1160" alt="Books: pages collected by subject, each book with its own colour"></button></article>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/learn-scuro.webp?v=0fc55b50" width="1800" height="1160" alt="Books: pages collected by subject, each book with its own colour"></button></article>
 
  <article class="step"><div><h3>Documents</h3><p>Every imported file on one page: search by name or project, open it and go back to the work it is linked to.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="../img/en/documents-scuro.webp?v=b9e94837" width="1800" height="1040" alt="Documents: the imported files, each with the project it is linked to"></button></article>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/documents-scuro.webp?v=0fc55b50" width="1800" height="1040" alt="Documents: the imported files, each with the project it is linked to"></button></article>
 </div></section>
 
-<section class="paper"><div class="wrap org">
+<section data-tab="funzioni" class="paper"><div class="wrap org">
  <div class="head"><h2>How work is organised</h2><p>Notes, dates and documents sit next to the work they refer to.</p></div>
  <div class="box b0"><div><strong>Vault</strong><span>All your work</span></div>
  <div class="box b1"><div><strong>Account</strong><span>The customer</span></div>
@@ -95,24 +100,43 @@ try{if(localStorage.getItem('tema')==='chiaro')document.documentElement.dataset.
  </div></div></div></div>
 </div></section>
 
-<section><div class="wrap">
+<section data-tab="funzioni"><div class="wrap">
  <div class="head"><h2>Time, calendar and notes</h2></div>
  <div class="trio">
-  <figure><button class="shot" type="button"><img loading="lazy" src="../img/en/time-scuro.webp?v=b9e94837" width="1800" height="1240" alt="Time: donut chart of the month’s hours split by project"></button><figcaption><h3>Time</h3><p>A timer records your hours and a chart splits them by project. You can export the report as CSV or PDF.</p></figcaption></figure>
-  <figure><button class="shot" type="button"><img loading="lazy" src="../img/en/calendar-scuro.webp?v=b9e94837" width="1800" height="1280" alt="Calendar: the month’s deadlines and tasks"></button><figcaption><h3>Calendar</h3><p>Deadlines and planned tasks, day by day.</p></figcaption></figure>
-  <figure><button class="shot" type="button"><img loading="lazy" src="../img/en/notes-scuro.webp?v=b9e94837" width="1800" height="1280" alt="A note with a link to a task, a code block and a checklist"></button><figcaption><h3>Notes</h3><p>Today’s quick note and one searchable list. With code, checklists and links to your projects.</p></figcaption></figure>
+  <figure><button class="shot" type="button"><img loading="lazy" src="../img/en/time-scuro.webp?v=0fc55b50" width="1800" height="1240" alt="Time: donut chart of the month’s hours split by project"></button><figcaption><h3>Time</h3><p>A timer records your hours and a chart splits them by project. You can export the report as CSV or PDF.</p></figcaption></figure>
+  <figure><button class="shot" type="button"><img loading="lazy" src="../img/en/calendar-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="Calendar: the month’s deadlines and tasks"></button><figcaption><h3>Calendar</h3><p>Deadlines and planned tasks, day by day.</p></figcaption></figure>
+  <figure><button class="shot" type="button"><img loading="lazy" src="../img/en/notes-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="A note with a link to a task, a code block and a checklist"></button><figcaption><h3>Notes</h3><p>Today’s quick note and one searchable list. With code, checklists and links to your projects.</p></figcaption></figure>
  </div>
 </div></section>
 
-<section class="paper"><div class="wrap org">
+<section data-tab="panoramica" class="paper"><div class="wrap org">
  <h2>Lightweight</h2>
  <div class="why"><p>Twice is very light: it opens right away and has only what you need.</p></div>
 </div></section>
 
-<section><div class="wrap why">
+<section data-tab="panoramica"><div class="wrap why">
  <h2>How Twice came about</h2>
  <p>When I work I don’t want to lose information, and I want to find it again right away. The work apps I tried were over-engineered. A work app should make your work simpler, not become more work. So I built one to fit my needs: Twice.</p>
  <p>I use it every day and keep improving it, to get ever closer to the perfect balance between rich features and ease of use.</p>
+</div></section>
+
+<section data-tab="novita" id="news"><div class="wrap">
+ <div class="head"><h2>What’s new</h2><p>The major releases of Twice. Fixes are on the <a href="https://github.com/federicomosca/twice/releases">releases page</a>.</p></div>
+
+ <article class="step"><div><p class="ver">2.9 · 28 December 2026</p><h3>A Knowledge for every project</h3><p>Areas with their text, your own properties, resources gathered from the whole project, templates and .odt export. When a Topic closes, Twice asks what to add.</p></div>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/manual-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="The Knowledge of a project"></button></article>
+
+ <article class="step"><div><p class="ver">2.8 · 28 December 2026</p><h3>Documents and Portfolio</h3><p>Every file of the vault on one page, with search. Projects and accounts are two views of the Portfolio page, and notes are simpler.</p></div>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/documents-scuro.webp?v=0fc55b50" width="1800" height="1040" alt="The Documents page"></button></article>
+
+ <article class="step"><div><p class="ver">2.6 · 24 December 2026</p><h3>Drag and drop, and Production</h3><p>Move Items by dragging them. Pipeline has a Production column, and every page has a help that says where to start.</p></div>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/pipeline-scuro.webp?v=0fc55b50" width="1800" height="1100" alt="The Pipeline page"></button></article>
+
+ <article class="step"><div><p class="ver">2.5 · 23 December 2026</p><h3>Time and Books</h3><p>The Time page starts from a chart: click a slice to go down to the Items. Solutions you find are collected in Books.</p></div>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/time-scuro.webp?v=0fc55b50" width="1800" height="1240" alt="The Time page"></button></article>
+
+ <article class="step"><div><p class="ver">2.4 · 23 December 2026</p><h3>New editor and Italian</h3><p>Markdown formats as you type, [[ links projects, Topics and notes, and the app speaks Italian.</p></div>
+ <button class="shot" type="button"><img loading="lazy" src="../img/en/notes-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="A note with links, code and a checklist"></button></article>
 </div></section>
 
 <section class="get" id="scarica"><div class="wrap">
@@ -126,6 +150,6 @@ try{if(localStorage.getItem('tema')==='chiaro')document.documentElement.dataset.
 
 <dialog id="zoom" aria-label="Enlarged screenshot"><button type="button">Close</button><div class="scroll"><img alt=""></div></dialog>
 
-<script src="../page.js?v=b9e94837"></script>
+<script src="../page.js?v=0fc55b50"></script>
 </body>
 </html>

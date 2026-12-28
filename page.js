@@ -24,6 +24,24 @@
    all('.keys button').forEach(k=>{const on=k.dataset.go===b.dataset.go;k.setAttribute('aria-pressed',on);if(on)page.alt=page.dataset.alt.replace('{}',$('span',k).textContent)});
   });
  });
+ // Le schede: si vede una sezione alla volta. Senza JavaScript restano tutte di seguito.
+ const tabs=[...all('[data-view]')];
+ const show=hash=>{
+  const link=tabs.find(a=>a.hash===hash);
+  const el=!link&&hash?document.getElementById(hash.slice(1)):null;
+  const view=link?.dataset.view||el?.closest('[data-tab]')?.dataset.tab||'panoramica';
+  all('[data-tab]').forEach(s=>{s.hidden=s.dataset.tab!==view});
+  tabs.forEach(a=>{if(a.dataset.view===view&&!a.classList.contains('brand'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  // sul telefono le schede scorrono di lato: quella attiva resta visibile
+  const on=document.querySelector('.tabs [aria-current]'),box=on?.parentElement;
+  // si aspetta il carattere, che cambia la larghezza delle schede
+  document.fonts.ready.then(()=>{if(box)box.scrollLeft=on.offsetLeft-box.offsetLeft-(box.clientWidth-on.offsetWidth)/2});
+  if(el)el.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});
+ };
+ tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',a.hash);show(a.hash)}));
+ addEventListener('popstate',()=>show(location.hash));
+ addEventListener('hashchange',()=>show(location.hash));
+ show(location.hash);
  // Il pulsante punta all'installer dell'ultima versione; se GitHub non risponde resta il link alla pagina delle versioni
  fetch('https://api.github.com/repos/federicomosca/twice/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(rel=>{
   const f=(rel.assets||[]).find(a=>/_x64-setup\.exe$/i.test(a.name));

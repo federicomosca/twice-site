@@ -169,6 +169,13 @@ try {
           await page.waitForTimeout(nome === 'sal' ? 5000 : 400)
           return ritaglio(page, nome, altezza)
         })
+      // Il Manuale si apre dalla pagina del progetto
+      await scatto(2, join(base, 'manual' + fine), async (page) => {
+        await page.locator('aside').getByText(lingua === 'it' ? 'Portale Soci' : 'Member Portal').first().click()
+        await page.locator('.manual-open').click()
+        await page.waitForTimeout(400)
+        return ritaglio(page, 'manual', 640)
+      })
       console.log(lingua, tema, 'fatto')
     }
   }

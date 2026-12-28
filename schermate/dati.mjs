@@ -183,4 +183,19 @@ export function riempi(db, lingua) {
     t('Scrivere nel log il numero dell’ordine', 'Write the order number in the log'),
     t('Un timeout non vuol dire che l’ordine è perso', 'A timeout does not mean the order was lost'),
   ])
+
+  // Il Manuale del Portale Soci
+  ;[
+    [t('A cosa serve', 'What it is for'), t('I soci consultano i propri dati e scaricano i documenti.', 'Members look up their data and download their documents.')],
+    [t('Ambienti', 'Environments'), t('Collaudo: collaudo.example.com\nProduzione: soci.example.com', 'Test: test.example.com\nProduction: members.example.com')],
+    [t('Referenti', 'Contacts'), t('Segreteria NordCoop', 'NordCoop front office')],
+  ].forEach(([name, value], i) => metti('manual_fields', { id: `f${i}`, project_id: 'soci', name, value, sort_order: i }))
+  ;[
+    ['m1', t('Accesso', 'Login'), t('## Identità digitale\n\nIl socio entra con la propria identità digitale. La sessione scade dopo 30 minuti.', '## Digital identity\n\nMembers sign in with their digital identity. The session expires after 30 minutes.'), 'accesso'],
+    ['m2', t('Documenti', 'Documents'), t('## Area download\n\nI documenti sono raggruppati per anno e si aprono in anteprima.', '## Download area\n\nDocuments are grouped by year and open as a preview.'), 'download'],
+  ].forEach(([id, title, body, tema], i) => {
+    metti('manual_pages', { id, project_id: 'soci', title, body, sort_order: i, created_at: quando('12-01'), updated_at: quando('12-01') })
+    metti('manual_page_topics', { page_id: id, tema_id: tema })
+  })
+  metti('entity_links', { id: 'u1', owner_kind: 'project', owner_id: 'soci', link_kind: 'url', value: 'https://soci.example.com', title: t('Produzione', 'Production'), sort_order: 0, created_at: quando('12-01') })
 }
