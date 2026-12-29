@@ -38,11 +38,11 @@ export function riempi(db, lingua) {
 
   // id, progetto, titolo, priorità, scadenza, fase
   ;[
-    ['accesso', 'soci', t('Accesso con identità digitale', 'Login with digital identity'), 1, '12-18', 'collaudo'],
-    ['download', 'soci', t('Area download documenti', 'Document download area'), 2, '12-23', 'sviluppo'],
-    ['punteggio', 'crm', t('Punteggio dei contatti', 'Lead scoring'), 1, '12-17', 'sviluppo'],
-    ['consenso', 'crm', t('Consenso newsletter', 'Newsletter consent'), 2, '12-22', 'collaudo'],
-    ['ordini', 'erp', t('Sincronizzazione ordini', 'Order sync'), 2, '12-21', 'sviluppo'],
+    ['accesso', 'soci', t('Accesso con identità digitale', 'Login with digital identity'), 1, '12-18', 'testing'],
+    ['download', 'soci', t('Area download documenti', 'Document download area'), 2, '12-23', 'development'],
+    ['punteggio', 'crm', t('Punteggio dei contatti', 'Lead scoring'), 1, '12-17', 'development'],
+    ['consenso', 'crm', t('Consenso newsletter', 'Newsletter consent'), 2, '12-22', 'testing'],
+    ['ordini', 'erp', t('Sincronizzazione ordini', 'Order sync'), 2, '12-21', 'development'],
     ['audit', 'iso', t('Preparazione audit', 'Audit preparation'), 2, '12-29', null],
     ['provare', 'twice', t('Provare Twice', 'Try Twice'), 1, '12-15', null],
   ].forEach(([id, project_id, title, priority, scadenza, stage], i) =>
@@ -99,15 +99,15 @@ export function riempi(db, lingua) {
     item(id, progetto, tema, titolo, 'done', {
       stage, crm_artifact: nome, to_release: 1, end_date: quando('12-09', '17:00:00'),
     })
-  pezzo('p1', 'erp', 'ordini', 'sviluppo', t('Servizio OrderSync', 'OrderSync service'))
-  pezzo('p2', 'crm', 'punteggio', 'sviluppo', t('Vista HotLeads', 'HotLeads view'))
-  pezzo('p3', 'crm', 'punteggio', 'sviluppo', t('Form Contatto', 'Lead main form'))
-  pezzo('p4', 'soci', 'download', 'sviluppo', t('Ruolo ArchiveReader', 'ArchiveReader role'))
-  pezzo('p5', 'crm', 'consenso', 'collaudo', 'ConsentPlugin')
-  pezzo('abbina', 'soci', 'accesso', 'collaudo', 'MemberMatchPlugin', t('Abbinare identità e anagrafica socio', 'Match identity with member record'))
-  pezzo('p7', 'soci', 'accesso', 'collaudo', 'auth-redirect.js')
-  pezzo('p8', 'erp', 'ordini', 'produzione', t('Mappa CustomerCode', 'CustomerCode map'))
-  pezzo('p9', 'soci', 'download', 'produzione', t('Tabella Documenti', 'Documents table'))
+  pezzo('p1', 'erp', 'ordini', 'development', t('Servizio OrderSync', 'OrderSync service'))
+  pezzo('p2', 'crm', 'punteggio', 'development', t('Vista HotLeads', 'HotLeads view'))
+  pezzo('p3', 'crm', 'punteggio', 'development', t('Form Contatto', 'Lead main form'))
+  pezzo('p4', 'soci', 'download', 'development', t('Ruolo ArchiveReader', 'ArchiveReader role'))
+  pezzo('p5', 'crm', 'consenso', 'testing', 'ConsentPlugin')
+  pezzo('abbina', 'soci', 'accesso', 'testing', 'MemberMatchPlugin', t('Abbinare identità e anagrafica socio', 'Match identity with member record'))
+  pezzo('p7', 'soci', 'accesso', 'testing', 'auth-redirect.js')
+  pezzo('p8', 'erp', 'ordini', 'production', t('Mappa CustomerCode', 'CustomerCode map'))
+  pezzo('p9', 'soci', 'download', 'production', t('Tabella Documenti', 'Documents table'))
 
   // Ore di dicembre. L'ultima voce è l'attività che la Home propone di riprendere.
   let e = 0
@@ -170,11 +170,15 @@ export function riempi(db, lingua) {
   )
 
   // Documenti: collegati a un progetto, a un Topic, a un Item, a una nota o a niente
-  const file = (tabella, id, name, mime, kb, giorno, legame = {}) =>
+  // Dentro il file c'è solo una riga; la grandezza è inventata come il resto.
+  const contenuto = new TextEncoder().encode(t('Documento inventato della prova di Twice.', 'Made-up document of the Twice demo.'))
+  const file = (tabella, id, name, mime, kb, giorno, legame = {}) => {
+    metti('files', { id: `f-${id}`, key: '', content: contenuto })
     metti(tabella, {
-      id, name, mime, content_b64: 'eA==', size_bytes: kb * 1024,
+      id, name, mime, file_id: `f-${id}`, size_bytes: kb * 1024,
       created_at: quando(giorno), ...legame,
     })
+  }
   const pdf = 'application/pdf'
   const excel = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
   const word = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
