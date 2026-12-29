@@ -176,6 +176,15 @@ try {
         await page.waitForTimeout(400)
         return ritaglio(page, 'manual', 640)
       })
+      // La pagina di un Topic, anche questa dalla pagina del progetto
+      await scatto(2, join(base, 'topic' + fine), async (page) => {
+        await page.setViewportSize({ width: 1280, height: 1000 })
+        await page.locator('aside').getByText(lingua === 'it' ? 'Portale Soci' : 'Member Portal').first().click()
+        await page.locator('main').getByText(lingua === 'it' ? /accesso/i : /sign.?in|access|log.?in/i).first().click()
+        await page.locator('.tema-items').waitFor()
+        await page.waitForTimeout(400)
+        return ritaglio(page, 'topic', 880)
+      })
       console.log(lingua, tema, 'fatto')
     }
   }
