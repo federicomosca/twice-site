@@ -1,0 +1,278 @@
+/* La prova sul telefono. Twice è fatta per una finestra larga almeno 960 pixel: qui le sue
+   pagine si sistemano su una colonna sola, e i pulsanti di lato vanno in basso con il nome.
+   Lo aggiunge alla prova aggiorna.mjs; nell'app per Windows non c'è. */
+@media (max-width: 560px) {
+  /* La pagina sopra, i pulsanti sotto */
+  .app-shell,
+  .app-shell.sidebar-rail,
+  .app-shell.sidebar-flyout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 0;
+    transition: none;
+  }
+
+  .app-shell .main,
+  .app-shell.sidebar-flyout .main {
+    grid-area: 1 / 1;
+    margin-top: 56px;
+    padding-right: 0;
+    border-radius: 0;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar-reopen {
+    top: 10px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .shell-timer-pill-wrap {
+    top: 6px;
+    left: 58px;
+    right: 12px;
+  }
+
+  .shell-timer.pill {
+    max-width: 100%;
+  }
+
+  .sidebar.rail {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 6px 8px;
+    border-radius: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .sidebar.rail :is(.brand-leading, .sidebar-nav-grid) {
+    display: contents;
+  }
+
+  .sidebar.rail :is(.brand-nav, .sidebar-vault-rail) {
+    display: none;
+  }
+
+  .sidebar.rail :is(button.brand-home, .side-icon-btn):not(#x) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: auto;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .sidebar.rail :is(button.brand-home, .side-icon-btn)::after {
+    content: attr(aria-label);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .sidebar.rail button.brand-home .brand-logo {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .sidebar.rail :is(button.brand-home, .side-icon-btn).active:not(#x) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Il menu intero, con i progetti */
+  .app-shell.sidebar-flyout .sidebar {
+    inset: 8px auto 8px 8px;
+    width: min(320px, calc(100% - 56px));
+  }
+
+  .flash-toast {
+    bottom: 118px;
+    width: max-content;
+  }
+
+  .vault-lock-btn {
+    display: none;
+  }
+
+  /* Le pagine */
+  .pane {
+    padding: 0.75rem 1rem 2rem;
+  }
+
+  .main > :is(.topic-pane, .item-pane, .project-pane) {
+    margin: 0.4rem;
+    padding-inline: 0.7rem;
+  }
+
+  .pane-header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .pane-header > :first-child {
+    flex-basis: 100%;
+  }
+
+  .page-title {
+    flex-wrap: wrap;
+  }
+
+  /* Il ritorno su una riga: freccia e nome della pagina */
+  .pane-back {
+    padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .pane-back-hint {
+    display: none;
+  }
+
+  .notes-editor {
+    --note-height: 9rem;
+  }
+
+  /* La spiegazione della pagina parte dal bordo, non dal «?» */
+  .page-help {
+    position: static;
+  }
+
+  .page-help-panel {
+    top: auto;
+    left: 12px !important;
+    right: 12px;
+    width: auto;
+    margin-top: 2.2rem;
+  }
+
+  .page-help-keys {
+    display: none;
+  }
+
+  /* Il telefono ingrandisce la pagina se si scrive in un campo più piccolo di così */
+  :is(input, select, textarea):not(.title-input),
+  .notes-editor {
+    font-size: 16px;
+  }
+
+  .book-new,
+  .doc-toolbar,
+  .notes-list-top {
+    flex-wrap: wrap;
+  }
+
+  .book-new input,
+  .doc-toolbar input,
+  .notes-list-top input {
+    flex: 1 1 11rem;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .notes-new-btn {
+    white-space: nowrap;
+  }
+
+  .book-grid .book-section[open] {
+    aspect-ratio: auto;
+    max-height: 24rem;
+  }
+
+  .time-donut {
+    margin-inline: auto;
+  }
+
+  /* Gli elenchi: le informazioni in più vanno a capo */
+  .list-rows.indented {
+    padding-left: 0;
+  }
+
+  .list-row {
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    padding-bottom: 0.1rem;
+  }
+
+  .list-row-open {
+    flex-basis: 100%;
+  }
+
+  .list-row-open:has(.doc-meta) {
+    flex-wrap: wrap;
+    gap: 0.1rem 0.75rem;
+  }
+
+  .doc-meta {
+    flex-basis: 100%;
+    padding-left: 1.85rem;
+  }
+
+  .list-row :is(.list-row-time, .list-row-count) {
+    min-width: 0;
+    padding: 0 0 0.45rem 0.75rem;
+  }
+
+  .pickup-project-head {
+    flex-wrap: wrap;
+  }
+
+  .progress-tile-banner {
+    flex-wrap: wrap;
+  }
+
+  .moc-items.flat {
+    padding-left: 0.6rem;
+  }
+
+  .item-relations .item-relation-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .type-button + .state-strip,
+  .state-strip,
+  .state-strip.date-strip {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .type-button {
+    display: flex;
+    flex: 1 1 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.4rem;
+  }
+
+  .item-relations > .section-head {
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    height: auto;
+    padding-block: 0.35rem;
+  }
+
+  .timer-section {
+    flex-basis: 100%;
+  }
+
+  .entity-link-row {
+    flex-wrap: wrap;
+  }
+}

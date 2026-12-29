@@ -26,4 +26,16 @@ function avvia(lingua, versione, oggi, vault) {
   } catch {
     // Il browser non lascia salvare: nella pagina resta la fotografia
   }
+
+  // Sul telefono si scorre molto: ogni pagina si apre dall'inizio, non da dov'era quella di prima
+  if (matchMedia('(max-width: 560px)').matches)
+    addEventListener('DOMContentLoaded', () => {
+      let pagina = null
+      new MutationObserver(() => {
+        const main = document.querySelector('.main')
+        const ora = main?.firstElementChild
+        if (ora && ora !== pagina) main.scrollTop = 0
+        pagina = ora
+      }).observe(document.body, { childList: true, subtree: true })
+    })
 }

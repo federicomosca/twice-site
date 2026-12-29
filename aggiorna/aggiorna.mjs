@@ -75,7 +75,9 @@ try {
   const html = readFileSync(join(dist, 'index.html'), 'utf8')
   const avvio = readFileSync(join(qui, 'avvio.js'), 'utf8')
   const impronta = (testo) => createHash('sha256').update(testo).digest('hex').slice(0, 8)
+  const telefono = readFileSync(join(qui, 'telefono.css'), 'utf8')
   writeFileSync(join(dist, 'avvio.js'), avvio)
+  writeFileSync(join(dist, 'telefono.css'), telefono)
   for (const lingua of ['it', 'en']) {
     const db = new SQL.Database(Uint8Array.from(vuoto))
     riempi(db, lingua)
@@ -87,24 +89,27 @@ try {
     <script src="./avvio.js?v=${impronta(avvio)}"></script>
     <script src="./dati-${lingua}.js?v=${impronta(dati)}"></script>
     `
+    // Il foglio di stile per il telefono viene dopo quello di Twice
+    const coda = `  <link rel="stylesheet" href="./telefono.css?v=${impronta(telefono)}">
+  </head>`
     if (!html.includes('<script')) throw new Error('index.html di Twice non ha più script: controlla dove inserire i dati')
-    writeFileSync(join(dist, `${lingua}.html`), html.replace('<script', `${testa}<script`).replace('lang="en"', `lang="${lingua}"`))
+    writeFileSync(join(dist, `${lingua}.html`), html.replace('<script', `${testa}<script`).replace('</head>', coda).replace('lang="en"', `lang="${lingua}"`))
   }
   rmSync(join(dist, 'index.html'))
   for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.txt']) cpSync(join(copia, file), join(dist, file))
 
-  // La fotografia: si vede finché l'app non è pronta, e sul telefono
+  // Le fotografie. Chrome sa già scrivere WebP: niente altre dipendenze
   server = await servi(dist)
-  await Promise.all(['it', 'en'].map(async (lingua) => {
-    const foto = await browser.newPage({
-      viewport: { width: 892, height: 690 }, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome',
-    })
+  const apri = async (lingua, viewport) => {
+    const foto = await browser.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
     await foto.goto(`${server.url}${lingua}.html`)
     await foto.locator('main h1').first().waitFor()
     await foto.evaluate(() => document.fonts.ready)
+    return foto
+  }
+  const scatta = async (foto, nome, clip) => {
     await foto.waitForTimeout(500)
-    const png = (await foto.screenshot({ caret: 'hide' })).toString('base64')
-    // Chrome sa già scrivere WebP: niente altre dipendenze
+    const png = (await foto.screenshot({ caret: 'hide', clip })).toString('base64')
     const webp = await foto.evaluate(async (b64) => {
       const im = new Image()
       im.src = `data:image/png;base64,${b64}`
@@ -115,7 +120,25 @@ try {
       tela.getContext('2d').drawImage(im, 0, 0)
       return tela.toDataURL('image/webp', 0.88).split(',')[1]
     }, png)
-    writeFileSync(join(dist, `foto-${lingua}.webp`), Buffer.from(webp, 'base64'))
+    writeFileSync(join(dist, nome), Buffer.from(webp, 'base64'))
+  }
+  await Promise.all(['it', 'en'].map(async (lingua) => {
+    // Quella grande si vede finché l'app non è pronta
+    await scatta(await apri(lingua, { width: 892, height: 690 }), `foto-${lingua}.webp`)
+
+    // Sul telefono, una per ogni pagina elencata nel sito: nome del pulsante e file sono scritti lì
+    const sorgente = readFileSync(join(sito, lingua === 'it' ? 'index.html' : 'en/index.html'), 'utf8')
+    const pagine = [...sorgente.matchAll(/data-apre="([^"]+)"><b>.*?prova\/(tel-[\w-]+\.webp)/g)]
+    if (!pagine.length) throw new Error('Nel sito non trovo più le pagine da fotografare per il telefono')
+    const telefono = await apri(lingua, { width: 390, height: 760 })
+    for (const [, nome, file] of pagine) {
+      await telefono.locator(`.sidebar [aria-label="${nome}"]`).click()
+      // Da sotto il titolo, che nel sito è già scritto sopra la fotografia
+      const titolo = await telefono.locator('main h1', { hasText: nome }).boundingBox()
+      const largo = await telefono.locator('.main').evaluate((e) => e.scrollWidth - e.clientWidth)
+      if (largo > 0) throw new Error(`Sul telefono «${nome}» esce dallo schermo: sistema telefono.css`)
+      await scatta(telefono, file, { x: 0, y: titolo.y + titolo.height + 4, width: 390, height: 330 })
+    }
   }))
 
   // Solo adesso, che è tutto riuscito, la cartella nuova prende il posto della vecchia

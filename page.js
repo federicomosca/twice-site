@@ -49,35 +49,67 @@
  }).catch(()=>{});
 
  // Sul telefono Twice non si installa: il link si manda al PC
- const manda=$('#manda'), indirizzo=$('link[rel=canonical]').href;
+ const indirizzo=$('link[rel=canonical]').href;
  if(matchMedia('(pointer:coarse) and (max-width:859px)').matches&&(navigator.share||navigator.clipboard)){
-  scarica.hidden=true;manda.hidden=false;
-  manda.addEventListener('click',async()=>{
-   try{
-    if(navigator.share)await navigator.share({title:'Twice',url:indirizzo});
-    else{await navigator.clipboard.writeText(indirizzo);manda.textContent=manda.dataset.fatto}
-   }catch{}
-  });
+  scarica.hidden=true;
+  for(const manda of document.querySelectorAll('[data-manda]')){
+   manda.hidden=false;
+   manda.addEventListener('click',async()=>{
+    try{
+     if(navigator.share)await navigator.share({title:'Twice',url:indirizzo});
+     else{await navigator.clipboard.writeText(indirizzo);manda.textContent=manda.dataset.fatto}
+    }catch{}
+   });
+  }
  }
 
- // Twice vero prende il posto della fotografia appena è pronto; se non parte, resta la fotografia
+ // Twice vero, in una cornice. La promessa si compie quando la prima pagina è disegnata.
  const app=$('.app'), largo=matchMedia('(min-width:860px)');
- const accendi=()=>{
-  if(!largo.matches||$('iframe',app))return;
+ const monta=dove=>new Promise((pronta,fallita)=>{
   const f=document.createElement('iframe');
   f.title=app.dataset.titolo;f.src=app.dataset.prova;
   f.addEventListener('load',()=>{
    let volte=0;
    const attesa=setInterval(()=>{
-    const pronta=f.contentDocument?.querySelector('main h1');
-    if(pronta)app.classList.add('pronta');
-    if(pronta||++volte>150)clearInterval(attesa);
+    const ok=f.contentDocument?.querySelector('main h1');
+    if(!ok&&++volte<=150)return;
+    clearInterval(attesa);
+    if(ok)pronta(f);else{f.remove();fallita()}
    },100);
   });
-  $('.finestra').append(f);
+  dove.append(f);
+ });
+
+ // Sullo schermo largo prende il posto della fotografia; se non parte, resta la fotografia
+ const accendi=()=>{
+  if(largo.matches&&!$('iframe',app))monta($('.finestra')).then(()=>app.classList.add('pronta'),()=>{});
  };
  largo.addEventListener('change',accendi);
  if(document.readyState==='complete')accendi();else addEventListener('load',accendi);
+
+ // Su quello stretto si apre a tutto schermo, alla pagina toccata. Chiusa e riaperta è come la si è lasciata.
+ const schermo=$('.schermo'), vetro=$('.vetro'), stato=$('[role=status]',vetro);
+ let twice=null;
+ const mostra=async nome=>{
+  schermo.showModal();
+  history.pushState({prova:true},'');
+  vetro.classList.remove('pronta');
+  stato.textContent=stato.dataset.apre;
+  try{
+   const f=await(twice??=monta(vetro));
+   if(nome)f.contentDocument.querySelector(`.sidebar [aria-label="${nome}"]`)?.click();
+   vetro.classList.add('pronta');
+  }catch{twice=null;stato.textContent=stato.dataset.no}
+ };
+ for(const a of document.querySelectorAll('a[data-apre]'))a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();mostra(a.dataset.apre);
+ });
+ // Chiudi, Esc e il tasto Indietro del telefono fanno la stessa cosa
+ if(history.state?.prova)history.replaceState(null,'');
+ $('.barra button').addEventListener('click',()=>history.back());
+ schermo.addEventListener('cancel',e=>{e.preventDefault();history.back()});
+ addEventListener('popstate',()=>{if(schermo.open)schermo.close()});
 
  // Il gioco nascosto: si trascina sul tappetino e si misura. Due volte, poi si taglia.
  const misure=$('.misure');
@@ -94,7 +126,7 @@
  const punto=e=>({x:e.pageX,y:e.pageY});
  addEventListener('pointerdown',e=>{
   // con il dito si scorre e basta
-  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra'))return;
+  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra,.pagine,.schermo'))return;
   e.preventDefault();da=punto(e);lunga=0;misure.replaceChildren();
  });
  addEventListener('pointermove',e=>{if(da)lunga=disegna(da,punto(e))});
