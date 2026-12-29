@@ -9,10 +9,10 @@ body{position:relative;min-height:100vh;overflow-x:clip;font:17px/1.45 Bahnschri
  background-image:linear-gradient(#ffffff38 1.5px,#0000 1.5px),linear-gradient(90deg,#ffffff38 1.5px,#0000 1.5px),linear-gradient(#ffffff17 1px,#0000 1px),linear-gradient(90deg,#ffffff17 1px,#0000 1px);
  background-size:5cm 5cm,5cm 5cm,1cm 1cm,1cm 1cm}
 .js body{cursor:crosshair}
-.foglio,.due,.finestra{cursor:auto}
+.foglio,.due,.finestra,.capitolo,.fine{cursor:auto}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-nav :focus-visible,footer :focus-visible,.salta:focus-visible{outline-color:#fff}
+nav :focus-visible,footer :focus-visible{outline-color:#fff}
 [tabindex="-1"]:focus{outline:0}
 [hidden]{display:none!important}
 .righelli,.misure{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -20,8 +20,8 @@ nav :focus-visible,footer :focus-visible,.salta:focus-visible{outline-color:#fff
 .misure{z-index:5;fill:#fff;font-size:20px;text-anchor:middle;paint-order:stroke;stroke:var(--tappeto);stroke-width:5px;stroke-linejoin:round}
 .misure path{fill:none;stroke:#fff;stroke-width:2;paint-order:normal}
 
-nav{position:absolute;z-index:1;top:1cm;right:1cm;height:1cm;display:flex;gap:4px;align-items:center;color:var(--chiaro)}
-nav a{padding:7px 12px;text-decoration:none}nav a:last-child{margin-right:-12px}nav a:hover{text-decoration:underline}
+body>nav{position:absolute;z-index:1;top:1cm;right:1cm;height:1cm;display:flex;gap:4px;align-items:center;color:var(--chiaro)}
+nav a{padding:7px 12px;text-decoration:none}body>nav a:last-child{margin-right:-12px}nav a:hover{text-decoration:underline}
 main,footer{position:relative;margin-left:2cm;width:calc(100% - 3cm)}
 main,footer{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:round(down,min(100% - 3cm,46cm),1cm)}
 .tavolo{display:grid;grid-template-columns:11cm minmax(0,1fr);gap:1cm;padding-top:2cm}
@@ -37,52 +37,18 @@ h1 img{display:block;width:7cm;height:auto}
 .quotato{position:relative;width:9.2cm;height:4.8cm}
 .btn{position:absolute;left:.1cm;top:1.45cm;width:7.4cm;height:1.9cm;display:grid;place-items:center;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 23px/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#ff835d}.btn:active{translate:0 2px}
-[data-manda]{font-size:20px}
+.btn[data-manda]{font-size:20px}
 .quote{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;font-size:.44px;text-anchor:middle;fill:var(--ink)}
 .quote path{fill:none;stroke:var(--ink);stroke-width:.03}
 .come{display:inline-block;margin:6px 0 0 .1cm;padding:8px 0}
 .taglierino{position:absolute;z-index:3;left:0;top:calc(100% - var(--lembo) - .13cm);width:10cm;max-width:88%;overflow:visible;pointer-events:none}
 .taglierino path{fill-rule:evenodd}.taglierino path[stroke]{fill:none}.ombra{fill:var(--fondo);opacity:.45}
 
-/* Twice */
-.app{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.finestra{position:relative;height:17cm;border-radius:10px;overflow:hidden;background:#101513;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
-.finestra{height:clamp(17cm,round(down,100vh - 5cm,1cm),21cm)}
-.finestra>*{position:absolute;inset:0;width:100%;height:100%;border:0}
-.finestra img{object-fit:cover;object-position:left top}
-.finestra iframe{visibility:hidden}
-.pronta iframe{visibility:visible}.pronta img{visibility:hidden}
-figcaption{min-height:1cm;width:fit-content;margin:.55cm 0 0 auto;color:var(--chiaro)}
-.viva,.pronta .ferma{display:none}.pronta .viva{display:inline}
-.salta{position:absolute;z-index:4;top:1.1cm;padding:6px 14px;background:var(--fondo);color:#fff;clip-path:inset(50%)}
-.salta:focus{clip-path:none}.app:not(.pronta) .salta{display:none}
-
-/* Sullo schermo stretto la finestra di Twice non ci sta: le sue pagine, una per una, e la prova a tutto schermo */
-.stretto,.pagine{display:none}
-.prova{display:grid;place-items:center;width:100%;min-height:1.6cm;padding:8px 14px;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 22px/1.15 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
-.prova:active{translate:0 2px}
-.stretto p{margin-top:.35cm}
-.pagine{margin-top:2cm;color:var(--chiaro);cursor:auto}
-.pagine ul{list-style:none;padding:0;margin-top:.6cm;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,7.5cm),1fr));gap:1cm}
-.pagine li{display:grid}
-.pagine a{display:flex;flex-direction:column;background:var(--carta);color:var(--ink);text-decoration:none;box-shadow:8px 10px 0 #0b2f2255}
-.pagine b{display:flex;justify-content:space-between;padding:.45cm .5cm 0;font-size:23px;line-height:1.2}
-.pagine b::after{content:"";width:.6em;height:.6em;margin:.3em .2em 0 0;border:solid var(--arancio);border-width:3px 3px 0 0;rotate:45deg}
-.pagine a span{flex:1;padding:4px .5cm .45cm}
-.pagine img{display:block;width:100%;height:auto;background:#121614}
-.fine{margin-top:1.2cm;padding:.6cm;background:var(--carta);color:var(--ink);box-shadow:8px 10px 0 #0b2f2255}
-.fine .prova{margin-top:.4cm}
-
-.schermo{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0 0 env(safe-area-inset-bottom);border:0;background:#121614;color:#e2e7e4;cursor:auto}
-.schermo[open]{display:flex;flex-direction:column}
-html:has(.schermo[open]){overflow:hidden}
-.barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;padding-left:16px;background:var(--fondo);color:var(--chiaro);font-size:16px}
-.barra button{height:100%;padding:0 16px;border:0;background:none;color:#fff;font:700 17px Bahnschrift,DINish,sans-serif;cursor:pointer}
-.barra :focus-visible{outline-color:#fff;outline-offset:-5px}
-.vetro{position:relative;flex:1}
-.vetro p{position:absolute;inset:0;display:grid;place-items:center;padding:1cm;text-align:center}
-.vetro iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
-.vetro.pronta iframe{visibility:visible}.vetro.pronta p{visibility:hidden}
+/* Twice, la finestra intera */
+.app{align-self:start}
+.finestra{border-radius:10px;overflow:hidden;background:#101513;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+.finestra img{display:block;width:100%;height:auto}
+figcaption{margin-top:.7cm;color:var(--chiaro)}
 
 /* Il pezzo tagliato: come si installa */
 .due{position:relative;margin-top:1.6cm;padding:.9cm 1cm;rotate:-.7deg;border-top:3px dashed var(--tappeto)}
@@ -100,8 +66,34 @@ li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px}
 u.qui{margin-left:4px;margin-bottom:6px}
 .perche{margin-top:.6cm;max-width:75ch}
 
-footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.4cm 1cm;padding-block:4cm 1cm;color:var(--chiaro)}
-.due.aperto~*,main:has(.aperto)+footer{padding-top:1.6cm}
+/* Le funzioni: un foglio per capitolo, con i dettagli da aprire */
+.indice{display:flex;flex-wrap:wrap;gap:0 .3cm;margin:2cm -12px 0;color:var(--chiaro)}
+.indice a{text-decoration:underline}
+.capitolo{margin-top:1cm;padding:1cm;display:grid;grid-template-columns:7cm minmax(0,1fr);column-gap:1cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255}
+.capitolo>*{grid-column:2}
+.capitolo>h2{grid-column:1;grid-row:1/99;align-self:start;position:sticky;top:1cm;text-wrap:balance}
+.blocco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13cm);gap:1cm;align-items:start}
+.blocco+*{margin-top:1cm;padding-top:1cm;border-top:3px dashed var(--tappeto)}
+.blocco p{max-width:60ch}.blocco p+p{margin-top:.3cm}
+.blocco img{display:block;width:auto;max-width:100%;height:auto;max-height:12cm;margin-inline:auto;border-radius:8px}
+h3{font-size:23px;line-height:1.2;margin-bottom:6px}
+details{margin-top:.4cm}
+summary{display:flex;align-items:baseline;gap:10px;width:fit-content;padding:6px 0;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:8px;height:8px;border:solid #c9431b;border-width:0 3px 3px 0;rotate:-45deg;translate:0 -1px}
+[open]>summary::before{rotate:45deg;translate:0 -4px}
+details ul{padding:4px 0 0 20px;max-width:62ch}details li{display:list-item;margin-top:7px}details li::marker{color:#c9431b}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5cm),1fr));gap:.7cm 1cm}
+dt{font-weight:600;font-size:19px}dd{margin:2px 0 0}
+.versioni details{margin-top:.3cm;padding-top:.3cm;border-top:1px solid #10231b30}
+.versioni summary{font-weight:400}.versioni summary b{font-size:19px}.versioni time{margin-left:6px;color:#3f5a4e}
+.versioni p{margin-bottom:.5cm}.versioni>a{display:inline-block;margin-top:.5cm;padding:8px 0}
+.fine{margin-top:1cm;padding:.8cm 1cm;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5cm 1cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255}
+.fine p{font-size:23px;font-weight:600;line-height:1.2}
+.fine>:not(p){display:grid;place-items:center;min-width:7.4cm;min-height:1.5cm;padding:8px 20px;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 21px/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
+.fine>:not(p):hover{background:#ff835d}
+
+footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.4cm 1cm;padding-block:2cm 1cm;color:var(--chiaro)}
 small{grid-column:1/-1;max-width:110ch;font-size:13px;line-height:1.6}
 
 /* Il taglio */
@@ -121,19 +113,21 @@ small{grid-column:1/-1;max-width:110ch;font-size:13px;line-height:1.6}
 @media(max-width:1179px){
  .tavolo{grid-template-columns:minmax(0,1fr);gap:2.4cm}
  .foglio{flex-direction:row;align-items:flex-end;gap:1cm}
- .finestra{height:17cm}
+ .capitolo{grid-template-columns:minmax(0,1fr);row-gap:.7cm}.capitolo>*{grid-column:1}.capitolo>h2{grid-row:auto;position:static}.blocco+*{margin-top:.3cm}
 }
 @media(max-width:859px){
- .app{display:none}.stretto,.pagine{display:block}.stretto{margin-top:.7cm}
- .foglio .btn{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
  .foglio{flex-direction:column;align-items:flex-start}
  .due{rotate:none}ol{grid-template-columns:minmax(0,1fr)}.scena{min-height:3.4cm}
  footer{grid-template-columns:minmax(0,1fr)}
+ .blocco{grid-template-columns:minmax(0,1fr);gap:.6cm}.blocco img{margin-inline:0}
 }
 @media(max-width:560px){
  main,footer{margin-left:1cm;width:calc(100% - 1.5cm)}
  .foglio{padding:.7cm .6cm .3cm}.due{padding:.6cm}
  h1 img{width:5.4cm}.frase{font-size:25px;margin-top:.6cm}
- .quotato{zoom:.72}.finestra{height:12cm}figcaption{margin-left:0}
+ .quotato{zoom:.72} .tavolo{gap:1.8cm}.indice{margin-top:1.4cm}
+ .capitolo,.fine{padding:.7cm .6cm;box-shadow:7px 9px 0 #0b2f2255}
+ .blocco img.largo{width:100%;height:6.6cm;object-fit:cover;object-position:left top}
+ .fine>:not(p){width:100%;min-width:0}
 }
 @media(max-width:350px){.quotato{zoom:.6}}
