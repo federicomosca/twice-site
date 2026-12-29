@@ -90,16 +90,21 @@
   if(testo)misure.lastChild.textContent=testo;
   return d/CM;
  };
+ const smetti=()=>{if(da)misure.replaceChildren();da=null};
  const punto=e=>({x:e.pageX,y:e.pageY});
  addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra'))return;
+  // un secondo dito vuole ingrandire la pagina, non misurare
+  if(!e.isPrimary){smetti();return}
+  if(e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra'))return;
   e.preventDefault();da=punto(e);lunga=0;misure.replaceChildren();
  });
- addEventListener('pointermove',e=>{if(da)lunga=disegna(da,punto(e))});
+ addEventListener('pointermove',e=>{if(da&&e.isPrimary)lunga=disegna(da,punto(e))});
+ // il browser ha preso il gesto per scorrere
+ addEventListener('pointercancel',()=>smetti());
  addEventListener('pointerup',e=>{
-  if(!da)return;
+  if(!da||!e.isPrimary)return;
   if(lunga<.3){misure.replaceChildren();da=null;return}
-  const uguale=Math.abs(lunga-ultima)<=.2;
+  const uguale=Math.abs(lunga-ultima)<=(e.pointerType==='touch'?.3:.2); // il dito è meno preciso
   disegna(da,punto(e),uguale?misure.dataset.due:'');
   ultima=uguale?-1:lunga;da=null;
  });
