@@ -79,9 +79,9 @@
  largo.addEventListener('change',accendi);
  if(document.readyState==='complete')accendi();else addEventListener('load',accendi);
 
- // Il gioco nascosto: si trascina sul tappetino e si misura. Due volte.
+ // Il gioco nascosto: si trascina sul tappetino e si misura. Due volte, poi si taglia.
  const misure=$('.misure');
- let da=null,lunga=0,ultima=-1;
+ let da=null,lunga=0,seconda=false;
  const disegna=(a,b,testo)=>{
   const d=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/d,ny=(b.x-a.x)/d,t=p=>`M${p.x+nx*12} ${p.y+ny*12}L${p.x-nx*12} ${p.y-ny*12}`;
   const x=Math.min(Math.max((a.x+b.x)/2,150),document.body.clientWidth-150),y=(a.y+b.y)/2,su=ny>0?-1:1;
@@ -104,8 +104,7 @@
  addEventListener('pointerup',e=>{
   if(!da||!e.isPrimary)return;
   if(lunga<.3){misure.replaceChildren();da=null;return}
-  const uguale=Math.abs(lunga-ultima)<=(e.pointerType==='touch'?.3:.2); // il dito è meno preciso
-  disegna(da,punto(e),uguale?misure.dataset.due:'');
-  ultima=uguale?-1:lunga;da=null;
+  disegna(da,punto(e),seconda?misure.dataset.seconda:misure.dataset.prima);
+  seconda=!seconda;da=null;
  });
 }
