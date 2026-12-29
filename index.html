@@ -4,152 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twice per Windows</title>
-<meta name="claude:search" content="Pagina di presentazione di Twice, app gratuita e open source per Windows per pianificare e gestire i progetti IT. Leggera, local-first, senza agent AI. Con una console interattiva da provare e le schermate delle funzioni. Sfondo verde scuro con cerchi concentrici.">
-<meta name="description" content="Twice è l’app essenziale e gratuita per chi lavora nell’IT: pianifichi, segni tutto dove ti serve e non perdi niente. Leggera, local-first, senza agent in-app.">
+<meta name="claude:search" content="Pagina di Twice, app gratuita e open source per Windows per appunti, progetti e ore di lavoro. Si prova l’app vera nella pagina, con dati inventati, e si scarica l’installer. Sembra un tappetino da taglio verde con righelli, un foglio di carta e un taglierino arancione.">
+<meta name="description" content="Twice tiene appunti, progetti e ore di lavoro in un posto solo, sul tuo PC. Gratis, per Windows. Si prova qui, senza installare niente.">
 <link rel="canonical" href="https://twice-app.com/">
 <link rel="alternate" hreflang="it" href="https://twice-app.com/">
 <link rel="alternate" hreflang="en" href="https://twice-app.com/en/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=0fc55b50">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=c4bfe910">
 <!-- ?v= cambia a ogni pubblicazione con versione.py -->
-<link rel="stylesheet" href="style.css?v=0fc55b50">
-<script>
-// La pagina si apre scura; se il visitatore ha scelto il tema chiaro, lo ritrova
-try{if(localStorage.getItem('tema')==='chiaro')document.documentElement.dataset.theme='light'}catch{}
-</script>
+<link rel="stylesheet" href="style.css?v=c4bfe910">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="bar"><div class="wrap">
-  <nav aria-label="Sezioni">
-   <a class="brand" href="#panoramica" data-view="panoramica" aria-label="Twice, inizio"><img src="twice.svg?v=0fc55b50" alt="" width="530" height="132"></a><div class="tabs"><a href="#panoramica" data-view="panoramica">Panoramica</a><a href="#funzioni" data-view="funzioni">Funzionalità</a><a href="#novita" data-view="novita">Novità</a><a href="#dati" data-view="dati">Dati e privacy</a></div><a class="gh" href="https://github.com/federicomosca/twice">GitHub</a>
-   <div class="flags" role="group" aria-label="Lingua"><a href="./" lang="it" hreflang="it" aria-label="Italiano" title="Italiano" aria-current="page"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#009246" d="M0 0h10v20H0z"/><path fill="#ce2b37" d="M20 0h10v20H20z"/></svg></a><a href="en/" lang="en" hreflang="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
-  </nav>
-</div></div>
-<header class="top" id="panoramica" data-tab="panoramica">
- <svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" stroke-width="58"><circle cx="500" cy="500" r="470" stroke="#174e38"/><circle cx="500" cy="500" r="350" stroke="#1f6247"/><circle cx="500" cy="500" r="230" stroke="#2f7d5b"/></g></svg>
- <div class="wrap">
-  <div class="intro">
-   <h1><img src="twice.svg?v=0fc55b50" alt="Twice" width="530" height="132"></h1>
-   <p>L’app essenziale per i tuoi progetti IT.</p>
-   <div class="acts"><a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica per Windows</a><a class="btn line" href="https://github.com/federicomosca/twice">Guarda su GitHub</a></div>
-   <p class="fine">È gratuita e non richiede registrazione. Nessun agent in-app.</p>
-  </div>
-  <div class="hero">
-   <div class="seg" role="group" aria-label="Tema"><button type="button" id="scuro" aria-pressed="true">Scuro</button><button type="button" id="chiaro" aria-pressed="false">Chiaro</button></div>
-   <button class="shot" type="button"><img id="heroimg" src="img/pickup-scuro.webp?v=0fc55b50" width="2560" height="1600" alt="La pagina Riprendi di Twice: le attività aperte, raggruppate per progetto e cliente"></button>
-  </div>
- </div>
-</header>
+<svg class="righelli" aria-hidden="true"></svg>
+<nav aria-label="Collegamenti"><a href="https://github.com/federicomosca/twice">GitHub</a><a href="en/" lang="en" hreflang="en">English</a></nav>
 
 <main>
-<section data-tab="panoramica" class="paper"><div class="wrap org">
- <h2>Pianifica</h2>
- <div class="why"><p>Con Twice hai gli strumenti essenziali per realizzare un progetto: lo dividi in passi, annoti quello che serve e tieni traccia di cosa resta da fare.</p><p>È pensata per chi lavora da solo o in un piccolo team.</p></div>
-</div></section>
+<div class="tavolo">
+ <section class="uno">
+  <div class="foglio">
+   <div class="testo">
+    <h1><img src="twice.svg?v=c4bfe910" alt="Twice" width="530" height="132"></h1>
+    <p class="frase">Appunti, progetti e ore di lavoro in un posto solo, sul tuo PC. <span>È gratis.</span></p>
+   </div>
+   <div class="azione">
+    <div class="quotato">
+     <a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a>
+     <button class="btn" type="button" id="manda" data-fatto="Link copiato" hidden>Mandati il link al PC</button>
+     <svg class="quote" viewBox="0 0 9.2 4.8" role="img" aria-label="Windows 64 bit"><path d="M.1 1.3V.3M7.5 1.3V.3M.1.6H7.5M-.02.72l.24-.24M7.38.72l.24-.24M.1 3.5V4.5M7.5 3.5V4.5M.1 4.2H7.5M-.02 4.32l.24-.24M7.38 4.32l.24-.24"/><text x="3.8" y=".4" id="versione" data-testo="versione {}">ultima versione</text><text x="3.8" y="4.7">Windows 64 bit</text><g id="lato" visibility="hidden"><path d="M7.7 1.45H8.5M7.7 3.35H8.5M8.2 1.45V3.35M8.08 1.57l.24-.24M8.08 3.47l.24-.24"/><text id="peso" transform="translate(8.6 2.4) rotate(90)"></text></g></svg>
+    </div>
+    <a class="come" href="#installa">Come si installa</a>
+   </div>
+  </div>
+  <div class="lembo"></div>
+  <svg class="taglierino" viewBox="0 0 400 150" aria-hidden="true"><g transform="rotate(14 20 20)"><path class="ombra" d="M34 40 90 26H390a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H90L62 80Z"/><path fill="#dfe7ea" d="M2 10H100V50H30Z"/><path fill="#a9b7bd" d="M2 10 30 50H100V40H36L12 10Z"/><path stroke="#7d8c93" stroke-width="2" d="m40 10 14 40M62 10l14 40M84 10l12 34"/><path fill="#ff6a3d" d="M92 2H372a18 18 0 0 1 18 18V44a18 18 0 0 1-18 18H92L80 50V12Z"/><path fill="#c9431b" d="M80 44H390a18 18 0 0 1-18 18H92L80 50Z"/><rect fill="#4c1605" x="112" y="22" width="190" height="14" rx="7"/><rect fill="#20302a" x="150" y="14" width="46" height="30" rx="5"/><path stroke="#50665c" stroke-width="3" d="M160 18v22M168 18v22M176 18v22M184 18v22"/></g></svg>
+ </section>
 
-<section data-tab="panoramica" id="console"><div class="wrap console">
- <div><h2>La console</h2><p>Ogni pagina è a portata di click.<br>Puoi provarla qui.</p>
-  <div class="keys" role="group" aria-label="Console di Twice"><button type="button" data-go="time" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8V6M18 6.5l1.5-1.5"/></svg><span>Tempo</span></button><button type="button" data-go="pipeline" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="3.6" height="10" rx="1.2"/><rect x="11" y="17.9" width="10" height="3.6" rx="1.2"/><path d="M6.1 4.5H11a8.5 8.5 0 0 1 8.5 8.5v4.9M6.1 11.5H11a1.5 1.5 0 0 1 1.5 1.5v4.9"/></svg><span>Ciclo di vita</span></button><button type="button" data-go="calendar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10.2h17M8 3v4M16 3v4"/><rect x="13" y="13" width="4.5" height="4.5" rx="1" fill="currentColor"/></svg><span>Calendario</span></button><button type="button" data-go="learn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 22 9l-10 4.5L2 9Z"/><path d="M6.5 11.2v5c3 2.8 8 2.8 11 0v-5M21.5 9.5v6"/></svg><span>Libri</span></button><button type="button" data-go="sal" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" opacity="0.3" d="M4.5 6h15M4.5 12h15M4.5 18h15"/><path stroke-width="3" d="M4.5 6h12M4.5 12h8M4.5 18h4"/></svg><span>SAL</span></button><button type="button" data-go="notes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h13a2 2 0 0 1 2 2V14L14 20.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M20.5 14H16a2 2 0 0 0-2 2v4.5"/></svg><span>Note</span></button><button type="button" data-go="documents" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg><span>Documenti</span></button><button type="button" data-go="projects" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>Progetti</span></button><button type="button" data-go="pickup" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M5 5v14"/><path d="M10 5.5 20 12l-10 6.5Z"/></svg><span>Riprendi</span></button></div></div>
- <div class="stage"><button class="shot" type="button"><img id="pagina" loading="lazy" src="img/console/pickup-scuro.webp?v=0fc55b50" width="1600" height="1000" alt="La pagina Riprendi di Twice" data-alt="La pagina {} di Twice"></button></div>
-</div></section>
+ <figure class="app" data-prova="prova/it.html" data-titolo="Twice, da provare">
+  <a class="salta" href="#fondo">Salta la prova</a>
+  <div class="finestra"><img src="prova/foto-it.webp?v=c4bfe910" width="1784" height="1380" alt="La Home di Twice: l’attività da riprendere, le ore di oggi, le scadenze e i progetti in evidenza"></div>
+  <figcaption><span class="ferma">Twice su Windows, con dati inventati.</span><span class="viva">È l’app vera, con dati inventati. Usala pure: quando ricarichi torna com’era.</span></figcaption>
+ </figure>
+</div>
 
-<section data-tab="dati" class="data" id="dati"><div class="wrap">
- <h2>Dati e privacy</h2>
- <div class="duo">
-  <div><h3>Dati sul tuo PC</h3><p>Niente cloud e niente account. Quello che scrivi resta sotto il tuo controllo.</p></div>
-  <div><h3>Nessun agent AI</h3><p>Dentro Twice non c’è nessun agent. Le tue note e le informazioni dei clienti non vanno a nessun modello.</p></div>
-  <div><h3>Backup live</h3><p>Con il backup live, Twice copia il tuo lavoro in una cartella a tua scelta, anche sincronizzata con un drive.</p></div>
-  <div><h3>Uso offline</h3><p>Twice funziona senza connessione a internet.</p></div>
- </div>
- <ul>
-  <li><strong>Cifratura con password</strong>Il vault si apre solo con la tua password.</li>
-  <li><strong>Backup automatico</strong>Ogni giorno o ogni settimana, nella cartella che scegli tu.</li>
-  <li><strong>Nessuna connessione nascosta</strong>Twice cerca aggiornamenti solo se lo chiedi tu.</li>
- </ul>
-</div></section>
-
-<section data-tab="funzioni" class="paper band" id="funzioni"><div class="wrap"><h2>Funzionalità</h2></div></section>
-
-<section data-tab="funzioni"><div class="wrap">
-
- <article class="step"><div><h3>Manuale</h3><p>Per ogni progetto, cosa fa oggi il software: aree, proprietà e risorse in una pagina, con i Topic da cui nasce. Si esporta in un documento aperto (.odt).</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/manual-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="Manuale di un progetto: le proprietà, le risorse e le aree, una sotto l’altra"></button></article>
-
- <article class="step"><div><h3>Riprendi</h3><p>Tutte le attività aperte in una pagina, progetto per progetto.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/pickup-dettaglio-scuro.webp?v=0fc55b50" width="1800" height="1200" alt="Riprendi: due progetti in evidenza con le loro attività"></button></article>
-
- <article class="step"><div><h3>Ciclo di vita</h3><p>I componenti finiti, divisi per ambiente: vedi cosa deve ancora essere rilasciato.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/pipeline-scuro.webp?v=0fc55b50" width="1800" height="1100" alt="Ciclo di vita: componenti finiti divisi tra Sviluppo, Collaudo e Produzione"></button></article>
-
- <article class="step"><div><h3>SAL</h3><p>Per ogni progetto, la fase, cosa è successo e cosa viene dopo.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/sal-scuro.webp?v=0fc55b50" width="1800" height="1000" alt="SAL del giorno: fase e note per ogni progetto"></button></article>
-
- <article class="step"><div><h3>Libri</h3><p>Le soluzioni ai problemi risolti, raccolte in pagine e libri.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/learn-scuro.webp?v=0fc55b50" width="1800" height="1160" alt="Libri: pagine raccolte per argomento, ogni libro con il suo colore"></button></article>
-
- <article class="step"><div><h3>Documenti</h3><p>Tutti i file importati in una pagina: li cerchi per nome o progetto, li apri e torni al lavoro a cui sono collegati.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/documents-scuro.webp?v=0fc55b50" width="1800" height="1040" alt="Documenti: i file importati, ognuno con il progetto a cui è collegato"></button></article>
-</div></section>
-
-<section data-tab="funzioni" class="paper"><div class="wrap org">
- <div class="head"><h2>Organizzazione del lavoro</h2><p>Note, date e documenti stanno accanto al lavoro a cui si riferiscono.</p></div>
- <div class="box b0"><div><strong>Vault</strong><span>Tutto il tuo lavoro</span></div>
- <div class="box b1"><div><strong>Account</strong><span>Il cliente</span></div>
-  <div class="box b2"><div><strong>Project</strong><span>Un suo progetto</span></div>
-   <div class="box b3"><div><strong>Topic</strong><span>Un problema da risolvere o qualcosa da sviluppare</span></div>
-    <div class="b4"><div><strong>Item</strong><span>Il primo passo</span></div><div><strong>Item</strong><span>Il passo dopo</span></div><div><strong>Item</strong><span>L’ultimo passo</span></div></div>
- </div></div></div></div>
-</div></section>
-
-<section data-tab="funzioni"><div class="wrap">
- <div class="head"><h2>Tempo, calendario e note</h2></div>
- <div class="trio">
-  <figure><button class="shot" type="button"><img loading="lazy" src="img/time-scuro.webp?v=0fc55b50" width="1800" height="1240" alt="Tempo: grafico ad anello con le ore del mese divise per progetto"></button><figcaption><h3>Tempo</h3><p>Un timer registra le ore e un grafico le divide per progetto. Il report si esporta in CSV o PDF.</p></figcaption></figure>
-  <figure><button class="shot" type="button"><img loading="lazy" src="img/calendar-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="Calendario: scadenze e attività del mese"></button><figcaption><h3>Calendario</h3><p>Scadenze e attività pianificate, giorno per giorno.</p></figcaption></figure>
-  <figure><button class="shot" type="button"><img loading="lazy" src="img/notes-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="Una nota con un link a un’attività, un blocco di codice e una lista da spuntare"></button><figcaption><h3>Note</h3><p>La nota veloce del giorno e un elenco in cui cercare. Con codice, liste da spuntare e link ai tuoi progetti.</p></figcaption></figure>
- </div>
-</div></section>
-
-<section data-tab="panoramica" class="paper"><div class="wrap org">
- <h2>Leggerezza</h2>
- <div class="why"><p>Twice è molto leggera: si apre subito e ha solo quello che serve.</p></div>
-</div></section>
-
-<section data-tab="panoramica"><div class="wrap why">
- <h2>Come nasce Twice</h2>
- <p>Quando lavoro non voglio perdere informazioni, e voglio ritrovarle subito. Le “work app” che ho provato erano over-engineered. Una work app deve semplificarti il lavoro, non diventare un lavoro in più. Così ne ho costruita una su misura: Twice.</p>
- <p>La uso ogni giorno e continuo a migliorarla per avvicinarmi sempre più al perfetto equilibrio tra ricchezza di funzionalità e facilità d’uso.</p>
-</div></section>
-
-<section data-tab="novita" id="novita"><div class="wrap">
- <div class="head"><h2>Novità</h2><p>Le versioni importanti di Twice. Le correzioni sono nella <a href="https://github.com/federicomosca/twice/releases">pagina delle versioni</a>.</p></div>
-
- <article class="step"><div><p class="ver">2.9 · 28 dicembre 2026</p><h3>Il Manuale di ogni progetto</h3><p>Aree con il loro testo, proprietà a scelta, risorse raccolte da tutto il progetto, template ed export in .odt. Alla chiusura di un Topic, Twice chiede cosa aggiungere.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/manual-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="Manuale di un progetto"></button></article>
-
- <article class="step"><div><p class="ver">2.8 · 28 dicembre 2026</p><h3>Documenti e Portfolio</h3><p>Tutti i file del vault in una pagina, con la ricerca. Progetti e account sono due viste della pagina Portfolio, e le note sono più semplici.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/documents-scuro.webp?v=0fc55b50" width="1800" height="1040" alt="La pagina Documenti"></button></article>
-
- <article class="step"><div><p class="ver">2.6 · 24 dicembre 2026</p><h3>Trascinamento e rilascio in produzione</h3><p>Sposti gli Item trascinandoli. Il Ciclo di vita ha la colonna Produzione, e ogni pagina ha un aiuto che spiega da dove partire.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/pipeline-scuro.webp?v=0fc55b50" width="1800" height="1100" alt="La pagina Ciclo di vita"></button></article>
-
- <article class="step"><div><p class="ver">2.5 · 23 dicembre 2026</p><h3>Tempo e Libri</h3><p>La pagina Tempo riparte da un grafico: clicchi una fetta e scendi fino agli Item. Le soluzioni trovate si raccolgono nei Libri.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/time-scuro.webp?v=0fc55b50" width="1800" height="1240" alt="La pagina Tempo"></button></article>
-
- <article class="step"><div><p class="ver">2.4 · 23 dicembre 2026</p><h3>Nuovo editor e italiano</h3><p>Il Markdown si formatta mentre scrivi, con [[ colleghi progetti, Topic e note, e l’app parla italiano.</p></div>
- <button class="shot" type="button"><img loading="lazy" src="img/notes-scuro.webp?v=0fc55b50" width="1800" height="1280" alt="Una nota con link, codice e lista"></button></article>
-</div></section>
-
-<section class="get" id="scarica"><div class="wrap">
- <h2>Download</h2><p>Per Windows a 64 bit, in italiano e in inglese.</p>
- <a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica per Windows</a>
- <p>Il codice è aperto: lo trovi su <a href="https://github.com/federicomosca/twice">GitHub</a>.</p>
-</div></section>
+<section class="due" id="installa">
+ <h2 tabindex="-1" data-scarica="Si sta scaricando. Poi si installa così">Come si installa</h2>
+ <ol>
+  <li><div class="scena file"><b id="file">TWICE_x64-setup.exe</b><span>Cartella Download</span></div><p data-altrove="Nella pagina di GitHub scarica il file che finisce per x64-setup.exe, poi aprilo.">Apri il file che hai scaricato. Se il browser lo trattiene, scegli di tenerlo.</p></li>
+  <li><div class="scena blu"><b>PC protetto da Windows</b><span>Microsoft Defender SmartScreen ha impedito l’avvio di un’app non riconosciuta.</span><u class="qui">Ulteriori informazioni</u></div><p>Windows non conosce ancora Twice. Premi «Ulteriori informazioni».</p></li>
+  <li><div class="scena blu"><b>PC protetto da Windows</b><span class="tasti"><i class="qui">Esegui comunque</i><i>Non eseguire</i></span></div><p>Poi «Esegui comunque», e segui l’installazione.</p></li>
+ </ol>
+ <p class="perche">L’avviso compare perché l’installer non ha ancora una firma digitale. Se vuoi controllare cosa fa Twice, <a href="https://github.com/federicomosca/twice">il codice è su GitHub</a>.</p>
+</section>
 </main>
 
-<footer><div class="wrap"><span>Twice è un progetto di Federico Mosca, open source con licenza MIT</span><a href="https://www.dogsproject.it/">Dogs Project</a><a href="https://github.com/federicomosca/twice/releases">Versioni</a><a href="https://github.com/federicomosca/twice">GitHub</a><p><a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">Code signing policy</a>. I tuoi dati restano sul tuo PC: Twice si collega a internet solo per gli aggiornamenti.</p><p>Privacy del sito: niente cookie e niente statistiche. Il sito è ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>). La scelta tra chiaro e scuro resta nel tuo browser.</p></div></footer>
+<footer id="fondo" tabindex="-1">
+ <p>I tuoi dati restano sul tuo PC.</p><p>Il codice è aperto, <a href="https://github.com/federicomosca/twice">su GitHub</a>.</p><p>Questo sito non usa cookie né statistiche.</p>
+ <small>Twice è di Federico Mosca, con licenza MIT. <a href="https://www.dogsproject.it/">Dogs Project</a>, <a href="https://github.com/federicomosca/twice/releases">Versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">Code signing policy</a>. Il sito è ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>). Quello che scrivi nella prova resta nel tuo browser e si azzera alla visita dopo.</small>
+</footer>
 
-<dialog id="zoom" aria-label="Schermata ingrandita"><button type="button">Chiudi</button><div class="scroll"><img alt=""></div></dialog>
-
-<script src="page.js?v=0fc55b50"></script>
+<svg class="misure" aria-hidden="true" data-due="Due volte. Ora puoi tagliare."></svg>
+<script src="page.js?v=c4bfe910"></script>
 </body>
 </html>

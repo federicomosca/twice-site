@@ -7,8 +7,8 @@ import glob
 import hashlib
 import re
 
-file = sorted(['style.css', 'page.js', 'favicon.svg', 'twice.svg', 'font/inter.woff2']
-              + glob.glob('img/**/*.webp', recursive=True))
+file = sorted(['style.css', 'page.js', 'favicon.svg', 'twice.svg']
+              + glob.glob('font/*.woff2') + glob.glob('prova/*.webp'))
 v = hashlib.sha256(b''.join(open(f, 'rb').read() for f in file)).hexdigest()[:8]
 for pagina in ('index.html', 'en/index.html'):
     html = open(pagina, encoding='utf-8').read()
