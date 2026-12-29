@@ -34,14 +34,17 @@
  if(location.hash==='#installa')apri(false);
 
  // Il pulsante punta all'installer dell'ultima versione. Se GitHub non risponde apre la pagina delle versioni.
- const scarica=$('[data-download]'), passo=$('[data-altrove]');
+ const scarica=document.querySelectorAll('[data-download]'), passo=$('[data-altrove]');
  let diretto=false;
- scarica.target='_blank';
- scarica.addEventListener('click',()=>{if(!diretto)passo.textContent=passo.dataset.altrove;apri(diretto)});
+ for(const a of scarica){
+  a.target='_blank';
+  a.addEventListener('click',()=>{if(!diretto)passo.textContent=passo.dataset.altrove;apri(diretto)});
+ }
  fetch('https://api.github.com/repos/federicomosca/twice/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(rel=>{
   const f=(rel.assets||[]).find(a=>/_x64-setup\.exe$/i.test(a.name));
   if(!f)return;
-  diretto=true;scarica.href=f.browser_download_url;scarica.removeAttribute('target');
+  diretto=true;
+  for(const a of scarica){a.href=f.browser_download_url;a.removeAttribute('target')}
   const v=$('#versione'),peso=numero(f.size/1e6)+' MB';
   v.textContent=v.dataset.testo.replace('{}',String(rel.tag_name).replace(/^v/,''));
   $('#peso').textContent=peso;$('#lato').removeAttribute('visibility');$('#file').textContent=f.name;
@@ -49,35 +52,19 @@
  }).catch(()=>{});
 
  // Sul telefono Twice non si installa: il link si manda al PC
- const manda=$('#manda'), indirizzo=$('link[rel=canonical]').href;
+ const indirizzo=$('link[rel=canonical]').href;
  if(matchMedia('(pointer:coarse) and (max-width:859px)').matches&&(navigator.share||navigator.clipboard)){
-  scarica.hidden=true;manda.hidden=false;
-  manda.addEventListener('click',async()=>{
-   try{
-    if(navigator.share)await navigator.share({title:'Twice',url:indirizzo});
-    else{await navigator.clipboard.writeText(indirizzo);manda.textContent=manda.dataset.fatto}
-   }catch{}
-  });
+  for(const a of scarica)a.hidden=true;
+  for(const manda of document.querySelectorAll('[data-manda]')){
+   manda.hidden=false;
+   manda.addEventListener('click',async()=>{
+    try{
+     if(navigator.share)await navigator.share({title:'Twice',url:indirizzo});
+     else{await navigator.clipboard.writeText(indirizzo);manda.textContent=manda.dataset.fatto}
+    }catch{}
+   });
+  }
  }
-
- // Twice vero prende il posto della fotografia appena è pronto; se non parte, resta la fotografia
- const app=$('.app'), largo=matchMedia('(min-width:860px)');
- const accendi=()=>{
-  if(!largo.matches||$('iframe',app))return;
-  const f=document.createElement('iframe');
-  f.title=app.dataset.titolo;f.src=app.dataset.prova;
-  f.addEventListener('load',()=>{
-   let volte=0;
-   const attesa=setInterval(()=>{
-    const pronta=f.contentDocument?.querySelector('main h1');
-    if(pronta)app.classList.add('pronta');
-    if(pronta||++volte>150)clearInterval(attesa);
-   },100);
-  });
-  $('.finestra').append(f);
- };
- largo.addEventListener('change',accendi);
- if(document.readyState==='complete')accendi();else addEventListener('load',accendi);
 
  // Il gioco nascosto: si trascina sul tappetino e si misura. Due volte, poi si taglia.
  const misure=$('.misure');
@@ -94,7 +81,7 @@
  const punto=e=>({x:e.pageX,y:e.pageY});
  addEventListener('pointerdown',e=>{
   // con il dito si scorre e basta
-  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra'))return;
+  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra,.capitolo,.fine'))return;
   e.preventDefault();da=punto(e);lunga=0;misure.replaceChildren();
  });
  addEventListener('pointermove',e=>{if(da)lunga=disegna(da,punto(e))});

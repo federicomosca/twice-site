@@ -4,8 +4,8 @@ Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHu
 
 - `index.html` è la pagina in italiano, `en/index.html` quella in inglese. Ogni modifica va fatta in entrambe.
 - `style.css` e `page.js` sono condivisi.
-- `prova/` è Twice che gira dentro la pagina, con dati inventati. Non si modifica a mano: si rifà a ogni versione con `cd aggiorna && npm install && npm run aggiorna` (serve Chrome e la repo di Twice, con i suoi `node_modules`, accanto a questa). Usa l’ultima versione pubblicata.
-- I dati inventati sono in `aggiorna/dati.mjs`. Dentro la prova è sempre il giorno scritto lì in `OGGI`, e ogni visita riparte da zero.
+- Le fotografie in `img/` e l’elenco delle ultime novità si rifanno a ogni versione con `cd aggiorna && npm install && npm run aggiorna` (serve Chrome e la repo di Twice, con i suoi `node_modules`, accanto a questa). Usa l’ultima versione pubblicata. Le novità vengono da `src/changelog.json` e stanno tra i commenti `novità` e `fine novità`: lì non si scrive a mano.
+- `aggiorna/foto.mjs` dice quale pezzo di Twice si fotografa, `aggiorna/dati.mjs` contiene i dati inventati. Nelle fotografie è sempre il giorno scritto lì in `OGGI`.
 - `favicon.svg` e `twice.svg` vengono dalla repo di Twice (`public/favicon.svg` e `brand/wordmark-on-light.svg`).
 - Prima di pubblicare, esegui `python3 versione.py`: così chi ha già visitato il sito riceve i file nuovi.
 

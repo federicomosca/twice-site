@@ -1,4 +1,4 @@
-// Dati inventati della prova. Ogni testo è una coppia [italiano, inglese].
+// Dati inventati delle fotografie. Ogni testo è una coppia [italiano, inglese].
 // Le tabelle sono in src/db/schema.ts, nella repo di Twice.
 
 export const OGGI = '2026-12-15'
@@ -26,9 +26,8 @@ export function riempi(db, lingua) {
     ['soci', 'nord', t('Portale Soci', 'Member Portal'), 1, 0, 1],
     ['crm', 'blu', 'CRM Marketing', 1, 1, 0],
     ['iso', 'int', t('Certificazione ISO', 'ISO Certification'), 0, 0, 0],
-    ['erp', 'agri', t('Integrazione ERP', 'ERP Integration'), 0, 0, 1],
+    ['erp', 'agri', t('Integrazione ERP', 'ERP Integration'), 1, 2, 1],
     ['mag', 'agri', t('Magazzino', 'Warehouse'), 0, 0, 0],
-    ['twice', null, 'Twice', 1, -1, 0],
   ].forEach(([id, account_id, name, hot, hot_sort_order, online], i) =>
     metti('projects', {
       id, account_id, name, hot, hot_sort_order, online,
@@ -44,11 +43,10 @@ export function riempi(db, lingua) {
     ['consenso', 'crm', t('Consenso newsletter', 'Newsletter consent'), 2, '12-22', 'testing'],
     ['ordini', 'erp', t('Sincronizzazione ordini', 'Order sync'), 2, '12-21', 'development'],
     ['audit', 'iso', t('Preparazione audit', 'Audit preparation'), 2, '12-29', null],
-    ['provare', 'twice', t('Provare Twice', 'Try Twice'), 1, '12-15', null],
   ].forEach(([id, project_id, title, priority, scadenza, stage], i) =>
     metti('topics', {
       id, project_id, title, priority, stage,
-      due_at: quando(scadenza, '00:00:00'),
+      due_at: quando(scadenza, '00:00:00'), start_date: quando('11-30'),
       created_at: quando('11-02', `09:0${9 - i}:00`),
       updated_at: quando('12-10', `0${9 - i}:00:00`),
     }),
@@ -62,35 +60,17 @@ export function riempi(db, lingua) {
       created_at: creato, updated_at: creato, ...extra,
     })
   }
-  const entro = (g) => ({ due_at: quando(g, '00:00:00') })
-
-  // Il progetto che spiega la prova
-  item('clicca', 'twice', 'provare', t('Clicca dove ti pare', 'Click anywhere you like'), 'todo', {
-    ...entro('12-15'),
-    body: t(
-      'Questa è l’app vera, con dati inventati. Scrivi, sposta, cancella: quando ricarichi la pagina torna tutto come prima.\n\nQui è sempre martedì 15 dicembre.',
-      'This is the real app, with made-up data. Write, move, delete: reload the page and everything is back as it was.\n\nIn here it is always Tuesday 15 December.',
-    ),
-  })
-  item('scarica', 'twice', 'provare', t('Scarica Twice', 'Download Twice'), 'todo', {
-    ...entro('12-15'),
-    urls_on: 1,
-    body: t('Il pulsante arancione è su questa pagina, fuori dalla finestra dell’app.', 'The orange button is on this page, outside the window of the app.'),
-  })
-  metti('entity_links', {
-    id: 'u0', owner_kind: 'item', owner_id: 'scarica', link_kind: 'url', sort_order: 0, created_at: quando('12-01'),
-    value: 'https://github.com/federicomosca/twice/releases/latest', title: t('Ultima versione', 'Latest version'),
-  })
+  const entro = (g, da) => ({ due_at: quando(g, '00:00:00'), ...(da && { start_date: quando(da) }) })
 
   // Lavoro ancora aperto
-  item('token', 'soci', 'accesso', t('Gestire il token di sessione scaduto', 'Handle expired session token'), 'in_progress', entro('12-16'))
+  item('token', 'soci', 'accesso', t('Gestire il token di sessione scaduto', 'Handle expired session token'), 'in_progress', entro('12-16', '12-02'))
   item('uat', 'soci', 'accesso', t('Fare il collaudo con il cliente', 'Walk through UAT with the customer'), 'todo', entro('12-17'))
   item('pdf', 'soci', 'download', t('Anteprima PDF', 'PDF preview'), 'todo')
   item('elenco', 'soci', 'download', t('Elencare i documenti per anno', 'List documents by year'), 'todo', entro('12-21'))
-  item('regole', 'crm', 'punteggio', t('Concordare le regole con le vendite', 'Agree scoring rules with sales'), 'in_progress', entro('12-16'))
-  item('notturno', 'crm', 'punteggio', t('Calcolo notturno del punteggio', 'Nightly score calculation'), 'todo', entro('12-17'))
+  item('regole', 'crm', 'punteggio', t('Concordare le regole con le vendite', 'Agree scoring rules with sales'), 'in_progress', entro('12-16', '12-09'))
+  item('notturno', 'crm', 'punteggio', t('Calcolo notturno del punteggio', 'Nightly score calculation'), 'todo', entro('12-17', '12-07'))
   item('testo', 'crm', 'consenso', t('Testo del consenso dal legale', 'Consent text from legal'), 'suspended')
-  item('doppi', 'erp', 'ordini', t('Ordini inviati due volte', 'Orders sent twice'), 'todo', entro('12-18'))
+  item('doppi', 'erp', 'ordini', t('Ordini inviati due volte', 'Orders sent twice'), 'todo', entro('12-14', '12-09'))
   item('riprova', 'erp', 'ordini', t('Riprovare gli invii falliti', 'Retry failed sends'), 'todo')
   item('accessi', 'iso', 'audit', t('Aggiornare l’elenco degli accessi', 'Update access list'), 'todo', entro('12-29'))
 
@@ -138,7 +118,7 @@ export function riempi(db, lingua) {
   ;[
     ['soci', 1, 0, 1, '#2f7d5d', t('Collaudo con il cliente giovedì.\nPoi: correggere il token scaduto e rilasciare venerdì.', 'UAT with the customer on Thursday.\nNext: fix the expired token, then go-live on Friday.')],
     ['crm', 1, 1, 0, '#3d6ea8', t('Regole del punteggio da confermare con le vendite.\nIn attesa del testo del consenso dal legale.', 'Scoring rules to confirm with sales.\nWaiting for the consent text from legal.')],
-    ['erp', 0, 1, 0, '#c46a3a', t('Ordini duplicati: causa trovata, correzione prevista questa settimana.', 'Duplicate orders: cause found, fix planned this week.')],
+    ['erp', 1, 1, 0, '#c46a3a', t('Ordini duplicati: causa trovata, correzione prevista questa settimana.', 'Duplicate orders: cause found, fix planned this week.')],
   ].forEach(([project_id, hot, developments, uat, color, notes], sort_order) =>
     metti('progress_entries', {
       id: `s-${project_id}`, progress_report_id: 'sal', project_id, hot, developments, uat, color, notes, sort_order,
@@ -148,7 +128,7 @@ export function riempi(db, lingua) {
   // Note
   const nota = (id, kind, title, body, creata, aggiornata) =>
     metti('notes', { id, kind, title, body, created_at: creata, updated_at: aggiornata })
-  nota('oggi', 'daily', OGGI, '', quando('12-15', '08:30:00'), quando('12-15', '08:30:00'))
+  nota('oggi', 'daily', OGGI, t('Chiamare NordCoop per la data del rilascio.\n\n- [x] spedire il verbale\n- [ ] chiedere l’accesso al nuovo server', 'Call NordCoop about the release date.\n\n- [x] send the report\n- [ ] ask for access to the new server'), quando('12-15', '08:30:00'), quando('12-15', '08:30:00'))
   nota(
     'query', 'knowledge',
     t('Query utili per l’archivio soci', 'Useful queries for the member archive'),

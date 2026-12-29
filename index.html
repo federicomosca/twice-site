@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twice per Windows</title>
-<meta name="claude:search" content="Pagina di Twice, app gratuita e open source per Windows per appunti, progetti e ore di lavoro. Si prova l’app vera nella pagina, con dati inventati, e si scarica l’installer. Sembra un tappetino da taglio verde con righelli, un foglio di carta e un taglierino arancione.">
-<meta name="description" content="Twice tiene appunti, progetti e ore di lavoro in un posto solo, sul tuo PC. Gratis, per Windows. Si prova qui, senza installare niente.">
+<meta name="claude:search" content="Pagina di Twice, app gratuita e open source per Windows per appunti, progetti e ore di lavoro. Racconta le funzioni una per una, con i dettagli da aprire, come si configura il vault, dove stanno i dati e le ultime novità. Sembra un tappetino da taglio verde con righelli, fogli di carta e un taglierino arancione.">
+<meta name="description" content="Twice tiene appunti, progetti e ore di lavoro in un posto solo, sul tuo PC. Gratis, per Windows, in italiano e in inglese.">
 <link rel="canonical" href="https://twice-app.com/">
 <link rel="alternate" hreflang="it" href="https://twice-app.com/">
 <link rel="alternate" hreflang="en" href="https://twice-app.com/en/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=d234c1d4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=edf2781d">
 <!-- ?v= cambia a ogni pubblicazione con versione.py -->
-<link rel="stylesheet" href="style.css?v=d234c1d4">
+<link rel="stylesheet" href="style.css?v=edf2781d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -23,13 +23,13 @@
  <section class="uno">
   <div class="foglio">
    <div class="testo">
-    <h1><img src="twice.svg?v=d234c1d4" alt="Twice" width="530" height="132"></h1>
+    <h1><img src="twice.svg?v=edf2781d" alt="Twice" width="530" height="132"></h1>
     <p class="frase">Appunti, progetti e ore di lavoro in un posto solo, sul tuo PC. <span>È gratis.</span></p>
    </div>
    <div class="azione">
     <div class="quotato">
      <a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a>
-     <button class="btn" type="button" id="manda" data-fatto="Link copiato" hidden>Mandati il link al PC</button>
+     <button class="btn" type="button" data-manda data-fatto="Link copiato" hidden>Mandati il link al PC</button>
      <svg class="quote" viewBox="0 0 9.2 4.8" role="img" aria-label="Windows 64 bit"><path d="M.1 1.3V.3M7.5 1.3V.3M.1.6H7.5M-.02.72l.24-.24M7.38.72l.24-.24M.1 3.5V4.5M7.5 3.5V4.5M.1 4.2H7.5M-.02 4.32l.24-.24M7.38 4.32l.24-.24"/><text x="3.8" y=".4" id="versione" data-testo="versione {}">ultima versione</text><text x="3.8" y="4.7">Windows 64 bit</text><g id="lato" visibility="hidden"><path d="M7.7 1.45H8.5M7.7 3.35H8.5M8.2 1.45V3.35M8.08 1.57l.24-.24M8.08 3.47l.24-.24"/><text id="peso" transform="translate(8.6 2.4) rotate(90)"></text></g></svg>
     </div>
     <a class="come" href="#installa">Come si installa</a>
@@ -39,10 +39,9 @@
   <svg class="taglierino" viewBox="0 0 400 150" aria-hidden="true"><g transform="rotate(14 20 20)"><path class="ombra" d="M34 40 90 26H390a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H90L62 80Z"/><path fill="#dfe7ea" d="M2 10H100V50H30Z"/><path fill="#a9b7bd" d="M2 10 30 50H100V40H36L12 10Z"/><path stroke="#7d8c93" stroke-width="2" d="m40 10 14 40M62 10l14 40M84 10l12 34"/><path fill="#ff6a3d" d="M92 2H372a18 18 0 0 1 18 18V44a18 18 0 0 1-18 18H92L80 50V12Z"/><path fill="#c9431b" d="M80 44H390a18 18 0 0 1-18 18H92L80 50Z"/><rect fill="#4c1605" x="112" y="22" width="190" height="14" rx="7"/><rect fill="#20302a" x="150" y="14" width="46" height="30" rx="5"/><path stroke="#50665c" stroke-width="3" d="M160 18v22M168 18v22M176 18v22M184 18v22"/></g></svg>
  </section>
 
- <figure class="app" data-prova="prova/it.html" data-titolo="Twice, da provare">
-  <a class="salta" href="#fondo">Salta la prova</a>
-  <div class="finestra"><img src="prova/foto-it.webp?v=d234c1d4" width="1784" height="1380" alt="La Home di Twice: l’attività da riprendere, le ore di oggi, le scadenze e i progetti in evidenza"></div>
-  <figcaption><span class="ferma">Twice su Windows, con dati inventati.</span><span class="viva">È l’app vera, con dati inventati. Usala pure: quando ricarichi torna com’era.</span></figcaption>
+ <figure class="app">
+  <div class="finestra"><img src="img/home-it.webp?v=edf2781d" width="2560" height="1600" alt="La Home di Twice: l’attività da riprendere, le ore di oggi, le scadenze e i progetti in evidenza"></div>
+  <figcaption>La Home di Twice. I dati sono inventati.</figcaption>
  </figure>
 </div>
 
@@ -55,14 +54,162 @@
  </ol>
  <p class="perche">L’avviso compare perché l’installer non ha ancora una firma digitale. Se vuoi controllare cosa fa Twice, <a href="https://github.com/federicomosca/twice">il codice è su GitHub</a>.</p>
 </section>
+
+<nav class="indice" aria-label="In questa pagina"><a href="#perche">Perché è fatta così</a><a href="#fare">Sapere cosa fare</a><a href="#lavoro">Seguire il lavoro</a><a href="#sapere">Ritrovare quello che sai</a><a href="#vault">Il vault, come ti è comodo</a><a href="#dati">I tuoi dati</a><a href="#novita">Ultime novità</a></nav>
+
+<section class="capitolo" id="perche">
+ <h2>Perché è fatta così</h2>
+ <div class="blocco"><div><p>Quando lavoro non voglio perdere informazioni, e voglio ritrovarle subito. Twice nasce da qui, e cresce cercando un equilibrio: tante funzioni, ma chiare e facili da usare.</p><p>Per questo l’interfaccia mostra subito quello che serve più spesso. Il resto si apre con un clic, quando lo cerchi, e non riempie lo schermo.</p><p>Nove pulsanti, ognuno con il suo nome, portano a tutte le pagine.</p></div>
+ <img src="img/console-it.webp?v=edf2781d" loading="lazy" width="544" height="724" alt="I nove pulsanti di Twice: Tempo, Rilasci, Calendario, Libri, SAL, Note, Documenti, Portfolio, Riprendi. Sopra c’è il timer"></div>
+</section>
+
+<section class="capitolo" id="fare">
+ <h2>Sapere cosa fare</h2>
+ <article class="blocco"><div><h3>Home</h3><p>L’ultima attività su cui hai lavorato, le ore di oggi, quello che scade nei prossimi sette giorni e i progetti in evidenza.</p>
+  <details><summary>Nel dettaglio</summary><ul><li><b>Riprendi</b> fa ripartire il timer sull’attività che avevi lasciato.</li><li>Quello che è in ritardo è in rosso, con un punto esclamativo.</li><li>Scegli tu quale pagina si apre all’avvio, anche l’ultima che stavi usando.</li></ul></details></div>
+ <img src="img/adesso-it.webp?v=edf2781d" loading="lazy" width="904" height="1332" alt="Home: l’attività da riprendere, le ore di oggi e l’elenco delle scadenze"></article>
+ <article class="blocco"><div><h3>Riprendi</h3><p>Tutto quello che è ancora aperto, progetto per progetto.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>I progetti in evidenza stanno in cima, nell’ordine che decidi tu.</li><li>Quelli con sole attività sospese vanno in fondo, separati dagli altri.</li><li>Da qui aggiungi un Topic o un Item senza aprire il progetto.</li></ul></details></div>
+ <img src="img/riprendi-it.webp?v=edf2781d" loading="lazy" width="888" height="776" alt="Riprendi: un progetto in evidenza, con i suoi Topic e le attività aperte"></article>
+ <article class="blocco"><div><h3>Calendario</h3><p>Le scadenze del mese. Sotto, una barra per ogni attività va dall’inizio del lavoro alla scadenza e dice quanti giorni restano.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>La prima a scadere è in cima.</li><li>Da un giorno del mese aggiungi un Topic o un Item con quella scadenza.</li><li>Se vuoi, segni l’ora di arrivo in ufficio e Twice calcola quella di uscita.</li></ul></details></div>
+ <img src="img/calendario-it.webp?v=edf2781d" loading="lazy" width="872" height="552" alt="Calendario: per ogni attività una barra va dall’inizio alla scadenza e dice quanti giorni restano"></article>
+</section>
+
+<section class="capitolo" id="lavoro">
+ <h2>Seguire il lavoro</h2>
+ <article class="blocco"><div><h3>Topic e Item</h3><p>Un progetto è fatto di Topic: problemi da risolvere o cose da costruire. Ogni Topic è diviso in Item, i singoli passi.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Stato, fase, scadenza e timer stanno in alto e si cambiano con un clic.</li><li>Un Item può dipendere da un altro, bloccarlo o essergli collegato.</li><li>Trascini un Item su un altro stato o su un altro Topic.</li><li>Note, link, cartelle del PC e documenti stanno accanto al lavoro a cui servono.</li><li>I progetti sono raggruppati per cliente.</li></ul></details></div>
+ <img src="img/topic-it.webp?v=edf2781d" loading="lazy" width="844" height="1214" alt="Un Topic: stato, fase, scadenza, timer e i suoi Item divisi per stato"></article>
+ <article class="blocco"><div><h3>Tempo</h3><p>Un timer registra le ore mentre lavori. Un grafico le divide per cliente, progetto o Topic.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Il timer è visibile da ogni pagina e parte anche senza scegliere un’attività: la indichi dopo.</li><li>Un clic su una fetta del grafico scende fino ai singoli Item.</li><li>Le ore si aggiungono e si correggono anche a mano.</li><li>L’icona sulla barra di Windows dice se il timer gira o è in pausa.</li><li>Il report si copia come testo o si esporta in CSV e PDF.</li></ul></details></div>
+ <img src="img/tempo-it.webp?v=edf2781d" loading="lazy" width="888" height="800" alt="Tempo: un grafico ad anello divide le ore del mese per progetto"></article>
+ <article class="blocco"><div><h3>Rilasci</h3><p>I componenti finiti che devono ancora arrivare in produzione, divisi per fase.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Un componente passa alla fase dopo con la freccia, o trascinandolo.</li><li>Ogni Topic in Produzione dice quanti Item mancano, ed esce quando è tutto fatto e rilasciato.</li></ul></details></div>
+ <picture><source media="(max-width:560px)" srcset="img/rilasci-stretta-it.webp?v=edf2781d"><img src="img/rilasci-it.webp?v=edf2781d" loading="lazy" width="1632" height="866" alt="Rilasci: i componenti finiti, divisi tra Sviluppo, Collaudo e Produzione"></picture></article>
+ <article class="blocco"><div><h3>SAL</h3><p>Lo stato di ogni progetto, giorno per giorno, con le note per la prossima riunione.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Il SAL di oggi parte da quello precedente, così aggiorni solo ciò che è cambiato.</li><li>Quelli passati restano nello storico.</li><li>Per i colleghi Twice può tenere una pagina di sola lettura in una cartella condivisa. Note, documenti e ore non ci finiscono mai.</li></ul></details></div>
+ <img src="img/sal-it.webp?v=edf2781d" loading="lazy" width="892" height="922" alt="SAL: per ogni progetto la fase e le note del giorno"></article>
+</section>
+
+<section class="capitolo" id="sapere">
+ <h2>Ritrovare quello che sai</h2>
+ <article class="blocco"><div><h3>Note</h3><p>Appunti veloci, anche quando non sai ancora dove andranno.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Il testo si formatta mentre scrivi: elenchi, caselle da spuntare, tabelle.</li><li>Il codice ha i colori del suo linguaggio e un pulsante per copiarlo.</li><li>Con [[ colleghi un progetto, un Topic, un Item o un’altra nota. Il link segue i cambi di nome.</li><li>Una nota può diventare la pagina di un Libro o una parte del Manuale di un progetto.</li></ul></details></div>
+ <img src="img/nota-it.webp?v=edf2781d" loading="lazy" width="904" height="500" alt="Una nota con un link a un Item, un blocco di codice SQL e una lista da spuntare"></article>
+ <article class="blocco"><div><h3>Libri</h3><p>Raccolte per tema, per esempio front-end o back-end: ogni problema risolto diventa una pagina da ritrovare.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Le pagine si dividono in capitoli e si riordinano trascinandole.</li><li>Una pagina si collega ai progetti e ai Topic a cui serve, e lì compare.</li><li>Da un Item risolto crei la pagina con un pulsante.</li></ul></details></div>
+ <img src="img/libro-it.webp?v=edf2781d" loading="lazy" width="822" height="416" alt="Un Libro sull’autenticazione, con quattro pagine"></article>
+ <article class="blocco"><div><h3>Manuale</h3><p>Ogni progetto ha il suo: racconta cosa fa oggi il software, area per area, con i Topic da cui è nato.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Quando chiudi un Topic, Twice ti chiede due righe da aggiungere.</li><li>Le proprietà le decidi tu, per esempio ambienti e referenti.</li><li>Proprietà e aree si salvano come modello per il progetto successivo.</li><li>Si esporta in .odt, per Word, LibreOffice o Google Docs.</li></ul></details></div>
+ <img src="img/manuale-it.webp?v=edf2781d" loading="lazy" width="864" height="946" alt="Il Manuale di un progetto: due aree, ognuna con il testo e il Topic da cui nasce"></article>
+ <article class="blocco"><div><h3>Documenti</h3><p>Tutti i file importati in una pagina, ognuno con il lavoro a cui è collegato.</p>
+  <details><summary>Nel dettaglio</summary><ul><li>Li cerchi per nome o per progetto.</li><li>Li trascini nella pagina e li colleghi anche dopo.</li><li>Ogni file può arrivare a 50 MB, ed è salvato cifrato accanto al vault.</li></ul></details></div>
+ <img class="largo" src="img/documenti-it.webp?v=edf2781d" loading="lazy" width="1432" height="1064" alt="Documenti: i file importati, ognuno con il lavoro a cui è collegato"></article>
+</section>
+
+<section class="capitolo" id="vault">
+ <h2>Il vault, come ti è comodo</h2>
+ <div class="blocco"><div><p>Il vault è il tuo archivio: contiene tutto il lavoro. Lo adatti alle parole e alle abitudini che hai già.</p></div>
+ <img src="img/proprieta-it.webp?v=edf2781d" loading="lazy" width="844" height="526" alt="L’Editor delle proprietà: i nomi delle fasi si riscrivono in una tabella"></div>
+ <dl>
+   <div><dt>I nomi</dt><dd>Fasi, tipi, stati e priorità si chiamano come vuoi tu. Puoi aggiungere una fase e un tipo tuoi. Se li rinomini, Topic e Item si aggiornano.</dd></div>
+   <div><dt>Quello che non usi</dt><dd>Scadenze, priorità, link, cartelle e documenti si possono spegnere. Non si cancella niente: se li riaccendi, i dati sono ancora lì.</dd></div>
+   <div><dt>Più di un vault</dt><dd>Per esempio uno per il lavoro e uno personale. Quello nuovo può copiare le impostazioni di uno che hai già.</dd></div>
+   <div><dt>Le persone</dt><dd>Una piccola rubrica dei colleghi, per segnare chi lavora a cosa.</dd></div>
+   <div><dt>L’aspetto</dt><dd>Tema chiaro o scuro, italiano o inglese.</dd></div>
+   <div><dt>La giornata</dt><dd>Quanto dura la tua giornata di lavoro, e dopo quanto tempo senza timer Twice te lo ricorda.</dd></div>
+  </dl>
+</section>
+
+<section class="capitolo" id="dati">
+ <h2>I tuoi dati</h2>
+ <div class="blocco"><p>Restano sul tuo PC. Twice non chiede un account, non usa un cloud e dentro non ha nessun agent. Funziona anche senza internet.</p></div>
+ <dl>
+   <div><dt>Password</dt><dd>Il vault si può cifrare: si apre solo con la tua password, e può bloccarsi da solo dopo un po’ che non usi il PC.</dd></div>
+   <div><dt>Backup live</dt><dd>Una copia aggiornata circa 30 secondi dopo ogni modifica, nella cartella che scegli tu. Può essere anche quella del tuo drive.</dd></div>
+   <div><dt>Backup con data</dt><dd>Ogni giorno o ogni settimana. Decidi quante copie tenere.</dd></div>
+   <div><dt>Aggiornamenti</dt><dd>Twice li cerca solo se lo chiedi tu, o se attivi il controllo all’avvio.</dd></div>
+  </dl>
+</section>
+
+<section class="capitolo" id="novita">
+ <h2>Ultime novità</h2>
+ <div class="versioni"><p>Le versioni più recenti, con quello che è cambiato.</p>
+<!-- novità -->
+  <details><summary><span><b>4.0.0</b> <time datetime="2026-12-29">29 dicembre 2026</time><br>I documenti in file loro, e pagine più semplici per Item, Topic e progetti.</span></summary><ul>
+   <li><b>Nuovo</b> Documenti: ognuno ha un file suo, cifrato, accanto al vault. Salvare resta veloce anche con tanti documenti, e uno può arrivare a 50 MB invece di 5.</li>
+   <li><b>Migliorato</b> Al primo avvio il tuo vault viene convertito. La copia di prima resta in Impostazioni del vault → Dati finché non la elimini. Le versioni precedenti non aprono un vault convertito: aggiorna tutti i tuoi PC.</li>
+   <li><b>Migliorato</b> I backup hanno i documenti nella cartella “twice-attachments” accanto, e copiano solo quelli nuovi. Esporta crea un solo file .twice con tutto.</li>
+   <li><b>Nuovo</b> Calendario: sotto il mese, una barra per ogni Topic e Item va dall’inizio del lavoro alla scadenza e dice quanti giorni mancano. In alto ciò che scade prima.</li>
+   <li><b>Nuovo</b> Note: “Sposta in…” trasforma una nota in una pagina di un Libro o in una parte del Manuale di un progetto, con i suoi documenti. Se va in un Libro, i collegamenti alla nota continuano a funzionare.</li>
+   <li><b>Nuovo</b> Item: il pulsante del Libro crea un riferimento in un Libro o nel Manuale, con un collegamento per tornare all’Item.</li>
+   <li><b>Migliorato</b> Pagine di Item e Topic: tipo, stato, stage, scadenza e timer su due righe, la priorità accanto al titolo, Team e Topic dietro un’icona.</li>
+   <li><b>Migliorato</b> Pagina del progetto: URL, Percorsi locali e Documenti vengono prima dei Topic, le note dopo.</li>
+   <li><b>Migliorato</b> “Torna a” porta alla pagina da cui hai aperto quella in cui sei.</li>
+   <li><b>Migliorato</b> Colori degli stati: rosso da fare, blu in corso, ocra sospeso, bianco fatto ma ancora da rilasciare, grigio fatto. Un piccolo “!” rosso segna ciò che è in ritardo.</li>
+   <li><b>Migliorato</b> I Topic di un progetto sono in ordine di stato, come gli Item. La barra laterale mostra solo quelli con qualcosa da fare o da rilasciare.</li>
+   <li><b>Migliorato</b> Uno stage e un tipo tuoi, con il nome scelto nell’Editor delle proprietà: se li rinomini, Topic e Item seguono.</li>
+   <li><b>Migliorato</b> Nomi italiani per ciò che era ancora in inglese: HOT è In evidenza, Quick Items è Item sparsi, l’artifact è il componente. Ciclo di vita ora è Rilasci.</li>
+   <li><b>Corretto</b> Scadenza: l’anno non accetta più sei cifre.</li>
+  </ul></details>
+  <details><summary><span><b>3.4.0</b> <time datetime="2026-12-29">29 dicembre 2026</time><br>La Home mostra che cosa fare ora, la barra laterale ha i nomi e l’app è molto più veloce.</span></summary><ul>
+   <li><b>Nuovo</b> La Home mostra che cosa fare ora: l’Item da cui riprendere, le ore di oggi, ciò che è in ritardo o scade nei prossimi sette giorni e i progetti HOT.</li>
+   <li><b>Nuovo</b> Barra laterale: ogni pagina ha il suo nome sotto l’icona.</li>
+   <li><b>Migliorato</b> Il rosso è per ciò che è urgente: “Da fare” ora è neutro, e il cerchio di un Item aperto diventa rosso quando è in ritardo.</li>
+   <li><b>Migliorato</b> Home, Calendario e Ciclo di vita mostrano lo stato di ogni Item con il suo colore, come gli altri elenchi.</li>
+   <li><b>Migliorato</b> Avvio e scrittura più veloci, soprattutto nei vault con molti Item.</li>
+   <li><b>Migliorato</b> Impostazioni del vault: URL, Percorsi locali e Documenti valgono solo per i progetti nuovi. Quelli che hai già restano come sono.</li>
+   <li><b>Migliorato</b> Aggiungi al Manuale: Invio manda a capo il testo.</li>
+   <li><b>Migliorato</b> Il passaggio da MTCO, il nome dell’app prima di Twice, non c’è più: se lo usi ancora, aggiorna prima alla 3.3.0.</li>
+   <li><b>Corretto</b> Un vault cifrato non viene mai salvato in chiaro, nemmeno se si perdono i dati della finestra.</li>
+   <li><b>Corretto</b> Le note con un’immagine da sola su una riga si aprono e si modificano senza errori.</li>
+   <li><b>Corretto</b> SAL: riaprire quello di oggi non fa più tornare le note e le fasi che avevi tolto.</li>
+   <li><b>Corretto</b> Calendario: le date dei Topic sono nascoste quando il vault le spegne.</li>
+   <li><b>Corretto</b> Account: un nome già usato viene rifiutato con un messaggio.</li>
+   <li><b>Corretto</b> Tag degli artifact: rinominarne uno con un nome che esiste già li unisce, invece di toglierlo dai suoi Item.</li>
+   <li><b>Corretto</b> Testi rimasti in inglese nell’app in italiano.</li>
+  </ul></details>
+  <details><summary><span><b>3.3.0</b> <time datetime="2026-12-29">29 dicembre 2026</time><br>Books con capitoli e collegamenti, e pagine dei progetti più ordinate.</span></summary><ul>
+   <li><b>Nuovo</b> Books: un Book ha la sua pagina con descrizione, capitoli e pagine in ordine, che si spostano trascinandole.</li>
+   <li><b>Nuovo</b> Books: una pagina si può collegare a progetti e Topic e può contenere documenti. Le pagine di progetto e Topic elencano le loro in un menu, raggruppate per Book.</li>
+   <li><b>Migliorato</b> All’apertura i vault vengono convertiti ai nomi usati nell’app. La versione 3.2.0 e le precedenti non devono aprire un vault convertito.</li>
+   <li><b>Migliorato</b> Un vault salvato da una versione più recente viene rifiutato con un messaggio.</li>
+   <li><b>Migliorato</b> La pagina del progetto è disposta come quella di un Topic: proprietà insieme, note in fondo, pulsanti per URL, percorsi locali e Documenti.</li>
+   <li><b>Migliorato</b> Barra laterale: i Quick Items si aprono e chiudono; un progetto che non ne ha mostra solo il pulsante per aggiungerne uno.</li>
+   <li><b>Migliorato</b> Documenti: un avviso compare solo quando un file supera 1 MB o è troppo grande per essere importato.</li>
+   <li><b>Migliorato</b> Impostazioni: il tempo prima del blocco automatico si sceglie da un elenco.</li>
+   <li><b>Migliorato</b> Campi delle persone e dell’etichetta personalizzata più bassi, e spazi più ordinati.</li>
+  </ul></details>
+  <details><summary><span><b>3.2.0</b> <time datetime="2026-12-29">29 dicembre 2026</time><br>Vault più al sicuro, e tutta l’app riordinata all’interno.</span></summary><ul>
+   <li><b>Migliorato</b> I vault cifrati usano una chiave più robusta. La password resta la stessa: il vault si aggiorna quando lo sblocchi.</li>
+   <li><b>Migliorato</b> Salvataggio più sicuro: il vault sta in un solo posto sul disco, le copie leggibili lasciate lì dalle versioni precedenti vengono rimosse, e Twice aspetta l’ultimo salvataggio prima di chiudersi, bloccarsi o aggiornarsi.</li>
+   <li><b>Migliorato</b> Un vault di una versione precedente viene messo da parte con i backup datati prima di essere aggiornato.</li>
+   <li><b>Migliorato</b> Eliminando un account restano i suoi progetti e i collegamenti delle loro note, e il messaggio lo dice.</li>
+   <li><b>Migliorato</b> Calendario: un giorno vuoto lo dice invece di elencare tutto il mese, e gli orari d’ufficio si vedono anche sui giorni dei mesi vicini.</li>
+   <li><b>Corretto</b> Un Topic a cui hai tolto lo stage non lo riprende più dai suoi Item al riavvio dell’app.</li>
+   <li><b>Corretto</b> Note: Indietro porta il nome della pagina a cui va.</li>
+   <li><b>Corretto</b> Alcuni messaggi rimasti in inglese ora sono in italiano.</li>
+  </ul></details>
+  <details><summary><span><b>3.1.1</b> <time datetime="2026-12-29">29 dicembre 2026</time><br>Link e documenti più sicuri.</span></summary><ul>
+   <li><b>Migliorato</b> I link e i documenti si aprono in modo più sicuro. Un documento che può avviare programmi viene mostrato nella sua cartella invece di essere aperto.</li>
+   <li><b>Migliorato</b> Le immagini collegate da un sito non si caricano più nelle note: aprire una nota non contatta nessun sito.</li>
+   <li><b>Migliorato</b> Pagina Item: gli Item collegati seguono la griglia delle Proprietà, con menu e cestino sulla riga indicata.</li>
+   <li><b>Corretto</b> Un vault creato prima della 2.0 ha Libri e persone dalla prima apertura, senza riavviare.</li>
+  </ul></details>
+<!-- fine novità -->
+  <a href="https://github.com/federicomosca/twice/releases">Tutte le versioni</a></div>
+</section>
+
+<div class="fine"><p>Twice è gratuita, per Windows a 64 bit.</p><a data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a><button type="button" data-manda data-fatto="Link copiato" hidden>Mandati il link al PC</button></div>
 </main>
 
 <footer id="fondo" tabindex="-1">
  <p>I tuoi dati restano sul tuo PC.</p><p>Il codice è aperto, <a href="https://github.com/federicomosca/twice">su GitHub</a>.</p><p>Questo sito non usa cookie né statistiche.</p>
- <small>Twice è di Federico Mosca, con licenza MIT. <a href="https://www.dogsproject.it/">Dogs Project</a>, <a href="https://github.com/federicomosca/twice/releases">Versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">Code signing policy</a>. Il sito è ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>). Quello che scrivi nella prova resta nel tuo browser e si azzera alla visita dopo.</small>
+ <small>Twice è di Federico Mosca, con licenza MIT. <a href="https://www.dogsproject.it/">Dogs Project</a>, <a href="https://github.com/federicomosca/twice/releases">Versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">Code signing policy</a>. Il sito è ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>).</small>
 </footer>
 
 <svg class="misure" aria-hidden="true" data-prima="Misura ancora" data-seconda="Ora puoi tagliare"></svg>
-<script src="page.js?v=d234c1d4"></script>
+<script src="page.js?v=edf2781d"></script>
 </body>
 </html>
