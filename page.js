@@ -93,16 +93,15 @@
  const smetti=()=>{if(da)misure.replaceChildren();da=null};
  const punto=e=>({x:e.pageX,y:e.pageY});
  addEventListener('pointerdown',e=>{
-  // un secondo dito vuole ingrandire la pagina, non misurare
-  if(!e.isPrimary){smetti();return}
-  if(e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra'))return;
+  // con il dito si scorre e basta
+  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra'))return;
   e.preventDefault();da=punto(e);lunga=0;misure.replaceChildren();
  });
- addEventListener('pointermove',e=>{if(da&&e.isPrimary)lunga=disegna(da,punto(e))});
+ addEventListener('pointermove',e=>{if(da)lunga=disegna(da,punto(e))});
  // il browser ha preso il gesto per scorrere
  addEventListener('pointercancel',()=>smetti());
  addEventListener('pointerup',e=>{
-  if(!da||!e.isPrimary)return;
+  if(!da)return;
   if(lunga<.3){misure.replaceChildren();da=null;return}
   disegna(da,punto(e),seconda?misure.dataset.seconda:misure.dataset.prima);
   seconda=!seconda;da=null;
