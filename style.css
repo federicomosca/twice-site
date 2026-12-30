@@ -86,7 +86,7 @@ u.qui{margin-left:4px;margin-bottom:6px}
 .capitolo article>img{grid-column:12/24;width:100%;height:auto;display:block;border-radius:8px;background:#121614;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
 .capitolo article:nth-of-type(even)>div{grid-column:15/25;rotate:.5deg}
 .capitolo article:nth-of-type(even)>img{grid-column:2/14}
-h3{font-size:27px;line-height:1.15;text-wrap:balance}h3+p{margin-top:.35cm}
+h3{font-size:27px;line-height:1.15;text-wrap:balance}h3+p{margin-top:.35cm;font-size:20px;line-height:1.4}
 .largo{margin-top:3cm;padding:1.2cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255}
 .inizio,.dati{display:grid;grid-template-columns:9cm minmax(0,1fr);gap:.6cm 1cm}
 .largo h2{font-size:34px;line-height:1.1}
