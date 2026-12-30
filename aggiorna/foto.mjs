@@ -131,13 +131,4 @@ export const FOTO = {
     vai: pagina('Documenti', 'Documents'),
     taglia: (foto) => intorno('main .page-title', 'main .doc-toolbar', (f) => f.locator('main .moc-section').last())(foto, 11),
   },
-  proprieta: {
-    finestra: LARGA,
-    vai: async (foto) => {
-      await foto.locator('.brand-nav button').first().click()
-      await foto.locator('main .properties-tabs').waitFor()
-      await foto.mouse.move(0, 0)
-    },
-    taglia: (foto) => intorno('main .page-title', 'main .setting-block')(foto, 11),
-  },
 }
