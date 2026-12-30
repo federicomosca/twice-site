@@ -102,24 +102,29 @@ main{--sx:max(2cm,(100vw - 38cm)/2);--dx:max(1cm,(100vw - 38cm)/2)}
 .capitolo article>.cosa{z-index:0}.capitolo article>.cosa.sopra{z-index:2}
 .cosa:not(.piatta)>*{filter:drop-shadow(3px 4px 0 #0b2f2277)}
 .cosa text{font-family:inherit}.solotel{display:none}
-/* Gli oggetti si muovono una volta, quando li si vede: page.js aggiunge .via. Chi ha chiesto meno animazioni li trova fermi al loro posto */
+/* La matita rotola una volta, quando la si vede: page.js aggiunge .via. Chi ha chiesto meno animazioni la trova ferma al suo posto */
 @media(prefers-reduced-motion:no-preference){
  .js .cosa:not(.via){visibility:hidden}
  .via.matita{animation:rotola 2.6s cubic-bezier(.12,.6,.25,1)}.via.matita .facce{animation:facce 2.6s cubic-bezier(.12,.6,.25,1)}
- .via.goniometro,.via.squadra{animation:scivola 1.5s cubic-bezier(.15,.75,.25,1)}
- .via.gomma{animation:strofina 2.2s ease-in-out}
- .via .sfregato{stroke-dasharray:1;animation:sfrega 1.5s .2s ease-in-out both}.via .briciola{animation:appare .3s 1.2s both}
- .via.truciolo,.via.truciolino{animation:cadono 1.3s .1s cubic-bezier(.3,.7,.4,1) both}.via.truciolino{animation-delay:.55s}
- .via.temperino{animation:tempera .5s 3 ease-in-out}
 }
 @keyframes rotola{0%{translate:var(--tx) var(--ty);opacity:0}6%{opacity:1}82%{translate:-.14cm .09cm}100%{translate:0 0}}
 @keyframes facce{0%{transform:translateY(var(--b))}82%{transform:translateY(6px)}100%{transform:none}}
-@keyframes scivola{0%{translate:var(--tx) var(--ty);rotate:calc(var(--g) + var(--tr))}100%{translate:0 0;rotate:var(--g)}}
-@keyframes strofina{0%{translate:-2.6cm .1cm}14%{translate:-2.1cm -1.1cm}28%{translate:-1.7cm .1cm}42%{translate:-1.2cm -1cm}56%{translate:-.8cm .1cm}70%{translate:-.4cm -.7cm}85%,100%{translate:0 0}}
-@keyframes sfrega{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes appare{from{opacity:0}to{opacity:1}}
-@keyframes cadono{from{translate:var(--tx) var(--ty);rotate:calc(var(--g) - 260deg);scale:.3;opacity:0}30%{opacity:1}to{translate:0 0;rotate:var(--g);scale:1}}
-@keyframes tempera{50%{rotate:calc(var(--g) + 9deg)}}
+/* Gli attrezzi che lavorano sul loro foglio. La punta è nell'angolo in alto a sinistra del foglio e page.js la porta dove serve; finché non parte, non si vedono */
+.attrezzo{position:absolute;left:0;top:0;height:auto;overflow:visible;visibility:hidden;pointer-events:none}
+.attrezzo>*{filter:drop-shadow(3px 4px 0 #0b2f2255)}
+.attrezzo text{font-family:inherit}
+.attrezzo.matita{width:8.5cm;margin-top:-.37cm;transform-origin:0 50%}
+.attrezzo.evidenziatore{width:7cm;margin-top:-.7cm;transform-origin:0 50%}
+.attrezzo.lama{width:7.5cm;margin:-.11cm 0 0 -.09cm;transform-origin:.09cm .11cm}
+.attrezzo.righello{width:10cm;transform-origin:0 0}
+.attrezzo.graffetta{width:.95cm;left:auto;right:1.2cm;top:-.85cm}
+.segno{position:absolute;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.riga{height:3px;border-radius:2px;background:#e8622f}
+.evidenza{z-index:-1;background:#ffe14a;border-radius:3px 8px 5px 9px}
+/* Il lembo in fondo al foglio, che il taglierino stacca */
+.striscia{position:absolute;z-index:-1;left:0;right:0;top:calc(100% - 2px);height:.95cm;background:var(--carta);border-top:3px dashed var(--tappeto);box-shadow:10px 14px 0 #0b2f2255;transform-origin:0 0}
+html:not(.js) .striscia{display:none}
+.capitolo article>[data-scena=taglia]{margin-bottom:1.6cm}
 /* La console dei bottoni, disegnata con le misure dell'app: lì è larga 272 pixel, qui --u è un pixel dell'app e la ingrandisce tutta insieme */
 .capitolo article>.console{container-type:inline-size;background:#181d1a;color:#c6cec9;border-radius:18px;padding:0}
 .console{font-size:0;line-height:0}

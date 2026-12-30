@@ -16,10 +16,10 @@ Il carattere è Bahnschrift, che è già in Windows; altrove [DINish](https://gi
 
 La console dei bottoni non è una fotografia: è disegnata in HTML con le icone di Twice (`src` della repo dell'app). Se nell'app cambiano icone, nomi o ordine, va aggiornata a mano in entrambe le pagine. I nomi usano [Inter](https://github.com/rsms/inter), ridotto alle sole lettere che servono (`font/inter-console.woff2`), con licenza SIL Open Font License 1.1 (`font/LICENSE-Inter.txt`).
 
-Matita, goniometro, gomma, squadra e temperino sono disegni SVG scritti nella pagina, con la classe `cosa`: decorano il tappetino e chi usa un lettore di schermo non li incontra. Sono cinque in tutto, sparsi: stanno sotto i fogli o escono dallo schermo.
+Gli attrezzi sono disegni SVG scritti nella pagina, e chi usa un lettore di schermo non li incontra. La matita che rotola ha la classe `cosa`. Gli altri lavorano sul loro foglio, quello con `data-scena`: l'evidenziatore passa sull'ultima frase (Calendario), il taglierino stacca il lembo (SAL), righello e matita sottolineano l'ultima riga (Libri), la graffetta si infila sul bordo (Documenti). Le scene sono in fondo a `page.js` e misurano il testo da sé, quindi valgono a ogni larghezza e in entrambe le lingue. Non aggiungerne molte altre: quattro o cinque in tutta la pagina.
 
 Fogli e schermate non sono incolonnati: ogni `article` ha nello `style` le colonne del foglietto (`--f`), quanto è storto (`--gf`) e quanto la schermata si stacca dal bordo (`--o`); la classe `dx` la mette a destra. Le differenze sono volute, non seguono uno schema.
 
 Le schermate si vedono alla loro misura vera, mai più grandi, e ce n'è una per ogni ingrandimento di Windows (`-100`, `-125`, `-150` e, senza numero, 200%): così restano nitide.
 
-Gli oggetti si muovono una volta sola, quando li si vede. Chi ha chiesto meno animazioni li trova fermi.
+Gli attrezzi si muovono una volta sola, quando li si vede. Chi ha chiesto meno animazioni li trova fermi.
