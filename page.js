@@ -75,25 +75,4 @@
    });
   }
  }
-
- // Sul telefono, al posto della schermata grande, c'è un video. Parte quando lo si vede e si ferma quando esce dallo schermo.
- // Chi ha chiesto meno animazioni vede la fotografia e lo avvia da sé.
- const app=$('.app'), largo=matchMedia('(min-width:860px)'), ferma=$('.ferma');
- const gira=()=>{
-  if(largo.matches||$('video',app))return;
-  const v=document.createElement('video');
-  v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=app.dataset.video;v.setAttribute('aria-label',app.dataset.descrizione);
-  let voluto=!matchMedia('(prefers-reduced-motion:reduce)').matches, inVista=false;
-  const segna=()=>{ferma.classList.toggle('fermo',v.paused);ferma.setAttribute('aria-label',v.paused?ferma.dataset.avvia:ferma.dataset.ferma)};
-  const aggiorna=()=>{if(voluto&&inVista&&!largo.matches)v.play().catch(segna);else v.pause()};
-  for(const e of ['play','pause'])v.addEventListener(e,segna);
-  // La fotografia resta sotto finché il video non ha qualcosa da mostrare
-  v.addEventListener('playing',()=>app.classList.add('gira'),{once:true});
-  ferma.addEventListener('click',()=>{voluto=v.paused;aggiorna()});
-  largo.addEventListener('change',aggiorna);
-  new IntersectionObserver(([e])=>{inVista=e.isIntersecting;aggiorna()},{threshold:.35}).observe(v);
-  $('.finestra').append(v);ferma.hidden=false;segna();
- };
- largo.addEventListener('change',gira);
- gira();
 }
