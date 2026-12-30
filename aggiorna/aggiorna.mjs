@@ -1,4 +1,4 @@
-// Rifà la cartella prova/: Twice che gira nel sito, con i dati inventati, le fotografie che si vedono mentre si apre
+// Rifà la cartella prova/: Twice da provare nel browser, con i dati inventati, le fotografie della pagina
 // e i video per il telefono.
 //
 //   cd aggiorna && npm install && npm run aggiorna
@@ -19,6 +19,7 @@ import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { OGGI, riempi } from './dati.mjs'
+import { FOTO } from './foto.mjs'
 import { gira } from './video.mjs'
 
 const qui = dirname(fileURLToPath(import.meta.url))
@@ -64,7 +65,7 @@ try {
 
   // Il vault vuoto lo crea l'app, con le tabelle della sua versione; poi ci si mettono i dati
   server = await servi(dist)
-  browser = await chromium.launch({ channel: 'chrome' })
+  browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' })
   const pagina = await browser.newPage()
   await pagina.goto(`${server.url}index.html`)
   await pagina.locator('button', { hasText: 'empty vault' }).click()
@@ -120,9 +121,14 @@ try {
     writeFileSync(join(dist, nome), Buffer.from(webp, 'base64'))
   }
   await Promise.all(['it', 'en'].map(async (lingua) => {
-    const grande = await apri(lingua, { width: 1036, height: 810 })
-    if ((await grande.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
-    await scatta(grande, `foto-${lingua}.webp`)
+    for (const [nome, { finestra: [width, height], vai, taglia }] of Object.entries(FOTO)) {
+      const foto = await apri(lingua, { width, height })
+      if (nome === 'oggi' && (await foto.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
+      await vai?.(foto, (it, en) => (lingua === 'it' ? it : en))
+      await foto.waitForTimeout(300)
+      await scatta(foto, `${nome}-${lingua}.webp`, await taglia?.(foto))
+      await foto.close()
+    }
 
     // Sul telefono c'è il video, con il suo primo fotogramma come fotografia
     const { video, copertina } = await gira(browser, server.url, lingua)

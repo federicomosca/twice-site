@@ -3,63 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twice per Windows</title>
-<meta name="claude:search" content="Pagina di Twice, app gratuita e open source per Windows per appunti, progetti e ore di lavoro. Si scarica l’installer, si legge come installarlo e si esplora l’app vera dentro la pagina. Sembra un tappetino da taglio verde con righelli, un foglio di carta e un taglierino arancione.">
-<meta name="description" content="Uno strumento personale per i tuoi progetti. I dati restano sul tuo PC. Senza AI integrata. Gratis, per Windows, in italiano e in inglese. Si prova nella pagina.">
+<title>Twice, uno strumento per organizzare il lavoro</title>
+<meta name="claude:search" content="Pagina di Twice, app gratuita e open source per Windows per organizzare il lavoro su più progetti: attività, scadenze, note, ore. Dice a cosa serve, cosa non fa, dove stanno i dati e come si installa. Sfondo verde scuro, schermate dell’app in tema scuro, pulsante arancione.">
+<meta name="description" content="Twice è un’app per Windows, gratuita e open source, per chi segue più progetti e si organizza da solo: attività, scadenze, note e ore di lavoro. I dati restano sul PC.">
 <link rel="canonical" href="https://twice-app.com/">
 <link rel="alternate" hreflang="it" href="https://twice-app.com/">
 <link rel="alternate" hreflang="en" href="https://twice-app.com/en/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=a56787bc">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3d01d0b3">
 <!-- ?v= cambia a ogni pubblicazione con versione.py -->
-<link rel="stylesheet" href="style.css?v=a56787bc">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=3d01d0b3">
 </head>
 <body>
-<svg class="righelli" aria-hidden="true"></svg>
-<nav aria-label="Collegamenti"><a href="https://github.com/federicomosca/twice">GitHub</a><a href="en/" lang="en" hreflang="en">English</a></nav>
+<header>
+ <img src="twice.svg?v=3d01d0b3" alt="Twice" width="530" height="132">
+ <nav aria-label="Collegamenti"><a href="https://github.com/federicomosca/twice">GitHub</a><a href="en/" lang="en" hreflang="en">English</a></nav>
+</header>
 
 <main>
-<div class="tavolo">
- <section class="uno">
-  <div class="foglio">
-   <div class="testo">
-    <h1><img src="twice.svg?v=a56787bc" alt="Twice" width="530" height="132"></h1>
-    <p class="frase">Uno strumento personale per i tuoi progetti.</p>
-   </div>
-   <div class="azione">
-    <div class="quotato">
-     <a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a>
-     <button class="btn" type="button" data-manda data-fatto="Link copiato" hidden>Mandati il link al PC</button>
-     <svg class="quote" viewBox="0 0 9.2 4.8" role="img" aria-label="Windows 64 bit"><path d="M.1 1.3V.3M7.5 1.3V.3M.1.6H7.5M-.02.72l.24-.24M7.38.72l.24-.24M.1 3.5V4.5M7.5 3.5V4.5M.1 4.2H7.5M-.02 4.32l.24-.24M7.38 4.32l.24-.24"/><text x="3.8" y=".4" id="versione" data-testo="versione {}">ultima versione</text><text x="3.8" y="4.7">Windows 64 bit</text><g id="lato" visibility="hidden"><path d="M7.7 1.45H8.5M7.7 3.35H8.5M8.2 1.45V3.35M8.08 1.57l.24-.24M8.08 3.47l.24-.24"/><text id="peso" transform="translate(8.6 2.4) rotate(90)"></text></g></svg>
-    </div>
-    <a class="come" href="#installa">Come si installa</a>
-   </div>
-  </div>
-  <div class="lembo"></div>
-  <svg class="taglierino" viewBox="0 0 400 150" aria-hidden="true"><g transform="rotate(14 20 20)"><path class="ombra" d="M34 40 90 26H390a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H90L62 80Z"/><path fill="#dfe7ea" d="M2 10H100V50H30Z"/><path fill="#a9b7bd" d="M2 10 30 50H100V40H36L12 10Z"/><path stroke="#7d8c93" stroke-width="2" d="m40 10 14 40M62 10l14 40M84 10l12 34"/><path fill="#ff6a3d" d="M92 2H372a18 18 0 0 1 18 18V44a18 18 0 0 1-18 18H92L80 50V12Z"/><path fill="#c9431b" d="M80 44H390a18 18 0 0 1-18 18H92L80 50Z"/><rect fill="#4c1605" x="112" y="22" width="190" height="14" rx="7"/><rect fill="#20302a" x="150" y="14" width="46" height="30" rx="5"/><path stroke="#50665c" stroke-width="3" d="M160 18v22M168 18v22M176 18v22M184 18v22"/></g></svg>
- </section>
+<section class="apertura">
+ <h1>Uno strumento per organizzare il tuo lavoro.</h1>
+ <div>
+  <p class="sotto">Per chi segue più progetti insieme e si organizza da solo. In Twice scrivi le attività, raccogli il materiale, tieni presenti le scadenze e registri quanto tempo richiede ogni progetto. Non fa il lavoro per te.</p>
+  <p class="azioni"><a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a><button class="btn" type="button" data-manda data-fatto="Link copiato" hidden>Mandati il link al PC</button><a class="prova" href="prova/it.html">Provala nel browser</a></p>
+  <p class="meta">Gratuita, per Windows 64 bit<span id="versione" data-testo="versione {}"></span>. <a href="#installa">Come si installa</a></p>
+ </div>
+</section>
 
- <figure class="app" data-prova="prova/it.html" data-titolo="Twice, da esplorare" data-video="prova/video-it.mp4?v=a56787bc" data-descrizione="Video muto di Twice sul PC: riparte il timer, un componente passa al collaudo, poi il calendario, il SAL, una nota e le ore del mese">
-  <a class="salta" href="#fondo">Salta l’app</a>
-  <div class="finestra"><picture><source media="(max-width:859px)" srcset="prova/video-it.webp?v=a56787bc" width="864" height="1536"><img src="prova/foto-it.webp?v=a56787bc" width="2072" height="1620" alt="La pagina Oggi di Twice: l’attività da riprendere, il tempo registrato, le scadenze e i progetti in evidenza"></picture></div>
-  <button class="ferma" type="button" data-ferma="Ferma il video" data-avvia="Avvia il video" hidden></button>
- </figure>
-</div>
+<figure class="app" data-video="prova/video-it.mp4?v=3d01d0b3" data-descrizione="Video muto di Twice sul PC: riparte il timer, un componente passa al collaudo, poi il calendario, il SAL, una nota e le ore del mese">
+ <picture><source media="(max-width:859px)" srcset="prova/video-it.webp?v=3d01d0b3" width="864" height="1536"><img src="prova/oggi-it.webp?v=3d01d0b3" width="2560" height="1600" alt="La pagina Oggi di Twice: l’attività da riprendere, il tempo registrato, le scadenze e i progetti in evidenza"></picture>
+ <button class="ferma" type="button" data-ferma="Ferma il video" data-avvia="Avvia il video" hidden></button>
+</figure>
 
-<section class="due" id="installa">
- <h2 tabindex="-1" data-scarica="Si sta scaricando. Poi si installa così">Come si installa</h2><button class="chiudi" type="button" hidden>Chiudi</button>
- <ol>
-  <li><div class="scena file"><b id="file">TWICE_x64-setup.exe</b><span>Cartella Download</span></div><p data-altrove="Nella pagina di GitHub scarica il file che finisce per x64-setup.exe, poi aprilo.">Apri il file che hai scaricato. Se il browser lo trattiene, scegli di tenerlo.</p></li>
-  <li><div class="scena blu"><b>PC protetto da Windows</b><span>Microsoft Defender SmartScreen ha impedito l’avvio di un’app non riconosciuta.</span><u class="qui">Ulteriori informazioni</u></div><p>Windows non conosce ancora Twice. Premi «Ulteriori informazioni».</p></li>
-  <li><div class="scena blu"><b>PC protetto da Windows</b><span class="tasti"><i class="qui">Esegui comunque</i><i>Non eseguire</i></span></div><p>Poi «Esegui comunque», e segui l’installazione.</p></li>
- </ol>
- <p class="perche">L’avviso compare perché l’installer non ha ancora una firma digitale. Se vuoi controllare cosa fa Twice, <a href="https://github.com/federicomosca/twice">il codice è su GitHub</a>.</p>
+<section class="usi">
+ <h2>A cosa serve</h2>
+ <article>
+  <div><h3>Scrivere le attività</h3><p>Quando i progetti sono tanti è facile lavorare alla rinfusa. In Twice dividi ogni progetto in Topic, e ogni Topic in passi. La pagina Riprendi elenca quelli ancora aperti, così sai da dove ripartire.</p></div>
+  <img src="prova/riprendi-it.webp?v=3d01d0b3" loading="lazy" width="888" height="776" alt="Riprendi: un progetto con i suoi Topic e le attività aperte">
+ </article>
+ <article>
+  <div><h3>Tenere presenti le scadenze</h3><p>Il calendario mostra le scadenze del mese. Sotto, ogni attività ha una barra che va dall’inizio del lavoro alla scadenza e dice quanti giorni restano, o quanti sono di ritardo.</p></div>
+  <img src="prova/calendario-it.webp?v=3d01d0b3" loading="lazy" width="872" height="552" alt="Calendario: tre attività, una in ritardo di un giorno e due che scadono domani">
+ </article>
+ <article>
+  <div><h3>Raccogliere il materiale</h3><p>Appunti, link, cartelle del PC e documenti stanno accanto all’attività a cui servono. Una nota si scrive anche subito, senza decidere dove metterla.</p></div>
+  <img src="prova/nota-it.webp?v=3d01d0b3" loading="lazy" width="904" height="500" alt="Una nota con un link a un’attività, un blocco di codice SQL e una lista da spuntare">
+ </article>
+ <article>
+  <div><h3>Sapere quanto tempo richiede un progetto</h3><p>Un timer registra le ore mentre lavori, e puoi correggerle a mano. Le vedi divise per cliente, progetto o Topic, e il report si esporta in CSV e PDF.</p></div>
+  <img src="prova/tempo-it.webp?v=3d01d0b3" loading="lazy" width="888" height="800" alt="Tempo: un grafico ad anello divide le ore del mese tra quattro progetti">
+ </article>
+ <article>
+  <div><h3>Arrivare preparato a una riunione</h3><p>La pagina SAL tiene lo stato di avanzamento di ogni progetto, con le note su cosa è stato fatto e cosa viene dopo. Quello di oggi parte dal precedente, quindi aggiorni solo ciò che è cambiato.</p></div>
+  <img src="prova/sal-it.webp?v=3d01d0b3" loading="lazy" width="892" height="922" alt="SAL: per due progetti la fase e le note del giorno">
+ </article>
+ <article>
+  <div><h3>Ritrovare una soluzione</h3><p>Quando risolvi un problema puoi conservare la soluzione in un Libro, diviso in capitoli. La volta dopo la trovi con la ricerca, che guarda anche nel testo.</p></div>
+  <img src="prova/libro-it.webp?v=3d01d0b3" loading="lazy" width="892" height="710" alt="Un Libro sull’autenticazione: due capitoli, ognuno con le sue pagine">
+ </article>
+</section>
+
+<section class="non">
+ <h2>Cosa non fa</h2>
+ <div>
+  <p>Twice non fa il lavoro per te. È uno strumento: utile, non indispensabile. Cosa scrivere, cosa viene prima e quando un’attività è finita lo decidi tu.</p>
+  <p>Dentro non ci sono agenti né integrazioni con l’AI. È una scelta: nel mio lavoro voglio essere io a fare le cose. L’AI l’ho usata per curiosità, per scrivere il codice di questa app.</p>
+  <p>L’ho fatta perché mi capitava di lavorare senza un piano, di perdere di vista gli obiettivi e di metterci troppo tempo. Mi serviva un posto dove mettere le informazioni nero su bianco.</p>
+  <p class="firma">Federico Mosca</p>
+ </div>
+</section>
+
+<section class="dati">
+ <h2>Dove stanno i dati</h2>
+ <dl>
+  <div><dt>Sul tuo PC</dt><dd>Twice non chiede un account e non usa un cloud. Funziona senza internet, che serve solo per gli aggiornamenti.</dd></div>
+  <div><dt>Con una password, se vuoi</dt><dd>L’archivio si può cifrare. Si apre solo con la tua password.</dd></div>
+  <div><dt>Con una copia dove scegli tu</dt><dd>Il backup live aggiorna una copia circa 30 secondi dopo ogni modifica, anche nella cartella del tuo drive.</dd></div>
+ </dl>
+</section>
+
+<section class="installa" id="installa">
+ <h2 tabindex="-1" data-scarica="Si sta scaricando. Poi si installa così">Come si installa</h2>
+ <div>
+  <ol>
+   <li data-altrove="Nella pagina di GitHub scarica il file che finisce per x64-setup.exe, poi aprilo.">Apri il file che hai scaricato. Se il browser lo trattiene, scegli di tenerlo.</li>
+   <li>Windows mostra «PC protetto da Windows», perché non conosce ancora Twice. Premi «Ulteriori informazioni».</li>
+   <li>Premi «Esegui comunque» e segui l’installazione.</li>
+  </ol>
+  <p>L’avviso compare perché l’installer non ha ancora una firma digitale. Se vuoi controllare cosa fa Twice, <a href="https://github.com/federicomosca/twice">il codice è su GitHub</a>.</p>
+  <p class="azioni"><a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a><button class="btn" type="button" data-manda data-fatto="Link copiato" hidden>Mandati il link al PC</button></p>
+ </div>
 </section>
 </main>
 
-<footer id="fondo" tabindex="-1"><small>Twice è di Federico Mosca, con licenza MIT. <a href="https://github.com/federicomosca/twice">Codice</a>, <a href="https://github.com/federicomosca/twice/releases">versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">code signing policy</a>. Questo sito non usa cookie né statistiche. È ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>). <span class="pc">Quello che scrivi nell’app di questa pagina resta nel tuo browser e si azzera quando ricarichi.</span></small></footer>
+<footer><small>Twice è di Federico Mosca, con licenza MIT. <a href="https://github.com/federicomosca/twice">Codice</a>, <a href="https://github.com/federicomosca/twice/releases">versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">code signing policy</a>. Questo sito non usa cookie né statistiche. È ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>).</small></footer>
 
-
-<script src="page.js?v=a56787bc"></script>
+<script src="page.js?v=3d01d0b3"></script>
 </body>
 </html>
