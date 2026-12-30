@@ -24,8 +24,8 @@ const pagina = (it, en) => async (foto, t) => {
 }
 
 export const FOTO = {
-  // La finestra intera. Sotto i 1100 pixel i quattro riquadri vanno in una colonna sola
-  oggi: { finestra: [1100, 770] },
+  // La finestra intera. Più stretta, taglia i titoli o mette i quattro riquadri in una colonna sola
+  oggi: { finestra: [1180, 800] },
   riprendi: {
     finestra: STRETTA,
     vai: pagina('Riprendi', 'Pickup'),
