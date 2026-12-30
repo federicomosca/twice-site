@@ -88,6 +88,11 @@ export const FOTO = {
     // Dal titolo ai pulsanti che esportano
     taglia: (foto) => intorno('main .page-title', 'main .time-chart', (f) => f.locator('main button', { hasText: 'PDF' }))(foto, 11),
   },
+  rilasci: {
+    finestra: LARGA,
+    vai: pagina('Rilasci', 'Pipeline'),
+    taglia: (foto) => intorno('main .page-title', 'main .pipeline-board')(foto, 11),
+  },
   sal: {
     finestra: STRETTA,
     vai: async (foto, t) => {

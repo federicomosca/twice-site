@@ -88,7 +88,7 @@ u.qui{margin-left:4px;margin-bottom:6px}
 .capitolo article:nth-of-type(even)>div{grid-column:15/25;rotate:.5deg}
 .capitolo article:nth-of-type(even)>:is(img,.console){grid-column:2/14}
 .capitolo article p{text-wrap:pretty}
-/* Le pagine intere (Topic, Item, Calendario, Tempo): il foglietto sopra e la schermata grande sotto, che si apre a grandezza piena */
+/* Le pagine intere (Topic, Item, Calendario, Tempo, Rilasci): il foglietto sopra e la schermata grande sotto, che si apre a grandezza piena */
 .capitolo article.ampio>div{grid-area:1/1/2/14}
 .capitolo article.ampio>a{grid-area:2/3/3/24;margin-top:.8cm}
 .capitolo article.ampio img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
