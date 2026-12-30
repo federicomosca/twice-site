@@ -4,7 +4,7 @@ Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHu
 
 - `index.html` è la pagina in italiano, `en/index.html` quella in inglese. Ogni modifica va fatta in entrambe.
 - `style.css` e `page.js` sono condivisi.
-- La pagina dice a cosa serve Twice, cosa non fa, dove stanno i dati e come si installa. Le schermate sono in tema scuro. Niente slogan.
+- La pagina dice a cosa serve Twice, come si comincia, dove stanno i dati e come si installa. Le schermate sono in tema scuro. Niente slogan.
 - `prova/` contiene Twice da provare nel browser, con dati di esempio, le fotografie della pagina e i video. Non si modifica a mano: si rifà a ogni versione con `cd aggiorna && npm install && npm run aggiorna -- v4.2.2`, con il numero della versione pubblicata (serve Chrome, o il suo percorso nella variabile `CHROME`, e la repo di Twice, con i suoi `node_modules`, accanto a questa).
 - Le fotografie sono elencate in `aggiorna/foto.mjs`: per ognuna la finestra, la strada per arrivarci e il pezzo da tagliare.
 - Sotto gli 860 pixel, al posto della schermata grande c'è un video verticale (`prova/video-it.mp4` e `prova/video-en.mp4`): Twice sul PC mentre lo si usa. Lo gira `aggiorna/video.mjs` insieme al resto, e le scene sono scritte lì, una dopo l'altra.

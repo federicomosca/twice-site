@@ -51,9 +51,9 @@ main>section:not(.apertura){padding-top:6rem}
 .usi p{margin-top:.8rem;color:var(--tenue)}
 .usi img{width:100%;border-radius:8px;background:var(--app);box-shadow:0 0 0 1px #0a1712}
 
-.non,.dati,.installa{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem}
-.non p+p{margin-top:1.1rem}
-.non p:first-child{font-size:1.4rem;line-height:1.45}
+.inizio,.dati,.installa{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem}
+.inizio p+p{margin-top:1.1rem}
+.inizio p:first-child{font-size:1.4rem;line-height:1.45}
 .firma{color:var(--tenue)}
 dl{display:grid;gap:1.5rem}
 dt{font-weight:700;font-size:1.25rem}
@@ -71,11 +71,11 @@ small{display:block;max-width:100ch;font-size:.9rem;line-height:1.6}
  header,main,footer{width:min(100% - 2.5rem,34rem)}
  header{padding-block:1rem}header img{width:8.5rem}
  .apertura{padding-block:1.25rem 2.25rem}.sotto{font-size:1.125rem}
- .apertura,.non,.dati,.installa,.usi article,.usi article:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+ .apertura,.inizio,.dati,.installa,.usi article,.usi article:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
  .usi article:nth-of-type(even)>div{order:0}
  .usi article{gap:1.1rem;margin-top:2.5rem}
  main>section:not(.apertura){padding-top:4rem}
- .non p:first-child{font-size:1.25rem}
+ .inizio p:first-child{font-size:1.25rem}
  .prova{display:none}.btn{width:100%}
  footer{margin-top:4rem}
 }
