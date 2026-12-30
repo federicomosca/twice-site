@@ -61,7 +61,7 @@
   $('.quote').setAttribute('aria-label',`${v.textContent}, Windows 64 bit, ${peso}`);
  }).catch(()=>{});
 
- // Sul telefono Twice non si installa: il link si manda al PC
+ // Sul telefono Twice non si installa: si condivide il link
  const indirizzo=$('link[rel=canonical]').href;
  if(matchMedia('(pointer:coarse) and (max-width:859px)').matches&&(navigator.share||navigator.clipboard)){
   for(const a of scarica)a.hidden=true;
