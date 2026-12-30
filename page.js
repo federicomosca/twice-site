@@ -121,13 +121,13 @@
    tappe.push([fine,stretto?sposta(W+CM,H-CM,-60):sposta(2.6*CM,H+5.4*CM,-28)]);
    return [...mosse,muovi($('.evidenziatore',foglio),tappe)];
   },
-  // Il taglierino segue il tratteggio da destra a sinistra, il lembo si stacca
+  // Il taglierino segue il tratteggio da destra a sinistra; il lembo con la fine della frase si piega, si stacca e resta indietro
   taglia(foglio,H,W,stretto){
-   const s=$('.striscia',foglio);
+   const s=$('.coda',foglio);
    return [
-    muovi($('.lama',foglio),[[0,sposta(W+CM,H-CM,-6),0],[200,sposta(W+.4*CM,H-.4*CM,-4)],[600,sposta(W,H,0)],[2300,sposta(0,H,0)],[2600,sposta(-.5*CM,H+.3*CM,3)],[3700,stretto?sposta(-9*CM,H+CM,10):sposta(.6*CM,H+3.1*CM,9)]]),
-    muovi(s,[[0,'none'],[2300,'none'],[2750,`translate(${.1*CM}px,${.35*CM}px) rotate(2deg)`],[3700,`translate(${.35*CM}px,${(stretto?.35:.75)*CM}px) rotate(${stretto?1.2:2.6}deg)`]]),
-    s.animate([{borderTopColor:'transparent'},{borderTopColor:'transparent'}],{delay:2300,duration:1,fill:'forwards'})];
+    muovi($('.lama',foglio),[[0,sposta(W+3*CM,H-2*CM,-6),0],[200,sposta(W+2*CM,H-1.4*CM,-4)],[700,sposta(W,H,0)],[2500,sposta(0,H,0)],[2800,sposta(-.6*CM,H-.2*CM,3)],[3900,stretto?sposta(-9*CM,H-CM,10):sposta(-9.5*CM,H-2.2*CM,5)]]),
+    muovi(s,[[0,'none'],[1300,'none'],[2450,'rotate(1.6deg)'],[2900,`translate(${.15*CM}px,${.9*CM}px) rotate(5.5deg)`],[3150,`translate(${.3*CM}px,${.75*CM}px) rotate(3.2deg)`],[3500,`translate(${.35*CM}px,${.85*CM}px) rotate(4deg)`],[3900,`translate(${.35*CM}px,${.85*CM}px) rotate(4deg)`]]),
+    s.animate([{borderTopColor:'transparent'},{borderTopColor:'transparent'}],{delay:2500,duration:1,fill:'forwards'})];
   },
   // La graffetta si infila sul bordo del foglio
   attacca(foglio){
