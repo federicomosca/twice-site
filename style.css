@@ -83,17 +83,19 @@ u.qui{margin-left:4px;margin-bottom:6px}
 .capitolo>h2{color:#fff;font-size:44px;line-height:1.1}
 .capitolo article{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:center;margin-top:2cm}
 .capitolo article>*{grid-row:1}
-.capitolo article>div{position:relative;z-index:1;grid-column:1/11;padding:.9cm 1cm 1cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255;rotate:-.6deg}
-.capitolo article>:is(img,.console){grid-column:12/24;width:100%;height:auto;display:block;border-radius:8px;background:#121614;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
-.capitolo article:nth-of-type(even)>div{grid-column:15/25;rotate:.5deg}
-.capitolo article:nth-of-type(even)>:is(img,.console){grid-column:2/14}
+.capitolo article>div{position:relative;z-index:1;grid-column:var(--f);padding:.9cm 1cm 1cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255;rotate:var(--gf,0deg)}
+.capitolo article>:is(img,.console){grid-column:var(--s);rotate:var(--gs,0deg);width:100%;height:auto;display:block;border-radius:8px;background:#121614;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
 .capitolo article p{text-wrap:pretty}
-/* Le pagine intere (Topic, Item, Calendario, Tempo, Rilasci, SAL, Note, Libri, Manuale, Documenti): il foglietto sopra e la schermata grande sotto, che si apre a grandezza piena */
-.capitolo article.ampio>div{grid-area:1/1/2/14}
-.capitolo article.ampio>a{grid-area:2/3/3/24;margin-top:.8cm}
+/* Ogni articolo dice nella pagina dove stanno il foglietto (--f) e la schermata (--s), in colonne, e quanto sono storti (--gf, --gs): senza uno schema */
+/* Le pagine intere si aprono a grandezza piena: il foglietto sta sopra, o di fianco (.fianco), infilato appena sotto, se lo schermo è largo */
+.capitolo article.ampio>div{grid-area:1/var(--f1,1)/2/var(--f2,14)}
+.capitolo article.ampio>a{grid-row:2;grid-column:var(--s);rotate:var(--gs,0deg);margin-top:.8cm}
+@media(min-width:1180px){.capitolo article.fianco>div{grid-area:1/var(--l1)/2/var(--l2);align-self:start;margin:var(--giu,1cm) var(--td,0) 0 var(--ts,0);padding-inline:calc(1cm - var(--ts,0cm)) 1cm}.capitolo article.fianco>a{grid-row:1;margin-top:0;z-index:2}}
 .capitolo article.ampio img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
 /* Le cose sparse sul tappetino: ognuna ha nella pagina il suo posto, la larghezza e il giro. --sx e --dx sono i margini fino al bordo dello schermo. Stanno sotto i fogli, tranne .sopra */
 main{--sx:max(2cm,(100vw - 46cm)/2);--dx:max(1cm,(100vw - 46cm)/2)}
+/* Il capitolo arriva ai bordi dello schermo e lì taglia gli oggetti che escono */
+.capitolo{margin-inline:calc(0cm - var(--sx)) calc(0cm - var(--dx));padding-inline:var(--sx) var(--dx);overflow-x:clip}
 .capitolo article,.dati{position:relative}
 .capitolo article>:is(a,img,.console){position:relative;z-index:1}
 .dati>*{position:relative;z-index:1}
@@ -150,10 +152,10 @@ small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
  .capitolo article{display:block;margin-top:1.1cm}
  .capitolo article>div{padding:.6cm .6cm .7cm}
  /* Il foglietto, e sotto la sua schermata */
- .capitolo article>:is(img,.console){width:calc(100% - .5cm);margin:.35cm 0 0 .5cm}
- .capitolo article:nth-of-type(even)>:is(img,.console){margin-left:0}
+ .capitolo article>:is(img,.console){width:calc(100% - .5cm);margin:.35cm 0 0 var(--ms,.5cm)}
+ .capitolo article>div{width:calc(100% - .9cm);margin-left:var(--mf,0)}
  .cosa{left:var(--mx);top:var(--my);width:var(--mw);rotate:var(--mr)}.solopc{display:none}.solotel{display:block}
- .capitolo article.ampio>a{display:block;margin:.35cm 0 0}
+ .capitolo article.ampio>a{display:block;margin:.35cm 0 0 var(--ms,0);width:calc(100% - .3cm)}
  .largo{margin-top:2cm;padding:.7cm .6cm}
  .dati{grid-template-columns:minmax(0,1fr)}.dati .fine{grid-column:1}
  .fine :is(a,button){width:100%}

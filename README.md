@@ -18,3 +18,5 @@ Il carattere è Bahnschrift, che è già in Windows; altrove [DINish](https://gi
 La console dei bottoni non è una fotografia: è disegnata in HTML con le icone di Twice (`src` della repo dell'app). Se nell'app cambiano icone, nomi o ordine, va aggiornata a mano in entrambe le pagine. I nomi usano [Inter](https://github.com/rsms/inter), ridotto alle sole lettere che servono (`font/inter-console.woff2`), con licenza SIL Open Font License 1.1 (`font/LICENSE-Inter.txt`).
 
 Matita, goniometro, gomma, squadra e temperino sono disegni SVG scritti nella pagina, con la classe `cosa`: decorano il tappetino e chi usa un lettore di schermo non li incontra. Sono cinque in tutto, sparsi: stanno sotto i fogli o escono dallo schermo.
+
+Fogli e schermate non sono incolonnati: ogni `article` ha nello `style` le colonne che occupa (`--f`, `--s`) e quanto è storto (`--gf`, `--gs`). Le differenze sono volute, non seguono uno schema.
