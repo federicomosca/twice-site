@@ -32,7 +32,6 @@ main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:
 .lembo{position:relative;height:var(--lembo);border-top:3px dashed var(--tappeto)}
 .logo{display:block;width:7cm;height:auto}
 .frase{margin-top:.8cm;font-size:31px;line-height:1.16;font-weight:700;text-wrap:balance}
-.sotto{margin-top:.45cm;font-size:18px}
 .azione{flex:none}
 .quotato{position:relative;width:9.2cm;height:4.8cm}
 .btn{position:absolute;left:.1cm;top:1.45cm;width:7.4cm;height:1.9cm;display:grid;place-items:center;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 23px/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
@@ -144,7 +143,7 @@ small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
 @media(max-width:560px){
  main,footer,body>nav{margin-left:1cm;width:calc(100% - 1.5cm)}
  .foglio{padding:.7cm .6cm .3cm}.due{padding:.6cm}.chiudi{right:.3cm;top:.3cm}
- .logo{width:5.4cm}.frase{font-size:26px;margin-top:.5cm}.sotto{font-size:17px}
+ .logo{width:5.4cm}.frase{font-size:26px;margin-top:.5cm}
  .quotato{zoom:.72} .tavolo{gap:1.8cm}
 }
 @media(max-width:350px){.quotato{zoom:.6}}
