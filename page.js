@@ -100,26 +100,24 @@
  largo.addEventListener('change',accendi);
  if(document.readyState==='complete')accendi();else addEventListener('load',accendi);
 
- // Su quello stretto si apre a tutto schermo. Chiusa e riaperta è come la si è lasciata.
- const schermo=$('.schermo'), vetro=$('.vetro'), stato=$('[role=status]',vetro);
- let twice=null;
- const mostra=async()=>{
-  schermo.showModal();
-  history.pushState({prova:true},'');
-  vetro.classList.remove('pronta');
-  stato.textContent=stato.dataset.apre;
-  try{
-   await(twice??=monta(vetro));
-   vetro.classList.add('pronta');
-  }catch{twice=null;stato.textContent=stato.dataset.no}
+ // Su quello stretto c'è un video. Parte quando lo si vede e si ferma quando esce dallo schermo.
+ // Chi ha chiesto meno animazioni vede la fotografia e lo avvia da sé.
+ const ferma=$('.ferma');
+ const gira=()=>{
+  if(largo.matches||$('video',app))return;
+  const v=document.createElement('video');
+  v.muted=v.loop=v.playsInline=true;v.preload='none';v.src=app.dataset.video;v.setAttribute('aria-label',app.dataset.descrizione);
+  let voluto=!matchMedia('(prefers-reduced-motion:reduce)').matches, inVista=false;
+  const segna=()=>{ferma.classList.toggle('fermo',v.paused);ferma.setAttribute('aria-label',v.paused?ferma.dataset.avvia:ferma.dataset.ferma)};
+  const aggiorna=()=>{if(voluto&&inVista&&!largo.matches)v.play().catch(segna);else v.pause()};
+  for(const e of ['play','pause'])v.addEventListener(e,segna);
+  // La fotografia resta sotto finché il video non ha qualcosa da mostrare
+  v.addEventListener('playing',()=>app.classList.add('gira'),{once:true});
+  ferma.addEventListener('click',()=>{voluto=v.paused;aggiorna()});
+  largo.addEventListener('change',aggiorna);
+  new IntersectionObserver(([e])=>{inVista=e.isIntersecting;aggiorna()},{threshold:.35}).observe(v);
+  $('.finestra').append(v);ferma.hidden=false;segna();
  };
- $('.prova').addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-  e.preventDefault();mostra();
- });
- // Chiudi, Esc e il tasto Indietro del telefono fanno la stessa cosa
- if(history.state?.prova)history.replaceState(null,'');
- $('.barra button').addEventListener('click',()=>history.back());
- schermo.addEventListener('cancel',e=>{e.preventDefault();history.back()});
- addEventListener('popstate',()=>{if(schermo.open)schermo.close()});
+ largo.addEventListener('change',gira);
+ gira();
 }

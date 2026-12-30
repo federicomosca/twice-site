@@ -1,4 +1,5 @@
-// Rifà la cartella prova/: Twice che gira nel sito, con i dati inventati, e le due fotografie che si vedono mentre si apre.
+// Rifà la cartella prova/: Twice che gira nel sito, con i dati inventati, le fotografie che si vedono mentre si apre
+// e i video per il telefono.
 //
 //   cd aggiorna && npm install && npm run aggiorna
 //
@@ -18,6 +19,7 @@ import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { OGGI, riempi } from './dati.mjs'
+import { gira } from './video.mjs'
 
 const qui = dirname(fileURLToPath(import.meta.url))
 const sito = join(qui, '..')
@@ -75,9 +77,7 @@ try {
   const html = readFileSync(join(dist, 'index.html'), 'utf8')
   const avvio = readFileSync(join(qui, 'avvio.js'), 'utf8')
   const impronta = (testo) => createHash('sha256').update(testo).digest('hex').slice(0, 8)
-  const telefono = readFileSync(join(qui, 'telefono.css'), 'utf8')
   writeFileSync(join(dist, 'avvio.js'), avvio)
-  writeFileSync(join(dist, 'telefono.css'), telefono)
   for (const lingua of ['it', 'en']) {
     const db = new SQL.Database(Uint8Array.from(vuoto))
     riempi(db, lingua)
@@ -89,11 +89,8 @@ try {
     <script src="./avvio.js?v=${impronta(avvio)}"></script>
     <script src="./dati-${lingua}.js?v=${impronta(dati)}"></script>
     `
-    // Il foglio di stile per il telefono viene dopo quello di Twice
-    const coda = `  <link rel="stylesheet" href="./telefono.css?v=${impronta(telefono)}">
-  </head>`
     if (!html.includes('<script')) throw new Error('index.html di Twice non ha più script: controlla dove inserire i dati')
-    writeFileSync(join(dist, `${lingua}.html`), html.replace('<script', `${testa}<script`).replace('</head>', coda).replace('lang="en"', `lang="${lingua}"`))
+    writeFileSync(join(dist, `${lingua}.html`), html.replace('<script', `${testa}<script`).replace('lang="en"', `lang="${lingua}"`))
   }
   rmSync(join(dist, 'index.html'))
   for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.txt']) cpSync(join(copia, file), join(dist, file))
@@ -127,17 +124,10 @@ try {
     if ((await grande.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
     await scatta(grande, `foto-${lingua}.webp`)
 
-    // Sul telefono si aprono tutte le pagine: nessuna deve uscire dallo schermo
-    const telefono = await apri(lingua, { width: 390, height: 700 })
-    await scatta(telefono, `tel-${lingua}.webp`)
-    const pulsanti = await telefono.locator('.sidebar .side-icon-btn').evaluateAll((tutti) => tutti.map((p) => p.getAttribute('aria-label')))
-    if (pulsanti.length < 9) throw new Error(`Sul telefono trovo solo ${pulsanti.length} pulsanti: controlla telefono.css`)
-    for (const nome of pulsanti) {
-      await telefono.locator(`.sidebar [aria-label="${nome}"]`).click()
-      await telefono.waitForTimeout(150)
-      const largo = await telefono.locator('.main').evaluate((e) => e.scrollWidth - e.clientWidth)
-      if (largo > 0) throw new Error(`Sul telefono «${nome}» esce dallo schermo: sistema telefono.css`)
-    }
+    // Sul telefono c'è il video, con il suo primo fotogramma come fotografia
+    const { video, copertina } = await gira(browser, server.url, lingua)
+    writeFileSync(join(dist, `video-${lingua}.mp4`), video)
+    writeFileSync(join(dist, `video-${lingua}.webp`), copertina)
   }))
 
   // Solo adesso, che è tutto riuscito, la cartella nuova prende il posto della vecchia

@@ -55,19 +55,16 @@ h1 img{display:block;width:7cm;height:auto}
 .pronta iframe{visibility:visible}.pronta img{visibility:hidden}
 .salta{position:absolute;z-index:4;top:-1.2cm;padding:6px 14px;background:var(--fondo);color:#fff;clip-path:inset(50%)}
 .salta:focus{clip-path:none;outline-color:#fff}.app:not(.pronta) .salta{display:none}
-.prova{display:none}
 
-/* Sul telefono si apre a tutto schermo */
-.schermo{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0 0 env(safe-area-inset-bottom);border:0;background:#111513;color:#e6ece8}
-.schermo[open]{display:flex;flex-direction:column}
-html:has(.schermo[open]){overflow:hidden}
-.barra{flex:none;display:flex;align-items:center;justify-content:space-between;height:48px;padding-left:16px;background:var(--fondo);color:var(--chiaro)}
-.barra button{height:100%;padding:0 16px;border:0;background:none;color:#fff;font:700 17px Bahnschrift,DINish,sans-serif;cursor:pointer}
-.barra :focus-visible{outline-color:#fff;outline-offset:-5px}
-.vetro{position:relative;flex:1}
-.vetro p{position:absolute;inset:0;display:grid;place-items:center;padding:1cm;text-align:center}
-.vetro iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
-.vetro.pronta iframe{visibility:visible}.vetro.pronta p{visibility:hidden}
+/* Sul telefono c'è un video, con il pulsante per fermarlo */
+.finestra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.gira video{visibility:visible}
+.ferma{position:absolute;right:0;bottom:0;width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer}
+.ferma::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0b2f22cc}
+.ferma::after{content:"";position:absolute;inset:20px 21px;background:#fff;clip-path:polygon(0 0,33% 0,33% 100%,67% 100%,67% 0,100% 0,100% 100%,0 100%)}
+.ferma.fermo::after{inset:19px 19px 19px 22px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ferma:focus-visible{outline-color:#fff;outline-offset:-5px}
+@media(min-width:860px){.ferma,.finestra video{display:none}}
 
 /* Il pezzo tagliato: come si installa */
 .due{position:relative;margin-top:1.6cm;padding:.9cm 1cm;rotate:-.7deg;border-top:3px dashed var(--tappeto)}
@@ -112,8 +109,10 @@ small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
 @media(max-width:859px){
  .foglio{flex-direction:column;align-items:flex-start}
  .due{rotate:none}ol{grid-template-columns:minmax(0,1fr)}.scena{min-height:3.4cm}
- .finestra{height:14cm}
- .prova{position:absolute;inset:auto .6cm .6cm;display:grid;place-items:center;min-height:1.5cm;border-radius:4px;background:var(--arancio);color:#1c0a03;font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 0 0 .3cm #111513cc}
+ /* La finestra del video è alta sedici noni della larghezza, come lo schermo di un telefono */
+ .pronta iframe{visibility:hidden}.pronta img{visibility:visible}.salta{display:none}
+ .app{width:min(100%,12cm)}.finestra{height:auto;aspect-ratio:9/16}
+ .pc{display:none}
 }
 @media(max-width:560px){
  main,footer,body>nav{margin-left:1cm;width:calc(100% - 1.5cm)}
