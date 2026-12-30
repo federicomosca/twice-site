@@ -2,6 +2,8 @@
 // La finestra stretta mette i riquadri uno sotto l'altro, così il testo si legge anche dal telefono.
 
 const STRETTA = [640, 1300]
+// Topic e Item: sotto i 1280 pixel stato, stage, scadenza e timer vanno a capo e la pagina non è più quella disegnata
+const LARGA = [1280, 1050]
 
 /** Il rettangolo che tiene insieme gli elementi indicati, con un margine e un'altezza massima. */
 const intorno = (...selettori) => async (foto, margine = 14, massima = Infinity) => {
@@ -23,6 +25,22 @@ const pagina = (it, en) => async (foto, t) => {
   await foto.locator('main h1', { hasText: t(it, en) }).first().waitFor()
 }
 
+const apriTopic = async (foto, t) => {
+  await pagina('Riprendi', 'Pickup')(foto, t)
+  await foto.locator('.pickup-project button', { hasText: t('Accesso con identità', 'igital') }).first().click()
+  await foto.locator('.topic-pane .topic-items').waitFor()
+}
+
+const scriviNota = async (foto, testo) => {
+  await foto.locator('main .notes-editor').first().click()
+  await foto.keyboard.type(testo)
+  await foto.evaluate(() => document.activeElement.blur())
+  await foto.mouse.move(0, 0)
+}
+
+/** La scheda di un Topic o di un Item, dal nome fino ai pulsanti di link e documenti. */
+const scheda = (foto) => intorno('main .pane-context', 'main .state-row', 'main .topic-foot')(foto, 11)
+
 export const FOTO = {
   // La finestra intera. Più stretta, taglia i titoli o mette i quattro riquadri in una colonna sola
   oggi: { finestra: [1180, 800] },
@@ -32,13 +50,22 @@ export const FOTO = {
     taglia: (foto) => intorno('.pickup-project')(foto, 8),
   },
   topic: {
-    finestra: STRETTA,
+    finestra: LARGA,
     vai: async (foto, t) => {
-      await pagina('Riprendi', 'Pickup')(foto, t)
-      await foto.locator('main button', { hasText: t('Punteggio dei contatti', 'Lead scoring') }).first().click()
-      await foto.mouse.move(0, 0)
+      await apriTopic(foto, t)
+      await scriviNota(foto, t('Il cliente chiede di tenere anche il vecchio accesso con password fino a fine gennaio.', 'The client asks to keep the old password login too, until the end of January.'))
     },
-    taglia: (foto) => intorno('.topic-pane .state-row', '.topic-pane .topic-items', '.topic-pane .record-title')(foto, 12),
+    taglia: scheda,
+  },
+  item: {
+    finestra: LARGA,
+    vai: async (foto, t) => {
+      await apriTopic(foto, t)
+      await foto.locator('.topic-items button, .topic-items a', { hasText: 'token' }).first().click()
+      await foto.locator('.item-pane .item-relations').waitFor()
+      await scriviNota(foto, t('Dopo 30 minuti di inattività il portale mostra una pagina di errore. Deve tornare alla pagina di accesso.', 'After 30 minutes of inactivity the portal shows an error page. It should go back to the login page.'))
+    },
+    taglia: scheda,
   },
   calendario: {
     finestra: STRETTA,
