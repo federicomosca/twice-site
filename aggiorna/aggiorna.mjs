@@ -47,6 +47,10 @@ async function servi(cartella) {
   return { url: `http://127.0.0.1:${server.address().port}/`, chiudi: () => server.close() }
 }
 
+const lancia = (altro) => chromium.launch({
+  ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), ...altro,
+})
+
 const copia = mkdtempSync(join(tmpdir(), 'twice-prova-'))
 const moduli = join(copia, 'node_modules')
 let server, browser
@@ -64,7 +68,7 @@ try {
 
   // Il vault vuoto lo crea l'app, con le tabelle della sua versione; poi ci si mettono i dati
   server = await servi(dist)
-  browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' })
+  browser = await lancia()
   const pagina = await browser.newPage()
   await pagina.goto(`${server.url}index.html`)
   await pagina.locator('button', { hasText: 'empty vault' }).click()
@@ -96,8 +100,8 @@ try {
 
   // Le fotografie. Chrome sa già scrivere WebP: niente altre dipendenze
   server = await servi(dist)
-  const apri = async (lingua, viewport) => {
-    const foto = await browser.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome', locale: lingua === 'it' ? 'it-IT' : 'en-GB' })
+  const apri = async (chrome, lingua, viewport) => {
+    const foto = await chrome.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
     await foto.goto(`${server.url}${lingua}.html`)
     await foto.locator('main h1').first().waitFor()
     await foto.evaluate(() => document.fonts.ready)
@@ -119,14 +123,18 @@ try {
     writeFileSync(join(dist, nome), Buffer.from(webp, 'base64'))
   }
   await Promise.all(['it', 'en'].map(async (lingua) => {
+    // Le caselle delle date seguono la lingua di Chrome, non quella della pagina
+    const paese = lingua === 'it' ? 'it_IT' : 'en_GB'
+    const chrome = await lancia({ args: [`--lang=${paese.replace('_', '-')}`], env: { ...process.env, LANGUAGE: paese } })
     for (const [nome, { finestra: [width, height], vai, taglia }] of Object.entries(FOTO)) {
-      const foto = await apri(lingua, { width, height })
+      const foto = await apri(chrome, lingua, { width, height })
       if (nome === 'oggi' && (await foto.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
       await vai?.(foto, (it, en) => (lingua === 'it' ? it : en))
       await foto.waitForTimeout(300)
       await scatta(foto, `${nome}-${lingua}.webp`, await taglia?.(foto))
       await foto.close()
     }
+    await chrome.close()
 
     // Sul telefono c'è il video, con il suo primo fotogramma come fotografia
     const { video, copertina } = await gira(browser, server.url, lingua)
