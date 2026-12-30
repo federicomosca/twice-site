@@ -104,13 +104,15 @@ export const FOTO = {
     taglia: (foto) => intorno('main .page-title', 'main .progress-tile-group-hot')(foto, 11),
   },
   libro: {
-    finestra: STRETTA,
+    finestra: LARGA,
     vai: async (foto, t) => {
       await pagina('Libri', 'Books')(foto, t)
       await foto.locator('main button', { hasText: t('Autenticazione', 'Authentication') }).first().click()
+      await foto.locator('main .summary-field textarea').fill(t('Come gestiamo accessi, sessioni e token nei portali dei clienti.', 'How we handle logins, sessions and tokens in customer portals.'))
+      await foto.evaluate(() => document.activeElement.blur())
       await foto.mouse.move(0, 0)
     },
-    // I capitoli, ognuno con le sue pagine
-    taglia: (foto) => intorno((f) => f.locator('.book-chapter:has(li)').first(), (f) => f.locator('.book-chapter:has(li)').last())(foto, 9),
+    // Dal nome del Libro all'ultimo capitolo
+    taglia: (foto) => intorno('main .pane-context', 'main .summary-field', (f) => f.locator('main .book-chapter').last())(foto, 11),
   },
 }
