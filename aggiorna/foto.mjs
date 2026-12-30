@@ -91,20 +91,20 @@ export const FOTO = {
     taglia: (foto) => intorno('.notes-editor')(foto, 12, 250),
   },
   libro: {
-    finestra: [1000, 900],
-    vai: pagina('Libri', 'Books'),
-    taglia: async (foto) => {
-      const libro = foto.locator('.book-section:not(.knowledge-book)').first()
-      const fine = await libro.locator('button').last().boundingBox()
-      const clip = await intorno(() => libro)(foto, 9)
-      return { ...clip, height: fine.y + fine.height + 14 - clip.y }
+    finestra: STRETTA,
+    vai: async (foto, t) => {
+      await pagina('Libri', 'Books')(foto, t)
+      await apri(foto, t('Autenticazione', 'Authentication'))
     },
+    // I capitoli, ognuno con le sue pagine
+    taglia: (foto) => intorno((f) => f.locator('.book-chapter:has(li)').first(), (f) => f.locator('.book-chapter:has(li)').last())(foto, 9),
   },
   manuale: {
     finestra: [640, 2000],
     vai: async (foto, t) => {
       await pagina('Libri', 'Books')(foto, t)
-      await foto.locator('.knowledge-book').getByText(t('Portale Soci', 'Member Portal')).click()
+      await foto.locator('.manuals-row button').click()
+      await apri(foto, t('Portale Soci', 'Member Portal'))
       await foto.waitForTimeout(300)
     },
     // Le aree, ognuna con i suoi Topic
