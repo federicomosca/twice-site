@@ -2,7 +2,7 @@
 // La finestra stretta mette i riquadri uno sotto l'altro, così il testo si legge anche dal telefono.
 
 const STRETTA = [640, 1300]
-// Topic e Item: sotto i 1280 pixel stato, stage, scadenza e timer vanno a capo e la pagina non è più quella disegnata
+// Le pagine intere. Nei Topic e negli Item, sotto i 1280 pixel stato, stage, scadenza e timer vanno a capo e la pagina non è più quella disegnata
 const LARGA = [1280, 1050]
 
 /** Il rettangolo che tiene insieme gli elementi indicati, con un margine e un'altezza massima. */
@@ -68,9 +68,10 @@ export const FOTO = {
     taglia: scheda,
   },
   calendario: {
-    finestra: STRETTA,
+    finestra: LARGA,
     vai: pagina('Calendario', 'Calendar'),
-    taglia: (foto) => intorno('.cal-topic-list')(foto, 4, 276),
+    // Il mese e le prime quattro scadenze
+    taglia: (foto) => intorno('main .page-title', 'main .cal-grid', 'main .cal-topic-list')(foto, 11, 858),
   },
   nota: {
     finestra: STRETTA,
