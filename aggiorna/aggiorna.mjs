@@ -1,16 +1,15 @@
-// Rifà la cartella prova/: Twice da provare nel browser, con i dati inventati, le fotografie della pagina
-// e i video per il telefono.
+// Rifà la cartella img/: le fotografie della pagina e i video per il telefono, presi da Twice con i dati inventati.
 //
 //   cd aggiorna && npm install && npm run aggiorna
 //
-// Usa l'ultima versione pubblicata, così la prova è uguale a ciò che si scarica.
+// Usa l'ultima versione pubblicata, così le immagini sono uguali a ciò che si scarica.
 // Per provarne un'altra: npm run aggiorna -- HEAD
 //
 // Servono Chrome e la repo di Twice (con i suoi node_modules) accanto a questa.
 // La repo di Twice viene solo letta: l'app si compila da una copia temporanea.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -24,7 +23,7 @@ import { gira } from './video.mjs'
 
 const qui = dirname(fileURLToPath(import.meta.url))
 const sito = join(qui, '..')
-const prova = join(sito, 'prova')
+const img = join(sito, 'img')
 const twice = resolve(sito, '..', 'twice')
 const git = (...argomenti) => execFileSync('git', ['-C', twice, ...argomenti], { encoding: 'utf8' }).trim()
 const punto = process.argv[2] ?? git('describe', '--tags', '--abbrev=0', '--match', 'v*')
@@ -94,7 +93,6 @@ try {
     writeFileSync(join(dist, `${lingua}.html`), html.replace('<script', `${testa}<script`).replace('lang="en"', `lang="${lingua}"`))
   }
   rmSync(join(dist, 'index.html'))
-  for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.txt']) cpSync(join(copia, file), join(dist, file))
 
   // Le fotografie. Chrome sa già scrivere WebP: niente altre dipendenze
   server = await servi(dist)
@@ -137,9 +135,10 @@ try {
   }))
 
   // Solo adesso, che è tutto riuscito, la cartella nuova prende il posto della vecchia
-  rmSync(prova, { recursive: true, force: true })
-  cpSync(dist, prova, { recursive: true })
-  console.log(`prova/ rifatta con Twice ${version} (${punto})`)
+  rmSync(img, { recursive: true, force: true })
+  mkdirSync(img)
+  for (const file of readdirSync(dist)) if (/\.(webp|mp4)$/.test(file)) cpSync(join(dist, file), join(img, file))
+  console.log(`img/ rifatta con Twice ${version} (${punto})`)
 } finally {
   await browser?.close()
   server?.chiudi()

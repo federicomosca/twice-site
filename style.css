@@ -47,7 +47,6 @@ main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:
 .app{align-self:start;position:relative}
 .finestra{position:relative;border-radius:10px;overflow:hidden;background:#111513;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
 .finestra img{display:block;width:100%;height:auto}
-.prova{display:inline-block;margin-top:.35cm;padding:8px 0;color:var(--chiaro)}
 
 /* Sul telefono c'è un video, con il pulsante per fermarlo */
 .finestra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
@@ -126,8 +125,7 @@ small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
  .due{rotate:none}ol{grid-template-columns:minmax(0,1fr)}.scena{min-height:3.4cm}
  /* La finestra del video è alta sedici noni della larghezza, come lo schermo di un telefono */
  .app{width:min(100%,12cm)}.finestra{height:auto;aspect-ratio:9/16}
- .prova{display:none}
-}
+ }
 @media(max-width:859px){
  .capitolo{padding-top:2cm}.capitolo>h2{font-size:34px}
  .capitolo article{display:block;margin-top:1.1cm}
