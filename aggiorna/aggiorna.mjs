@@ -1,4 +1,4 @@
-// Rifà la cartella img/: le fotografie della pagina e i video per il telefono, presi da Twice con i dati inventati.
+// Rifà la cartella img/: le fotografie della pagina, prese da Twice con i dati inventati.
 //
 //   cd aggiorna && npm install && npm run aggiorna
 //
@@ -19,7 +19,6 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { OGGI, riempi } from './dati.mjs'
 import { FOTO } from './foto.mjs'
-import { gira } from './video.mjs'
 
 const qui = dirname(fileURLToPath(import.meta.url))
 const sito = join(qui, '..')
@@ -135,17 +134,12 @@ try {
       await foto.close()
     }
     await chrome.close()
-
-    // Sul telefono c'è il video, con il suo primo fotogramma come fotografia
-    const { video, copertina } = await gira(browser, server.url, lingua)
-    writeFileSync(join(dist, `video-${lingua}.mp4`), video)
-    writeFileSync(join(dist, `video-${lingua}.webp`), copertina)
   }))
 
   // Solo adesso, che è tutto riuscito, la cartella nuova prende il posto della vecchia
   rmSync(img, { recursive: true, force: true })
   mkdirSync(img)
-  for (const file of readdirSync(dist)) if (/\.(webp|mp4)$/.test(file)) cpSync(join(dist, file), join(img, file))
+  for (const file of readdirSync(dist)) if (/\.webp$/.test(file)) cpSync(join(dist, file), join(img, file))
   console.log(`img/ rifatta con Twice ${version} (${punto})`)
 } finally {
   await browser?.close()

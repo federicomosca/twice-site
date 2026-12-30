@@ -44,6 +44,11 @@ const scheda = (foto) => intorno('main .pane-context', 'main .state-row', 'main 
 export const FOTO = {
   // La finestra intera. Più stretta, taglia i titoli o mette i riquadri in una colonna sola; più bassa, taglia l'ultimo
   oggi: { finestra: [1180, 975] },
+  // La stessa pagina per il telefono: in una finestra stretta i riquadri vanno uno sotto l'altro. Dal titolo alle scadenze
+  'oggi-telefono': {
+    finestra: [612, 1100],
+    taglia: (foto) => intorno('main .home-head', (f) => f.locator('main .home-card').nth(2))(foto, 16),
+  },
   riprendi: {
     finestra: STRETTA,
     vai: pagina('Riprendi', 'Pickup'),
