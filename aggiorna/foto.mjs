@@ -83,9 +83,10 @@ export const FOTO = {
     taglia: (foto) => intorno('.notes-editor')(foto, 12, 250),
   },
   tempo: {
-    finestra: STRETTA,
+    finestra: LARGA,
     vai: pagina('Tempo', 'Time'),
-    taglia: (foto) => intorno('.time-chart')(foto, 8),
+    // Dal titolo ai pulsanti che esportano
+    taglia: (foto) => intorno('main .page-title', 'main .time-chart', (f) => f.locator('main button', { hasText: 'PDF' }))(foto, 11),
   },
   sal: {
     finestra: STRETTA,
