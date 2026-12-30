@@ -106,7 +106,6 @@ h3{font-size:27px;line-height:1.15;text-wrap:balance}h3+p{margin-top:.35cm;font-
 .largo h2{font-size:34px;line-height:1.1}
 .inizio p{max-width:62ch}.inizio p+p{margin-top:.45cm}
 .inizio p:first-child{font-size:23px;line-height:1.35}
-.firma{color:#4b6157}
 .dati{margin-top:1cm;border-top:3px dashed var(--tappeto)}
 dl{display:grid;gap:.6cm}dt{font-weight:700;font-size:20px}dd{margin-top:2px}
 .dati .fine{grid-column:2;margin-top:.4cm}
