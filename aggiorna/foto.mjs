@@ -94,12 +94,13 @@ export const FOTO = {
     taglia: (foto) => intorno('main .page-title', 'main .pipeline-board')(foto, 11),
   },
   sal: {
-    finestra: STRETTA,
+    finestra: LARGA,
     vai: async (foto, t) => {
       await foto.locator(`.sidebar [aria-label="${t('SAL', 'Progress')}"]`).click()
       await foto.locator('.progress-tile').first().waitFor()
     },
-    taglia: (foto) => intorno((f) => f.locator('.progress-tile').nth(0), (f) => f.locator('.progress-tile').nth(1))(foto, 9),
+    // I progetti in evidenza
+    taglia: (foto) => intorno('main .page-title', 'main .progress-tile-group-hot')(foto, 11),
   },
   libro: {
     finestra: STRETTA,
