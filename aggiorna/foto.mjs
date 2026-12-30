@@ -126,4 +126,9 @@ export const FOTO = {
     // Dal nome del progetto alla prima area
     taglia: (foto) => intorno('main .pane-context .kind-icon', 'main .page-title h1', 'main .knowledge-areas', (f) => f.locator('main .knowledge-page').nth(2))(foto, 11),
   },
+  documenti: {
+    finestra: LARGA,
+    vai: pagina('Documenti', 'Documents'),
+    taglia: (foto) => intorno('main .page-title', 'main .doc-toolbar', (f) => f.locator('main .moc-section').last())(foto, 11),
+  },
 }
