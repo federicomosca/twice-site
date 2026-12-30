@@ -1,6 +1,9 @@
 // Le fotografie della pagina, in tema scuro: per ognuna la finestra, la strada per arrivarci e il pezzo da tagliare.
 // La finestra stretta mette i riquadri uno sotto l'altro, così il testo si legge anche dal telefono.
 
+/** Gli ingrandimenti di Windows più comuni. Quella al 200% si apre anche toccando la schermata. */
+export const INGRANDIMENTI = [1, 1.25, 1.5, 2]
+
 const STRETTA = [640, 1300]
 // Le pagine intere. Nei Topic e negli Item, sotto i 1280 pixel stato, stage, scadenza e timer vanno a capo e la pagina non è più quella disegnata
 const LARGA = [1280, 1050]
@@ -17,7 +20,9 @@ const intorno = (...selettori) => async (foto, margine = 14, massima = Infinity)
   const y = Math.min(...scatole.map((b) => b.y)) - margine
   const destra = Math.max(...scatole.map((b) => b.x + b.width)) + margine
   const fondo = Math.max(...scatole.map((b) => b.y + b.height)) + margine
-  return { x, y, width: destra - x, height: Math.min(fondo - y, massima) }
+  // Numeri interi e multipli di 4, così a ogni ingrandimento il taglio cade su un pixel intero
+  const quattro = (n) => Math.round(n / 4) * 4
+  return { x: quattro(x), y: quattro(y), width: quattro(destra - x), height: quattro(Math.min(fondo - y, massima)) }
 }
 
 const pagina = (it, en) => async (foto, t) => {
@@ -42,8 +47,8 @@ const scriviNota = async (foto, testo) => {
 const scheda = (foto) => intorno('main .pane-context', 'main .state-row', 'main .topic-foot')(foto, 11)
 
 export const FOTO = {
-  // La finestra intera. Più stretta, taglia i titoli o mette i riquadri in una colonna sola; più bassa, taglia l'ultimo
-  oggi: { finestra: [1180, 975] },
+  // La finestra intera. Più stretta, taglia i titoli o mette i riquadri in una colonna sola; più bassa, taglia l'ultimo. Rimpicciolita, perché stia tutta nello schermo
+  oggi: { finestra: [1180, 980], scala: 0.8 },
   riprendi: {
     finestra: STRETTA,
     vai: pagina('Riprendi', 'Pickup'),

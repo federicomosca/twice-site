@@ -23,7 +23,7 @@ nav a{padding:7px 12px;text-decoration:none}nav a:hover{text-decoration:underlin
 body>nav a{padding:4px 14px;background:var(--carta);color:var(--ink);font-size:19px;line-height:1.2;font-weight:700;box-shadow:4px 5px 0 #0b2f2255}
 main,footer{position:relative}
 main,footer,body>nav{margin-left:2cm;width:calc(100% - 3cm)}
-main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:round(down,min(100% - 3cm,46cm),1cm)}
+main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 38.01cm)/2,1cm));width:round(down,min(100% - 3cm,38.01cm),1cm)}
 .tavolo{display:grid;grid-template-columns:11cm minmax(0,1fr);gap:1cm;padding-top:3cm}
 
 /* Il foglio, con il lembo che si taglia */
@@ -45,7 +45,7 @@ main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:
 .taglierino path{fill-rule:evenodd}.taglierino path[stroke]{fill:none}.ombra{fill:var(--fondo);opacity:.45}
 
 /* La schermata grande */
-.app{align-self:start;position:relative}
+.app{align-self:start;justify-self:end;width:min(100%,944px);position:relative}
 .finestra{position:relative;border-radius:10px;overflow:hidden;background:#111513;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
 .finestra img{display:block;width:100%;height:auto}
 
@@ -68,31 +68,58 @@ li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px}
 u.qui{margin-left:4px;margin-bottom:6px}
 .perche{margin-top:.6cm;max-width:75ch}
 
-/* I testi sono foglietti, le schermate stanno accanto */
+/* I testi sono foglietti, le schermate stanno accanto. Le schermate non superano mai la loro misura vera (width dell'immagine): ingrandite si sgranano */
 .capitolo{padding-top:3cm}
 .capitolo>h2{color:#fff;font-size:44px;line-height:1.1}
 .capitolo article{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:center;margin-top:2cm}
 .capitolo article>*{grid-row:1}
 .capitolo article>div{position:relative;z-index:1;grid-column:var(--f);padding:.9cm 1cm 1cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255;rotate:var(--gf,0deg)}
-.capitolo article>:is(img,.console){grid-column:var(--s);rotate:var(--gs,0deg);width:100%;height:auto;display:block;border-radius:8px;background:#121614;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+.capitolo article>:is(img,.console){grid-column:var(--s);display:block;border-radius:8px;background:#121614;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+.capitolo article>img{max-width:100%;height:auto}
+.capitolo article>.console{width:min(100%,380px);rotate:var(--gs,0deg)}
 .capitolo article p{text-wrap:pretty}
-/* Ogni articolo dice nella pagina dove stanno il foglietto (--f) e la schermata (--s), in colonne, e quanto sono storti (--gf, --gs): senza uno schema */
+/* Ogni articolo dice nella pagina dove stanno il foglietto (--f, in colonne) e quanto è storto (--gf): senza uno schema. .dx ha la schermata a destra, --o la stacca dal bordo */
 /* Le pagine intere si aprono a grandezza piena: il foglietto sta sopra, o di fianco (.fianco), infilato appena sotto, se lo schermo è largo */
-.capitolo article.ampio>div{grid-area:1/var(--f1,1)/2/var(--f2,14)}
-.capitolo article.ampio>a{grid-row:2;grid-column:var(--s);rotate:var(--gs,0deg);margin-top:.8cm}
-@media(min-width:1180px){.capitolo article.fianco>div{grid-area:1/var(--l1)/2/var(--l2);align-self:start;margin:var(--giu,1cm) var(--td,0) 0 var(--ts,0);padding-inline:calc(1cm - var(--ts,0cm)) 1cm}.capitolo article.fianco>a{grid-row:1;margin-top:0;z-index:2}}
-.capitolo article.ampio img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+.capitolo article.ampio>a{display:block;grid-area:2/1/3/25;justify-self:start;max-width:88%;margin:.8cm var(--o,0) 0}
+.capitolo article.dx>a{justify-self:end}
+.capitolo article.ampio img{display:block;max-width:100%;height:auto;border-radius:8px;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+@media(min-width:1180px){
+ .capitolo article.fianco{grid-template-columns:minmax(0,auto) 8.4cm;justify-content:start}
+ .capitolo article.fianco.dx{grid-template-columns:8.4cm minmax(0,auto);justify-content:end}
+ .capitolo article.fianco>div{grid-area:1/2;align-self:start;margin:var(--giu,1cm) 0 0 -.6cm;padding-left:1.6cm}
+ .capitolo article.fianco.dx>div{grid-area:1/1;margin:var(--giu,1cm) -.6cm 0 0;padding-left:1cm;padding-right:1.4cm}
+ .capitolo article.fianco>a{grid-area:1/1;max-width:none;margin:0 0 0 var(--o,0);z-index:2}
+ .capitolo article.fianco.dx>a{grid-area:1/2;margin:0 var(--o,0) 0 0}
+}
 /* Le cose sparse sul tappetino: ognuna ha nella pagina il suo posto, la larghezza e il giro. --sx e --dx sono i margini fino al bordo dello schermo. Stanno sotto i fogli, tranne .sopra */
-main{--sx:max(2cm,(100vw - 46cm)/2);--dx:max(1cm,(100vw - 46cm)/2)}
+main{--sx:max(2cm,(100vw - 38cm)/2);--dx:max(1cm,(100vw - 38cm)/2)}
 /* Il capitolo arriva ai bordi dello schermo e lì taglia gli oggetti che escono */
 .capitolo{margin-inline:calc(0cm - var(--sx)) calc(0cm - var(--dx));padding-inline:var(--sx) var(--dx);overflow-x:clip}
 .capitolo article,.dati{position:relative}
 .capitolo article>:is(a,img,.console){position:relative;z-index:1}
 .dati>*{position:relative;z-index:1}
-.cosa{position:absolute;z-index:0;left:var(--x);top:var(--y);width:var(--w);height:auto;rotate:var(--r);overflow:visible;pointer-events:none}
+.cosa{position:absolute;z-index:0;left:var(--x);top:var(--y);width:var(--w);height:auto;--g:var(--r);rotate:var(--g);overflow:visible;pointer-events:none}
 .capitolo article>.cosa{z-index:0}.capitolo article>.cosa.sopra{z-index:2}
 .cosa:not(.piatta)>*{filter:drop-shadow(3px 4px 0 #0b2f2277)}
 .cosa text{font-family:inherit}.solotel{display:none}
+/* Gli oggetti si muovono una volta, quando li si vede: page.js aggiunge .via. Chi ha chiesto meno animazioni li trova fermi al loro posto */
+@media(prefers-reduced-motion:no-preference){
+ .js .cosa:not(.via){visibility:hidden}
+ .via.matita{animation:rotola 2.6s cubic-bezier(.12,.6,.25,1)}.via.matita .facce{animation:facce 2.6s cubic-bezier(.12,.6,.25,1)}
+ .via.goniometro,.via.squadra{animation:scivola 1.5s cubic-bezier(.15,.75,.25,1)}
+ .via.gomma{animation:strofina 2.2s ease-in-out}
+ .via .sfregato{stroke-dasharray:1;animation:sfrega 1.5s .2s ease-in-out both}.via .briciola{animation:appare .3s 1.2s both}
+ .via.truciolo,.via.truciolino{animation:cadono 1.3s .1s cubic-bezier(.3,.7,.4,1) both}.via.truciolino{animation-delay:.55s}
+ .via.temperino{animation:tempera .5s 3 ease-in-out}
+}
+@keyframes rotola{0%{translate:var(--tx) var(--ty);opacity:0}6%{opacity:1}82%{translate:-.14cm .09cm}100%{translate:0 0}}
+@keyframes facce{0%{transform:translateY(var(--b))}82%{transform:translateY(6px)}100%{transform:none}}
+@keyframes scivola{0%{translate:var(--tx) var(--ty);rotate:calc(var(--g) + var(--tr))}100%{translate:0 0;rotate:var(--g)}}
+@keyframes strofina{0%{translate:-2.6cm .1cm}14%{translate:-2.1cm -1.1cm}28%{translate:-1.7cm .1cm}42%{translate:-1.2cm -1cm}56%{translate:-.8cm .1cm}70%{translate:-.4cm -.7cm}85%,100%{translate:0 0}}
+@keyframes sfrega{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes appare{from{opacity:0}to{opacity:1}}
+@keyframes cadono{from{translate:var(--tx) var(--ty);rotate:calc(var(--g) - 260deg);scale:.3;opacity:0}30%{opacity:1}to{translate:0 0;rotate:var(--g);scale:1}}
+@keyframes tempera{50%{rotate:calc(var(--g) + 9deg)}}
 /* La console dei bottoni, disegnata con le misure dell'app: lì è larga 272 pixel, qui --u è un pixel dell'app e la ingrandisce tutta insieme */
 .capitolo article>.console{container-type:inline-size;background:#181d1a;color:#c6cec9;border-radius:18px;padding:0}
 .console{font-size:0;line-height:0}
@@ -141,10 +168,11 @@ small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
  .capitolo article{display:block;margin-top:1.1cm}
  .capitolo article>div{padding:.6cm .6cm .7cm}
  /* Il foglietto, e sotto la sua schermata */
- .capitolo article>:is(img,.console){width:calc(100% - .5cm);margin:.35cm 0 0 var(--ms,.5cm)}
+ .capitolo article>:is(img,.console){width:calc(100% - .5cm);max-width:12cm;margin:.35cm 0 0 var(--ms,.5cm)}
  .capitolo article>div{width:calc(100% - .9cm);margin-left:var(--mf,0)}
- .cosa{left:var(--mx);top:var(--my);width:var(--mw);rotate:var(--mr)}.solopc{display:none}.solotel{display:block}
- .capitolo article.ampio>a{display:block;margin:.35cm 0 0 var(--ms,0);width:calc(100% - .3cm)}
+ .cosa{left:var(--mx);top:var(--my);width:var(--mw);--g:var(--mr)}.capitolo .cosa,.dati .cosa{--tx:var(--mtx);--ty:var(--mty);--b:var(--mb)}.solopc{display:none}.solotel{display:block}
+ .capitolo article.ampio>a{margin:.35cm 0 0 var(--ms,0);max-width:none;width:calc(100% - .3cm)}
+ .capitolo article.ampio img{width:100%}
  .largo{margin-top:2cm;padding:.7cm .6cm}
  .dati{grid-template-columns:minmax(0,1fr)}.dati .fine{grid-column:1}
  .fine :is(a,button){width:100%}

@@ -18,7 +18,7 @@ import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { OGGI, riempi } from './dati.mjs'
-import { FOTO } from './foto.mjs'
+import { FOTO, INGRANDIMENTI } from './foto.mjs'
 
 const qui = dirname(fileURLToPath(import.meta.url))
 const sito = join(qui, '..')
@@ -99,17 +99,17 @@ try {
 
   // Le fotografie. Chrome sa già scrivere WebP: niente altre dipendenze
   server = await servi(dist)
-  const apri = async (chrome, lingua, viewport) => {
-    const foto = await chrome.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
+  const apri = async (chrome, lingua, viewport, deviceScaleFactor) => {
+    const foto = await chrome.newPage({ viewport, deviceScaleFactor, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
     await foto.goto(`${server.url}${lingua}.html`)
     await foto.locator('main h1').first().waitFor()
     await foto.evaluate(() => document.fonts.ready)
     return foto
   }
-  const scatta = async (foto, nome, clip) => {
+  const scatta = async (foto, nome, clip, qualita) => {
     await foto.waitForTimeout(500)
     const png = (await foto.screenshot({ caret: 'hide', clip })).toString('base64')
-    const webp = await foto.evaluate(async (b64) => {
+    const webp = await foto.evaluate(async ([b64, quanta]) => {
       const im = new Image()
       im.src = `data:image/png;base64,${b64}`
       await im.decode()
@@ -117,22 +117,25 @@ try {
       tela.width = im.width
       tela.height = im.height
       tela.getContext('2d').drawImage(im, 0, 0)
-      return tela.toDataURL('image/webp', 0.88).split(',')[1]
-    }, png)
+      return tela.toDataURL('image/webp', quanta).split(',')[1]
+    }, [png, qualita])
     writeFileSync(join(dist, nome), Buffer.from(webp, 'base64'))
   }
   await Promise.all(['it', 'en'].map(async (lingua) => {
     // Le caselle delle date seguono la lingua di Chrome, non quella della pagina
     const paese = lingua === 'it' ? 'it_IT' : 'en_GB'
     const chrome = await lancia({ args: [`--lang=${paese.replace('_', '-')}`], env: { ...process.env, LANGUAGE: paese } })
-    for (const [nome, { finestra: [width, height], vai, taglia }] of Object.entries(FOTO)) {
-      const foto = await apri(chrome, lingua, { width, height })
+    // Una fotografia per ogni ingrandimento dello schermo (100, 125, 150 e 200%): Twice la disegna a quella misura, così nessuna viene riscalata
+    const scatti = Object.entries(FOTO).flatMap(([nome, come]) => INGRANDIMENTI.map((x) => [nome, come, x]))
+    const fai = async ([nome, { finestra: [width, height], vai, taglia, scala = 1 }, x]) => {
+      const foto = await apri(chrome, lingua, { width, height }, scala * x)
       if (nome === 'oggi' && (await foto.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
       await vai?.(foto, (it, en) => (lingua === 'it' ? it : en))
       await foto.waitForTimeout(300)
-      await scatta(foto, `${nome}-${lingua}.webp`, await taglia?.(foto))
+      await scatta(foto, `${nome}-${lingua}${x === 2 ? '' : `-${x * 100}`}.webp`, await taglia?.(foto), x === 2 ? 0.9 : 1)
       await foto.close()
     }
+    await Promise.all([0, 1, 2].map(async () => { while (scatti.length) await fai(scatti.shift()) }))
     await chrome.close()
   }))
 

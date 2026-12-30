@@ -18,4 +18,8 @@ La console dei bottoni non è una fotografia: è disegnata in HTML con le icone 
 
 Matita, goniometro, gomma, squadra e temperino sono disegni SVG scritti nella pagina, con la classe `cosa`: decorano il tappetino e chi usa un lettore di schermo non li incontra. Sono cinque in tutto, sparsi: stanno sotto i fogli o escono dallo schermo.
 
-Fogli e schermate non sono incolonnati: ogni `article` ha nello `style` le colonne che occupa (`--f`, `--s`) e quanto è storto (`--gf`, `--gs`). Le differenze sono volute, non seguono uno schema.
+Fogli e schermate non sono incolonnati: ogni `article` ha nello `style` le colonne del foglietto (`--f`), quanto è storto (`--gf`) e quanto la schermata si stacca dal bordo (`--o`); la classe `dx` la mette a destra. Le differenze sono volute, non seguono uno schema.
+
+Le schermate si vedono alla loro misura vera, mai più grandi, e ce n'è una per ogni ingrandimento di Windows (`-100`, `-125`, `-150` e, senza numero, 200%): così restano nitide.
+
+Gli oggetti si muovono una volta sola, quando li si vede. Chi ha chiesto meno animazioni li trova fermi.

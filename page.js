@@ -75,4 +75,8 @@
    });
   }
  }
+
+ // Gli oggetti sul tappetino si muovono la prima volta che li si vede, insieme a quelli dello stesso foglio
+ const guarda=new IntersectionObserver(visti=>{for(const v of visti)if(v.isIntersecting){guarda.unobserve(v.target);for(const c of v.target.parentNode.querySelectorAll(':scope>.cosa'))c.classList.add('via')}},{rootMargin:'0px 0px -18% 0px',threshold:.15});
+ for(const c of document.querySelectorAll('.cosa'))guarda.observe(c);
 }
