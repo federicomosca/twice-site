@@ -92,6 +92,11 @@ u.qui{margin-left:4px;margin-bottom:6px}
 .capitolo article.ampio>div{grid-area:1/1/2/14}
 .capitolo article.ampio>a{grid-area:2/3/3/24;margin-top:.8cm}
 .capitolo article.ampio img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+/* Le cose lasciate sul tappetino: disegni, senza peso per chi legge */
+.cosa{overflow:visible;pointer-events:none}.cosa:not(.gomma,.temperino),.ombre{filter:drop-shadow(7px 9px 0 #0b2f2266)}
+.cosa text{font-family:inherit}
+.capitolo article>.cosa{grid-area:1/15/2/24;justify-self:center;align-self:end;width:100%;max-width:10.5cm;margin-top:-1.6cm}
+.capitolo article>.goniometro{max-width:9cm}.capitolo article>.squadra{max-width:9.4cm}.capitolo article>.graffette{max-width:7cm}
 /* La console dei bottoni, disegnata con le misure dell'app: lì è larga 272 pixel, qui --u è un pixel dell'app e la ingrandisce tutta insieme */
 .capitolo article>.console{container-type:inline-size;background:#181d1a;color:#c6cec9;border-radius:18px;padding:0}
 .console{font-size:0;line-height:0}
@@ -102,11 +107,8 @@ u.qui{margin-left:4px;margin-bottom:6px}
 .console svg{width:calc(16.8*var(--u));height:calc(16.8*var(--u))}
 h3{font-size:27px;line-height:1.15;text-wrap:balance}h3+p{margin-top:.35cm;font-size:20px;line-height:1.4}
 .largo{margin-top:3cm;padding:1.2cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255}
-.inizio,.dati{display:grid;grid-template-columns:9cm minmax(0,1fr);gap:.6cm 1cm}
+.dati{display:grid;grid-template-columns:9cm minmax(0,1fr);gap:.6cm 1cm}
 .largo h2{font-size:34px;line-height:1.1}
-.inizio p{max-width:62ch}.inizio p+p{margin-top:.45cm}
-.inizio p:first-child{font-size:23px;line-height:1.35}
-.dati{margin-top:1cm;border-top:3px dashed var(--tappeto)}
 dl{display:grid;gap:.6cm}dt{font-weight:700;font-size:20px}dd{margin-top:2px}
 .dati .fine{grid-column:2;margin-top:.4cm}
 .fine :is(a,button){display:inline-grid;place-items:center;min-height:1.5cm;padding:.2cm .9cm;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 21px/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
@@ -146,11 +148,12 @@ small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
  /* Il foglietto, e sotto la sua schermata */
  .capitolo article>:is(img,.console){width:calc(100% - .5cm);margin:.35cm 0 0 .5cm}
  .capitolo article:nth-of-type(even)>:is(img,.console){margin-left:0}
+ .capitolo article>.cosa{display:block;width:62%;margin:1.3cm auto .7cm}.capitolo article>.matita{width:80%}.capitolo article>.graffette{width:44%}
  .capitolo article.ampio>a{display:block;margin:.35cm 0 0}
- .largo{margin-top:2cm;padding:.7cm .6cm}.dati{margin-top:.8cm}
- .inizio,.dati{grid-template-columns:minmax(0,1fr)}.dati .fine{grid-column:1}
+ .largo{margin-top:2cm;padding:.7cm .6cm}
+ .dati{grid-template-columns:minmax(0,1fr)}.dati .fine{grid-column:1}
  .fine :is(a,button){width:100%}
- h3{font-size:24px}.inizio p:first-child{font-size:20px}
+ h3{font-size:24px}
 }
 @media(max-width:560px){
  main,footer,body>nav{margin-left:1cm;width:calc(100% - 1.5cm)}
