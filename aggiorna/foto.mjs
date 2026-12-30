@@ -24,8 +24,8 @@ const pagina = (it, en) => async (foto, t) => {
 }
 
 export const FOTO = {
-  // La finestra intera, con la forma che ha sul tappetino
-  oggi: { finestra: [1036, 810] },
+  // La finestra intera. Sotto i 1100 pixel i quattro riquadri vanno in una colonna sola
+  oggi: { finestra: [1100, 770] },
   riprendi: {
     finestra: STRETTA,
     vai: pagina('Riprendi', 'Pickup'),
