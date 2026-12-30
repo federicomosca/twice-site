@@ -1,16 +1,15 @@
-// Rifà la cartella prova/: Twice che gira nel sito, con i dati inventati, le fotografie che si vedono mentre si apre
-// e i video per il telefono.
+// Rifà la cartella img/: le fotografie della pagina e i video per il telefono, presi da Twice con i dati inventati.
 //
 //   cd aggiorna && npm install && npm run aggiorna
 //
-// Usa l'ultima versione pubblicata, così la prova è uguale a ciò che si scarica.
+// Usa l'ultima versione pubblicata, così le immagini sono uguali a ciò che si scarica.
 // Per provarne un'altra: npm run aggiorna -- HEAD
 //
 // Servono Chrome e la repo di Twice (con i suoi node_modules) accanto a questa.
 // La repo di Twice viene solo letta: l'app si compila da una copia temporanea.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -19,11 +18,12 @@ import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { OGGI, riempi } from './dati.mjs'
+import { FOTO } from './foto.mjs'
 import { gira } from './video.mjs'
 
 const qui = dirname(fileURLToPath(import.meta.url))
 const sito = join(qui, '..')
-const prova = join(sito, 'prova')
+const img = join(sito, 'img')
 const twice = resolve(sito, '..', 'twice')
 const git = (...argomenti) => execFileSync('git', ['-C', twice, ...argomenti], { encoding: 'utf8' }).trim()
 const punto = process.argv[2] ?? git('describe', '--tags', '--abbrev=0', '--match', 'v*')
@@ -47,6 +47,10 @@ async function servi(cartella) {
   return { url: `http://127.0.0.1:${server.address().port}/`, chiudi: () => server.close() }
 }
 
+const lancia = (altro) => chromium.launch({
+  ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), ...altro,
+})
+
 const copia = mkdtempSync(join(tmpdir(), 'twice-prova-'))
 const moduli = join(copia, 'node_modules')
 let server, browser
@@ -64,7 +68,7 @@ try {
 
   // Il vault vuoto lo crea l'app, con le tabelle della sua versione; poi ci si mettono i dati
   server = await servi(dist)
-  browser = await chromium.launch({ channel: 'chrome' })
+  browser = await lancia()
   const pagina = await browser.newPage()
   await pagina.goto(`${server.url}index.html`)
   await pagina.locator('button', { hasText: 'empty vault' }).click()
@@ -93,12 +97,11 @@ try {
     writeFileSync(join(dist, `${lingua}.html`), html.replace('<script', `${testa}<script`).replace('lang="en"', `lang="${lingua}"`))
   }
   rmSync(join(dist, 'index.html'))
-  for (const file of ['LICENSE', 'THIRD-PARTY-NOTICES.txt']) cpSync(join(copia, file), join(dist, file))
 
   // Le fotografie. Chrome sa già scrivere WebP: niente altre dipendenze
   server = await servi(dist)
-  const apri = async (lingua, viewport) => {
-    const foto = await browser.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
+  const apri = async (chrome, lingua, viewport) => {
+    const foto = await chrome.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
     await foto.goto(`${server.url}${lingua}.html`)
     await foto.locator('main h1').first().waitFor()
     await foto.evaluate(() => document.fonts.ready)
@@ -120,9 +123,18 @@ try {
     writeFileSync(join(dist, nome), Buffer.from(webp, 'base64'))
   }
   await Promise.all(['it', 'en'].map(async (lingua) => {
-    const grande = await apri(lingua, { width: 1036, height: 810 })
-    if ((await grande.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
-    await scatta(grande, `foto-${lingua}.webp`)
+    // Le caselle delle date seguono la lingua di Chrome, non quella della pagina
+    const paese = lingua === 'it' ? 'it_IT' : 'en_GB'
+    const chrome = await lancia({ args: [`--lang=${paese.replace('_', '-')}`], env: { ...process.env, LANGUAGE: paese } })
+    for (const [nome, { finestra: [width, height], vai, taglia }] of Object.entries(FOTO)) {
+      const foto = await apri(chrome, lingua, { width, height })
+      if (nome === 'oggi' && (await foto.locator('.side-icon-name').count()) < 9) throw new Error('I pulsanti hanno perso il nome: controlla la misura in avvio.js')
+      await vai?.(foto, (it, en) => (lingua === 'it' ? it : en))
+      await foto.waitForTimeout(300)
+      await scatta(foto, `${nome}-${lingua}.webp`, await taglia?.(foto))
+      await foto.close()
+    }
+    await chrome.close()
 
     // Sul telefono c'è il video, con il suo primo fotogramma come fotografia
     const { video, copertina } = await gira(browser, server.url, lingua)
@@ -131,9 +143,10 @@ try {
   }))
 
   // Solo adesso, che è tutto riuscito, la cartella nuova prende il posto della vecchia
-  rmSync(prova, { recursive: true, force: true })
-  cpSync(dist, prova, { recursive: true })
-  console.log(`prova/ rifatta con Twice ${version} (${punto})`)
+  rmSync(img, { recursive: true, force: true })
+  mkdirSync(img)
+  for (const file of readdirSync(dist)) if (/\.(webp|mp4)$/.test(file)) cpSync(join(dist, file), join(img, file))
+  console.log(`img/ rifatta con Twice ${version} (${punto})`)
 } finally {
   await browser?.close()
   server?.chiudi()

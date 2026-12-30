@@ -149,6 +149,18 @@ export function riempi(db, lingua) {
     quando('12-15', '10:30:00'), quando('12-15', '10:30:00'),
   )
 
+  // Appuntamenti: giorno, inizio, fine, ogni quanto, progetto, link
+  ;[
+    ['allinea', t('Chiamata NordCoop', 'NordCoop call'), '12-03', '10:00', '10:30', 'weekly', 'soci', 'https://meet.example.com/nordcoop'],
+    ['demo', t('Demo del CRM', 'CRM demo'), '12-16', '15:00', '16:00', null, 'crm', 'https://meet.example.com/bluforge'],
+    ['interna', t('Riunione interna', 'Team meeting'), '12-21', '09:30', '10:00', null, null, ''],
+  ].forEach(([id, title, giorno, start_time, end_time, repeat, project_id, url]) =>
+    metti('appointments', {
+      id, title, day: `2026-${giorno}`, start_time, end_time, repeat, project_id, url,
+      created_at: quando('12-01'), updated_at: quando('12-01'),
+    }),
+  )
+
   // Documenti: collegati a un progetto, a un Topic, a un Item, a una nota o a niente
   // Dentro il file c'è solo una riga; la grandezza è inventata come il resto.
   const contenuto = new TextEncoder().encode(t('Documento inventato della prova di Twice.', 'Made-up document of the Twice demo.'))

@@ -61,7 +61,7 @@
   $('.quote').setAttribute('aria-label',`${v.textContent}, Windows 64 bit, ${peso}`);
  }).catch(()=>{});
 
- // Sul telefono Twice non si installa: il link si manda al PC
+ // Sul telefono Twice non si installa: si condivide il link
  const indirizzo=$('link[rel=canonical]').href;
  if(matchMedia('(pointer:coarse) and (max-width:859px)').matches&&(navigator.share||navigator.clipboard)){
   for(const a of scarica)a.hidden=true;
@@ -76,33 +76,9 @@
   }
  }
 
- // Twice vero, in una cornice. La promessa si compie quando la prima pagina è disegnata.
- const app=$('.app'), largo=matchMedia('(min-width:860px)');
- const monta=dove=>new Promise((pronta,fallita)=>{
-  const f=document.createElement('iframe');
-  f.title=app.dataset.titolo;f.src=app.dataset.prova;
-  f.addEventListener('load',()=>{
-   let volte=0;
-   const attesa=setInterval(()=>{
-    const ok=f.contentDocument?.querySelector('main h1');
-    if(!ok&&++volte<=150)return;
-    clearInterval(attesa);
-    if(ok)pronta(f);else{f.remove();fallita()}
-   },100);
-  });
-  dove.append(f);
- });
-
- // Sullo schermo largo prende il posto della fotografia; se non parte, resta la fotografia
- const accendi=()=>{
-  if(largo.matches&&!$('iframe',app))monta($('.finestra')).then(()=>app.classList.add('pronta'),()=>{});
- };
- largo.addEventListener('change',accendi);
- if(document.readyState==='complete')accendi();else addEventListener('load',accendi);
-
- // Su quello stretto c'è un video. Parte quando lo si vede e si ferma quando esce dallo schermo.
+ // Sul telefono, al posto della schermata grande, c'è un video. Parte quando lo si vede e si ferma quando esce dallo schermo.
  // Chi ha chiesto meno animazioni vede la fotografia e lo avvia da sé.
- const ferma=$('.ferma');
+ const app=$('.app'), largo=matchMedia('(min-width:860px)'), ferma=$('.ferma');
  const gira=()=>{
   if(largo.matches||$('video',app))return;
   const v=document.createElement('video');

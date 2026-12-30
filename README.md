@@ -4,12 +4,19 @@ Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHu
 
 - `index.html` è la pagina in italiano, `en/index.html` quella in inglese. Ogni modifica va fatta in entrambe.
 - `style.css` e `page.js` sono condivisi.
-- La pagina ha solo il foglio con il download, le istruzioni per installare e Twice da usare.
-- `prova/` è Twice che gira dentro la pagina, con dati di esempio. Non si modifica a mano: si rifà a ogni versione con `cd aggiorna && npm install && npm run aggiorna -- v4.2.2`, con il numero della versione pubblicata (serve Chrome e la repo di Twice, con i suoi `node_modules`, accanto a questa).
-- Sotto gli 860 pixel, al posto dell'app c'è un video verticale (`prova/video-it.mp4` e `prova/video-en.mp4`): Twice sul PC mentre lo si usa. Lo gira `aggiorna/video.mjs` insieme al resto, e le scene sono scritte lì, una dopo l'altra.
-- `aggiorna/avvio.js` prepara la prova: dati, lingua, tema scuro, giorno. Se in una versione nuova i pulsanti perdono il nome, o una scena del video non trova più il suo pulsante, `npm run aggiorna` si ferma e lo dice.
-- I dati di esempio sono in `aggiorna/dati.mjs`. Nella prova è sempre il giorno scritto lì in `OGGI`, e ogni visita riparte da zero.
+- La pagina dice a cosa serve Twice, dove stanno i dati e come si installa. I testi stanno su fogli di carta, appoggiati a un tappetino da taglio; le schermate sono in tema scuro. Niente slogan.
+- `img/` contiene le fotografie della pagina e i video, presi da Twice con dati di esempio. Non si modifica a mano: si rifà a ogni versione con `cd aggiorna && npm install && npm run aggiorna -- v4.4.0`, con il numero della versione pubblicata (serve Chrome, o il suo percorso nella variabile `CHROME`, e la repo di Twice, con i suoi `node_modules`, accanto a questa).
+- Le fotografie sono elencate in `aggiorna/foto.mjs`: per ognuna la finestra, la strada per arrivarci e il pezzo da tagliare.
+- Sotto gli 860 pixel, al posto della schermata grande c'è un video verticale (`img/video-it.mp4` e `img/video-en.mp4`): Twice sul PC mentre lo si usa. Lo gira `aggiorna/video.mjs` insieme al resto, e le scene sono scritte lì, una dopo l'altra.
+- `aggiorna/avvio.js` prepara Twice per le fotografie: dati, lingua, tema scuro, giorno. Se in una versione nuova i pulsanti perdono il nome, o una scena del video non trova più il suo pulsante, `npm run aggiorna` si ferma e lo dice.
+- I dati di esempio sono in `aggiorna/dati.mjs`. Nelle fotografie è sempre il giorno scritto lì in `OGGI`.
 - `favicon.svg` e `twice.svg` vengono dalla repo di Twice (`public/favicon.svg` e `brand/wordmark-on-light.svg`).
 - Prima di pubblicare, esegui `python3 versione.py`: così chi ha già visitato il sito riceve i file nuovi.
 
 Il carattere è Bahnschrift, che è già in Windows; altrove [DINish](https://github.com/playbeing/dinish), con licenza SIL Open Font License 1.1 (`font/LICENSE.txt`).
+
+La console dei bottoni non è una fotografia: è disegnata in HTML con le icone di Twice (`src` della repo dell'app). Se nell'app cambiano icone, nomi o ordine, va aggiornata a mano in entrambe le pagine. I nomi usano [Inter](https://github.com/rsms/inter), ridotto alle sole lettere che servono (`font/inter-console.woff2`), con licenza SIL Open Font License 1.1 (`font/LICENSE-Inter.txt`).
+
+Matita, goniometro, gomma, squadra e temperino sono disegni SVG scritti nella pagina, con la classe `cosa`: decorano il tappetino e chi usa un lettore di schermo non li incontra. Sono cinque in tutto, sparsi: stanno sotto i fogli o escono dallo schermo.
+
+Fogli e schermate non sono incolonnati: ogni `article` ha nello `style` le colonne che occupa (`--f`, `--s`) e quanto è storto (`--gf`, `--gs`). Le differenze sono volute, non seguono uno schema.
