@@ -170,11 +170,14 @@ export function riempi(db, lingua) {
   file('loose_documents', 'd6', t('Modello informativa privacy.docx', 'Privacy notice template.docx'), word, 47, '12-02')
 
   // Libri
-  const libro = (id, title, color, pagine) => {
+  const libro = (id, title, color, pagine, capitoli = []) => {
     metti('books', { id, title, color, created_at: quando('10-01'), updated_at: quando('10-01') })
+    capitoli.forEach((titolo, i) => metti('book_chapters', { id: `${id}-c${i}`, book_id: id, title: titolo, sort_order: i }))
     pagine.forEach((titolo, i) => {
       const data = quando('11-20', `1${9 - i}:00:00`)
-      metti('book_pages', { id: `${id}-${i}`, book_id: id, title: titolo, created_at: data, updated_at: data })
+      // Con i capitoli, le pagine sono divise in parti uguali
+      const chapter_id = capitoli.length ? `${id}-c${Math.floor((i * capitoli.length) / pagine.length)}` : null
+      metti('book_pages', { id: `${id}-${i}`, book_id: id, chapter_id, sort_order: i, title: titolo, created_at: data, updated_at: data })
     })
   }
   libro('aut', t('Autenticazione', 'Authentication'), '#2f7d5d', [
@@ -182,7 +185,7 @@ export function riempi(db, lingua) {
     t('Abbinare gli utenti su un id stabile, mai sull’email', 'Match users on a stable id, never on the email'),
     t('Avvisare l’utente prima che scada la sessione', 'Warn the user before the session expires'),
     t('Rinnovare il token prima della chiamata, non dopo l’errore', 'Refresh the token before the call, not after the error'),
-  ])
+  ], [t('Accesso', 'Login'), t('Sessione', 'Session')])
   libro('intg', t('Integrazioni', 'Integrations'), '#3d6ea8', [
     t('Aumentare l’attesa a ogni tentativo', 'Increase the delay at every retry'),
     t('Inviare sempre una chiave di idempotenza', 'Always send an idempotency key'),
