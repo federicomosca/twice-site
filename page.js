@@ -84,11 +84,11 @@
  // Le misure si prendono dal testo com'è andato a capo, quindi valgono a ogni larghezza e in ogni lingua.
  const fermi=matchMedia('(prefers-reduced-motion:reduce)');
  const sposta=(x,y,g)=>`translate(${x}px,${y}px) rotate(${g}deg)`;
- // Le righe del testo da un certo punto in poi, in pixel dall'angolo del foglio
- const righe=(foglio,da)=>{
+ // Le righe del testo tra due punti, in pixel dall'angolo del foglio
+ const righe=(foglio,da,a)=>{
   const giro=foglio.style.rotate;foglio.style.rotate='none';
   const f=foglio.getBoundingClientRect(),r=document.createRange(),testo=$('p',foglio).firstChild;
-  r.setStart(testo,da);r.setEnd(testo,testo.length);
+  r.setStart(testo,da);r.setEnd(testo,a??testo.length);
   const trovate=[...r.getClientRects()].filter(q=>q.width>2).map(q=>({x:q.left-f.left,y:q.top-f.top,w:q.width,h:q.height}));
   foglio.style.rotate=giro;return trovate;
  };
@@ -96,15 +96,21 @@
  // Un movimento: tappe [millisecondi, trasformazione, opacità]. Il tempo è lo stesso per tutta la scena
  const muovi=(cosa,tappe)=>{const fine=tappe.at(-1)[0];cosa.style.visibility='visible';return cosa.animate(tappe.map(([t,transform,opacity=1])=>({offset:t/fine,transform,opacity,easing:'cubic-bezier(.4,0,.3,1)'})),{duration:fine,fill:'both'})};
  const scene={
-  // Il righello si appoggia sotto l'ultima riga, la matita la sottolinea e torna sul tappetino
+  // Il righello si appoggia sotto la prima frase, la matita la sottolinea, riga per riga. Poi il righello scende in fondo al foglio, dove non copre il testo
   sottolinea(foglio,H,W,stretto){
-   const q=righe(foglio,0).at(-1),y=q.y+q.h+1,m=$('.matita',foglio);
-   const [riga]=segni(foglio,'riga',[{x:q.x,y,w:q.w}]),r=q.x-.5*CM;
-   const posa=stretto?sposta(W+CM,y+CM,-70):sposta(-3.2*CM,H+8.6*CM,-62);
-   return [
-    muovi($('.righello',foglio),[[0,sposta(r-2*CM,H+3*CM,16),0],[150,sposta(r-1.8*CM,H+2.6*CM,14)],[900,sposta(r,y+4,0)],[4400,sposta(r,y+4,0)]]),
-    muovi(m,[[0,sposta(q.x+5*CM,y-5*CM,-30),0],[700,sposta(q.x+5*CM,y-5*CM,-30),0],[900,sposta(q.x+3*CM,y-3*CM,-40)],[1400,sposta(q.x,y+1,-52)],[1500,sposta(q.x,y+1,-52)],[2900,sposta(q.x+q.w,y+1,-48)],[3200,sposta(q.x+q.w+8,y-18,-46)],[4400,posa]]),
-    muovi(riga,[[0,'scaleX(0)'],[1500,'scaleX(0)'],[2900,'scaleX(1)'],[4400,'scaleX(1)']])];
+   const qq=righe(foglio,0,$('p',foglio).textContent.indexOf('. ')),sotto=q=>q.y+q.h-1,r=qq[0].x-.5*CM;
+   const tratti=segni(foglio,'riga',qq.map(q=>({x:q.x,y:sotto(q),w:q.w}))),fine=900+qq.length*2500+900,fondo=sotto(righe(foglio,0).at(-1))+5;
+   const righello=[[0,sposta(r-2*CM,H+3*CM,16),0],[150,sposta(r-1.8*CM,H+2.6*CM,14)]],matita=[[0,sposta(qq[0].x+5*CM,-4*CM,-30),0],[600,sposta(qq[0].x+5*CM,-4*CM,-30),0]];
+   let t=900;
+   const mosse=qq.map((q,i)=>{
+    const y=sotto(q)+1,a=t+600,b=a+1100;
+    righello.push([t,sposta(r,y+3,0)],[b+100,sposta(r,y+3,0)]);
+    matita.push([t,sposta(q.x+2*CM,y-2*CM,-42)],[a-80,sposta(q.x,y,-52)],[a,sposta(q.x,y,-52)],[b,sposta(q.x+q.w,y,-48)],[b+200,sposta(q.x+q.w+8,y-18,-46)]);
+    t=b+800;return muovi(tratti[i],[[0,'scaleX(0)'],[a,'scaleX(0)'],[b,'scaleX(1)'],[fine,'scaleX(1)']]);
+   });
+   righello.push([fine-400,sposta(r,fondo,0)],[fine,sposta(r,fondo,0)]);
+   matita.push([fine,stretto?sposta(W+CM,H-CM,-70):sposta(-3.2*CM,H+8.6*CM,-62)]);
+   return [...mosse,muovi($('.righello',foglio),righello),muovi($('.matita',foglio),matita)];
   },
   // L'evidenziatore passa sull'ultima frase, riga per riga
   evidenzia(foglio,H,W,stretto){
