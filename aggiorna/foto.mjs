@@ -42,8 +42,8 @@ const scriviNota = async (foto, testo) => {
 const scheda = (foto) => intorno('main .pane-context', 'main .state-row', 'main .topic-foot')(foto, 11)
 
 export const FOTO = {
-  // La finestra intera. Più stretta, taglia i titoli o mette i quattro riquadri in una colonna sola
-  oggi: { finestra: [1180, 800] },
+  // La finestra intera. Più stretta, taglia i titoli o mette i riquadri in una colonna sola; più bassa, taglia l'ultimo
+  oggi: { finestra: [1180, 975] },
   riprendi: {
     finestra: STRETTA,
     vai: pagina('Riprendi', 'Pickup'),
@@ -71,7 +71,7 @@ export const FOTO = {
     finestra: LARGA,
     vai: pagina('Calendario', 'Calendar'),
     // Il mese e le prime quattro scadenze
-    taglia: (foto) => intorno('main .page-title', 'main .cal-grid', 'main .cal-topic-list')(foto, 11, 858),
+    taglia: (foto) => intorno('main .page-title', 'main .cal-grid', (f) => f.locator('main .cal-topic-list > li').nth(3))(foto, 11),
   },
   nota: {
     finestra: LARGA,
