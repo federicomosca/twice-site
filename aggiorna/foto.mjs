@@ -115,4 +115,15 @@ export const FOTO = {
     // Dal nome del Libro all'ultimo capitolo
     taglia: (foto) => intorno('main .pane-context', 'main .summary-field', (f) => f.locator('main .book-chapter').last())(foto, 11),
   },
+  manuale: {
+    finestra: LARGA,
+    vai: async (foto, t) => {
+      await pagina('Libri', 'Books')(foto, t)
+      await foto.locator('main .manuals-row button').first().click()
+      await foto.locator('main button', { hasText: t('Portale Soci', 'Member Portal') }).first().click()
+      await foto.mouse.move(0, 0)
+    },
+    // Dal nome del progetto alla prima area
+    taglia: (foto) => intorno('main .pane-context .kind-icon', 'main .page-title h1', 'main .knowledge-areas', (f) => f.locator('main .knowledge-page').nth(2))(foto, 11),
+  },
 }
