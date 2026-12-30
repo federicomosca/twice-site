@@ -21,16 +21,26 @@
  osserva.observe(document.body);
 
  // Il taglio: il foglio di sotto spiega come si installa
- const uno=$('.uno'), due=$('.due'), titolo=$('h2',due);
+ const uno=$('.uno'), due=$('.due'), titolo=$('h2',due), nome=titolo.textContent, chiudi=$('.chiudi'), come=$('.come');
+ let ritorno=come;
  const apri=scaricato=>{
   if(scaricato)titolo.textContent=titolo.dataset.scarica;
   if(!due.classList.contains('aperto')){
+   ritorno=document.activeElement?.closest('a')||come;
    uno.classList.add('taglia','tagliato');html.classList.add('taglio');due.classList.add('aperto');
   }
   titolo.focus({preventScroll:true});
   due.scrollIntoView({block:'nearest'});
  };
- $('.come').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#installa');apri(false)});
+ // Chiudere rimette tutto com'era, e si torna al link da cui si era partiti
+ chiudi.hidden=false;
+ chiudi.addEventListener('click',()=>{
+  uno.classList.remove('taglia','tagliato');html.classList.remove('taglio');due.classList.remove('aperto');
+  titolo.textContent=nome;
+  if(location.hash==='#installa')history.replaceState(null,'',location.pathname+location.search);
+  ritorno.focus();
+ });
+ come.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#installa');apri(false)});
  if(location.hash==='#installa')apri(false);
 
  // Il pulsante punta all'installer dell'ultima versione. Se GitHub non risponde apre la pagina delle versioni.
@@ -66,31 +76,50 @@
   }
  }
 
- // Il gioco nascosto: si trascina sul tappetino e si misura. Due volte, poi si taglia.
- const misure=$('.misure');
- let da=null,lunga=0,seconda=false;
- const disegna=(a,b,testo)=>{
-  const d=Math.hypot(b.x-a.x,b.y-a.y)||1,nx=-(b.y-a.y)/d,ny=(b.x-a.x)/d,t=p=>`M${p.x+nx*12} ${p.y+ny*12}L${p.x-nx*12} ${p.y-ny*12}`;
-  const x=Math.min(Math.max((a.x+b.x)/2,150),document.body.clientWidth-150),y=(a.y+b.y)/2,su=ny>0?-1:1;
-  const px=x+nx*su*28,py=y+ny*su*28;
-  misure.innerHTML=`<path d="M${a.x} ${a.y}L${b.x} ${b.y}${t(a)}${t(b)}"/><text x="${px}" y="${py+7}">${numero(d/CM)} cm</text>${testo?`<text x="${x-nx*su*30}" y="${y-ny*su*30+7}"></text>`:''}`;
-  if(testo)misure.lastChild.textContent=testo;
-  return d/CM;
+ // Twice vero, in una cornice. La promessa si compie quando la prima pagina è disegnata.
+ const app=$('.app'), largo=matchMedia('(min-width:860px)');
+ const monta=dove=>new Promise((pronta,fallita)=>{
+  const f=document.createElement('iframe');
+  f.title=app.dataset.titolo;f.src=app.dataset.prova;
+  f.addEventListener('load',()=>{
+   let volte=0;
+   const attesa=setInterval(()=>{
+    const ok=f.contentDocument?.querySelector('main h1');
+    if(!ok&&++volte<=150)return;
+    clearInterval(attesa);
+    if(ok)pronta(f);else{f.remove();fallita()}
+   },100);
+  });
+  dove.append(f);
+ });
+
+ // Sullo schermo largo prende il posto della fotografia; se non parte, resta la fotografia
+ const accendi=()=>{
+  if(largo.matches&&!$('iframe',app))monta($('.finestra')).then(()=>app.classList.add('pronta'),()=>{});
  };
- const smetti=()=>{if(da)misure.replaceChildren();da=null};
- const punto=e=>({x:e.pageX,y:e.pageY});
- addEventListener('pointerdown',e=>{
-  // con il dito si scorre e basta
-  if(e.pointerType==='touch'||e.button||e.target.closest('a,button,p,small,figcaption,.uno,.due,.finestra,.capitolo,.fine'))return;
-  e.preventDefault();da=punto(e);lunga=0;misure.replaceChildren();
+ largo.addEventListener('change',accendi);
+ if(document.readyState==='complete')accendi();else addEventListener('load',accendi);
+
+ // Su quello stretto si apre a tutto schermo. Chiusa e riaperta è come la si è lasciata.
+ const schermo=$('.schermo'), vetro=$('.vetro'), stato=$('[role=status]',vetro);
+ let twice=null;
+ const mostra=async()=>{
+  schermo.showModal();
+  history.pushState({prova:true},'');
+  vetro.classList.remove('pronta');
+  stato.textContent=stato.dataset.apre;
+  try{
+   await(twice??=monta(vetro));
+   vetro.classList.add('pronta');
+  }catch{twice=null;stato.textContent=stato.dataset.no}
+ };
+ $('.prova').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();mostra();
  });
- addEventListener('pointermove',e=>{if(da)lunga=disegna(da,punto(e))});
- // il browser ha preso il gesto per scorrere
- addEventListener('pointercancel',()=>smetti());
- addEventListener('pointerup',e=>{
-  if(!da)return;
-  if(lunga<.3){misure.replaceChildren();da=null;return}
-  disegna(da,punto(e),seconda?misure.dataset.seconda:misure.dataset.prima);
-  seconda=!seconda;da=null;
- });
+ // Chiudi, Esc e il tasto Indietro del telefono fanno la stessa cosa
+ if(history.state?.prova)history.replaceState(null,'');
+ $('.barra button').addEventListener('click',()=>history.back());
+ schermo.addEventListener('cancel',e=>{e.preventDefault();history.back()});
+ addEventListener('popstate',()=>{if(schermo.open)schermo.close()});
 }
