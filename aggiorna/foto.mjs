@@ -31,6 +31,15 @@ export const FOTO = {
     vai: pagina('Riprendi', 'Pickup'),
     taglia: (foto) => intorno('.pickup-project')(foto, 8),
   },
+  topic: {
+    finestra: STRETTA,
+    vai: async (foto, t) => {
+      await pagina('Riprendi', 'Pickup')(foto, t)
+      await foto.locator('main button', { hasText: t('Punteggio dei contatti', 'Lead scoring') }).first().click()
+      await foto.mouse.move(0, 0)
+    },
+    taglia: (foto) => intorno('.topic-pane .state-row', '.topic-pane .topic-items', '.topic-pane .record-title')(foto, 12),
+  },
   calendario: {
     finestra: STRETTA,
     vai: pagina('Calendario', 'Calendar'),

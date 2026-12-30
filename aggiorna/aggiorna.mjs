@@ -97,7 +97,7 @@ try {
   // Le fotografie. Chrome sa già scrivere WebP: niente altre dipendenze
   server = await servi(dist)
   const apri = async (lingua, viewport) => {
-    const foto = await browser.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome' })
+    const foto = await browser.newPage({ viewport, deviceScaleFactor: 2, reducedMotion: 'reduce', timezoneId: 'Europe/Rome', locale: lingua === 'it' ? 'it-IT' : 'en-GB' })
     await foto.goto(`${server.url}${lingua}.html`)
     await foto.locator('main h1').first().waitFor()
     await foto.evaluate(() => document.fonts.ready)
