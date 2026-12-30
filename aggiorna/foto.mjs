@@ -24,8 +24,8 @@ const pagina = (it, en) => async (foto, t) => {
 }
 
 export const FOTO = {
-  // La finestra intera, grande come alla prima apertura
-  oggi: { finestra: [1280, 800] },
+  // La finestra intera, con la forma che ha sul tappetino
+  oggi: { finestra: [1036, 810] },
   riprendi: {
     finestra: STRETTA,
     vai: pagina('Riprendi', 'Pickup'),

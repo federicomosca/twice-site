@@ -1,81 +1,150 @@
-/* Sfondo verde scuro, come il tappetino da taglio; le schermate dell'app sono in tema scuro.
+/* Un tappetino da taglio: le misure sono in centimetri, così i fogli cadono sulle righe.
    Il carattere è quello DIN di Windows; altrove arriva DINish, che gli somiglia. */
 @font-face{font-family:DINish;src:url(font/dinish-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:DINish;src:url(font/dinish-700.woff2) format('woff2');font-weight:600 700;font-display:swap}
-:root{color-scheme:dark;--fondo:#16382b;--app:#121614;--testo:#eef5f1;--tenue:#b5cbc0;--riga:#ffffff24;--arancio:#ff6a3d}
+:root{color-scheme:light;--tappeto:#1d6149;--fondo:#0b2f22;--chiaro:#e3f6ec;--carta:#fbfdfb;--ink:#10231b;--arancio:#ff6a3d;--lembo:2cm}
 *{box-sizing:border-box;min-width:0;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:2rem;-webkit-text-size-adjust:100%}
-body{font:1.125rem/1.55 Bahnschrift,DINish,sans-serif;color:var(--testo);background:var(--fondo)}
-header,main,footer{width:min(100% - 3rem,72rem);margin-inline:auto}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-underline-offset:.25em}
-a:hover{color:#fff;text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:1cm}
+body{position:relative;min-height:100vh;overflow-x:clip;font:17px/1.45 Bahnschrift,DINish,sans-serif;color:var(--ink);background-color:var(--tappeto);
+ background-image:linear-gradient(#ffffff38 1.5px,#0000 1.5px),linear-gradient(90deg,#ffffff38 1.5px,#0000 1.5px),linear-gradient(#ffffff17 1px,#0000 1px),linear-gradient(90deg,#ffffff17 1px,#0000 1px);
+ background-size:5cm 5cm,5cm 5cm,1cm 1cm,1cm 1cm}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav :focus-visible,footer :focus-visible{outline-color:#fff}
 [tabindex="-1"]:focus{outline:0}
 [hidden]{display:none!important}
-h1,h2,h3{line-height:1.12;font-weight:700;text-wrap:balance}
-h1{font-size:clamp(2.1rem,4.6vw,3.6rem)}
-h2{font-size:clamp(1.7rem,3vw,2.3rem)}
-h3{font-size:1.5rem}
-p{text-wrap:pretty}
+.righelli{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.righelli{fill:#fff;font-size:13px}.righelli path,.righelli circle{fill:none;stroke:#fff}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.75rem}
-header img{width:11rem}
-nav{display:flex;gap:.5rem}
-nav a{padding:.6rem .7rem;text-decoration:none}nav a:hover{text-decoration:underline}
+body>nav{position:absolute;z-index:1;top:1cm;left:0;height:2cm;display:flex;justify-content:flex-end;gap:.6cm;align-items:center;color:var(--chiaro)}
+nav a{padding:7px 12px;text-decoration:none}nav a:hover{text-decoration:underline}
+/* Due etichette di carta, come i fogli */
+body>nav a{padding:4px 14px;background:var(--carta);color:var(--ink);font-size:19px;line-height:1.2;font-weight:700;box-shadow:4px 5px 0 #0b2f2255}
+main,footer{position:relative}
+main,footer,body>nav{margin-left:2cm;width:calc(100% - 3cm)}
+main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:round(down,min(100% - 3cm,46cm),1cm)}
+.tavolo{display:grid;grid-template-columns:11cm minmax(0,1fr);gap:1cm;padding-top:3cm}
 
-.apertura{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem;align-items:start;padding-block:2rem 3rem}
-.sotto{font-size:1.25rem;line-height:1.5}
-.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.5rem}
-.btn{display:inline-grid;place-items:center;min-height:3.5rem;padding:.5rem 1.9rem;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 1.25rem/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ff835d;color:#1c0a03}.btn:active{translate:0 2px}
-.prova{padding-block:.6rem}
-.meta{margin-top:.9rem;font-size:1rem;color:var(--tenue)}
+/* Il foglio, con il lembo che si taglia */
+.uno{position:relative;z-index:2;display:flex;flex-direction:column}
+.foglio,.lembo,.due{background:var(--carta);box-shadow:10px 14px 0 #0b2f2255}
+.foglio{flex:1;padding:1cm 1cm .5cm;display:flex;flex-direction:column;justify-content:space-between;gap:.8cm}
+.lembo{position:relative;height:var(--lembo);border-top:3px dashed var(--tappeto)}
+.logo{display:block;width:7cm;height:auto}
+.frase{margin-top:.8cm;font-size:31px;line-height:1.16;font-weight:700;text-wrap:balance}
+.sotto{margin-top:.45cm;font-size:18px}
+.azione{flex:none}
+.quotato{position:relative;width:9.2cm;height:4.8cm}
+.btn{position:absolute;left:.1cm;top:1.45cm;width:7.4cm;height:1.9cm;display:grid;place-items:center;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 23px/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff835d}.btn:active{translate:0 2px}
+.btn[data-manda]{font-size:20px}
+.quote{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;font-size:.44px;text-anchor:middle;fill:var(--ink)}
+.quote path{fill:none;stroke:var(--ink);stroke-width:.03}
+.come{display:inline-block;margin:6px 0 0 .1cm;padding:8px 0}
+.taglierino{position:absolute;z-index:3;left:0;top:calc(100% - var(--lembo) - .13cm);width:10cm;max-width:88%;overflow:visible;pointer-events:none}
+.taglierino path{fill-rule:evenodd}.taglierino path[stroke]{fill:none}.ombra{fill:var(--fondo);opacity:.45}
 
-.app{position:relative;overflow:hidden;border-radius:10px;background:var(--app);box-shadow:0 0 0 1px #0a1712,0 1.5rem 3rem #0006}
-.app img{width:100%}
+/* La schermata grande */
+.app{align-self:start;position:relative}
+.finestra{position:relative;height:clamp(17cm,round(down,100vh - 5cm,1cm),21cm);border-radius:10px;overflow:hidden;background:#111513;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+.finestra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.prova{display:inline-block;margin-top:.35cm;padding:8px 0;color:var(--chiaro)}
+
 /* Sul telefono c'è un video, con il pulsante per fermarlo */
-.app video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.finestra video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
 .gira video{visibility:visible}
 .ferma{position:absolute;right:0;bottom:0;width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer}
 .ferma::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0b2f22cc}
 .ferma::after{content:"";position:absolute;inset:20px 21px;background:#fff;clip-path:polygon(0 0,33% 0,33% 100%,67% 100%,67% 0,100% 0,100% 100%,0 100%)}
 .ferma.fermo::after{inset:19px 19px 19px 22px;clip-path:polygon(0 0,100% 50%,0 100%)}
-.ferma:focus-visible{outline-offset:-5px}
-@media(min-width:860px){.ferma,.app video{display:none}}
+.ferma:focus-visible{outline-color:#fff;outline-offset:-5px}
+@media(min-width:860px){.ferma,.finestra video{display:none}}
 
-main>section:not(.apertura){padding-top:6rem}
-.usi article{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem;align-items:center;margin-top:3.5rem}
-.usi article:nth-of-type(even)>div{order:1}
-.usi article:nth-of-type(even){grid-template-columns:6fr 5fr}
-.usi p{margin-top:.8rem;color:var(--tenue)}
-.usi img{width:100%;border-radius:8px;background:var(--app);box-shadow:0 0 0 1px #0a1712}
+/* Il pezzo tagliato: come si installa */
+.due{position:relative;margin-top:1.6cm;padding:.9cm 1cm;rotate:-.7deg;border-top:3px dashed var(--tappeto)}
+.js .due:not(.aperto){display:none}
+.due h2{padding-right:3cm}
+.chiudi{position:absolute;right:.7cm;top:.6cm;min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.chiudi:hover{text-decoration-thickness:2px}
+h2{font-size:27px;line-height:1.15}
+ol{list-style:none;padding:0;margin-top:.6cm;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6cm 1cm}
+li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px}
+.scena{min-height:3.7cm;padding:16px 18px;border-radius:4px;font:14px/1.35 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:flex-start;gap:6px;overflow:hidden}
+.scena b{font-size:19px;font-weight:400}
+.file{justify-content:center;background:#e3eae6}.file b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.blu{background:#0b5cad;color:#fff}
+.blu u,.tasti{margin-top:auto}
+.tasti{align-self:flex-end;display:flex;gap:14px}.tasti i{font-style:normal;border:2px solid #fff;padding:3px 13px}
+.qui{outline:3px solid var(--arancio);outline-offset:4px;border-radius:2px}
+u.qui{margin-left:4px;margin-bottom:6px}
+.perche{margin-top:.6cm;max-width:75ch}
 
-.inizio,.dati,.installa{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem}
-.inizio p+p{margin-top:1.1rem}
-.inizio p:first-child{font-size:1.4rem;line-height:1.45}
-.firma{color:var(--tenue)}
-dl{display:grid;gap:1.5rem}
-dt{font-weight:700;font-size:1.25rem}
-dd{margin-top:.25rem;color:var(--tenue)}
-ol{padding-left:1.4rem}
-li{padding-left:.4rem}li+li{margin-top:.7rem}
-ol+p{margin-top:1.4rem;color:var(--tenue)}
+/* I testi sono foglietti, le schermate stanno accanto */
+.capitolo{padding-top:3cm}
+.capitolo>h2{color:#fff;font-size:44px;line-height:1.1}
+.capitolo article{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:center;margin-top:2cm}
+.capitolo article>*{grid-row:1}
+.capitolo article>div{position:relative;z-index:1;grid-column:1/11;padding:.9cm 1cm 1cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255;rotate:-.6deg}
+.capitolo article>img{grid-column:12/24;width:100%;height:auto;display:block;border-radius:8px;background:#121614;box-shadow:12px 16px 0 #0b2f2266,0 0 0 1px #0a1712}
+.capitolo article:nth-of-type(even)>div{grid-column:15/25;rotate:.5deg}
+.capitolo article:nth-of-type(even)>img{grid-column:2/14}
+h3{font-size:27px;line-height:1.15;text-wrap:balance}h3+p{margin-top:.35cm}
+.largo{margin-top:3cm;padding:1.2cm;background:var(--carta);box-shadow:10px 14px 0 #0b2f2255}
+.inizio,.dati{display:grid;grid-template-columns:9cm minmax(0,1fr);gap:.6cm 1cm}
+.largo h2{font-size:34px;line-height:1.1}
+.inizio p{max-width:62ch}.inizio p+p{margin-top:.45cm}
+.inizio p:first-child{font-size:23px;line-height:1.35}
+.firma{color:#4b6157}
+.dati{margin-top:1cm;border-top:3px dashed var(--tappeto)}
+dl{display:grid;gap:.6cm}dt{font-weight:700;font-size:20px}dd{margin-top:2px}
+.dati .fine{grid-column:2;margin-top:.4cm}
+.fine :is(a,button){display:inline-grid;place-items:center;min-height:1.5cm;padding:.2cm .9cm;border:0;border-radius:4px;background:var(--arancio);color:#1c0a03;font:700 21px/1.1 Bahnschrift,DINish,sans-serif;text-decoration:none;cursor:pointer}
+.fine :is(a,button):hover{background:#ff835d}
 
-footer{margin-top:6rem;padding-block:1.75rem 3rem;border-top:1px solid var(--riga);color:var(--tenue)}
-small{display:block;max-width:100ch;font-size:.9rem;line-height:1.6}
+footer{padding-block:2cm 1cm;color:var(--chiaro)}
+small{display:block;max-width:110ch;font-size:13px;line-height:1.6}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:859px){
- body{font-size:1.0625rem}
- header,main,footer{width:min(100% - 2.5rem,34rem)}
- header{padding-block:1rem}header img{width:8.5rem}
- .apertura{padding-block:1.25rem 2.25rem}.sotto{font-size:1.125rem}
- .apertura,.inizio,.dati,.installa,.usi article,.usi article:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
- .usi article:nth-of-type(even)>div{order:0}
- .usi article{gap:1.1rem;margin-top:2.5rem}
- main>section:not(.apertura){padding-top:4rem}
- .inizio p:first-child{font-size:1.25rem}
- .prova{display:none}.btn{width:100%}
- footer{margin-top:4rem}
+/* Il taglio */
+.tagliato .lembo{visibility:hidden}
+.tagliato .taglierino{left:1.5cm;top:calc(100% - var(--lembo) + .35cm)}
+@media(prefers-reduced-motion:no-preference){
+ .taglia .lembo{animation:cade .55s .5s cubic-bezier(.5,0,.9,.6) both}
+ .taglia .taglierino{animation:taglia 1.25s cubic-bezier(.45,0,.3,1) both}
+ .due.aperto{animation:apre .6s cubic-bezier(.2,.7,.2,1) both}
+ .taglio .due.aperto{animation-delay:.75s}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes taglia{0%{left:0;top:calc(100% - var(--lembo) - .13cm)}48%{left:calc(100% - .2cm);top:calc(100% - var(--lembo) - .13cm)}60%{left:calc(100% - .2cm);top:calc(100% - var(--lembo) + .5cm)}100%{left:1.5cm;top:calc(100% - var(--lembo) + .35cm)}}
+@keyframes cade{from{visibility:visible}to{visibility:visible;translate:.4cm 2.6cm;rotate:6deg;opacity:0}}
+@keyframes apre{from{clip-path:inset(-1cm 100% -1cm -1cm);translate:0 -1cm}to{clip-path:inset(-1cm)}}
+
+@media(max-width:1179px){
+ .tavolo{grid-template-columns:minmax(0,1fr);gap:2.4cm}
+ .foglio{flex-direction:row;align-items:flex-end;gap:1cm}
+}
+@media(max-width:859px){
+ .foglio{flex-direction:column;align-items:flex-start}
+ .due{rotate:none}ol{grid-template-columns:minmax(0,1fr)}.scena{min-height:3.4cm}
+ /* La finestra del video è alta sedici noni della larghezza, come lo schermo di un telefono */
+ .app{width:min(100%,12cm)}.finestra{height:auto;aspect-ratio:9/16}
+ .prova{display:none}
+}
+@media(max-width:859px){
+ .capitolo{padding-top:2cm}.capitolo>h2{font-size:34px}
+ .capitolo article{display:block;margin-top:1.1cm}
+ .capitolo article>div{padding:.6cm .6cm .7cm}
+ /* Il foglietto, e sotto la sua schermata */
+ .capitolo article>img{width:calc(100% - .5cm);margin:.35cm 0 0 .5cm}
+ .capitolo article:nth-of-type(even)>img{margin-left:0}
+ .largo{margin-top:2cm;padding:.7cm .6cm}.dati{margin-top:.8cm}
+ .inizio,.dati{grid-template-columns:minmax(0,1fr)}.dati .fine{grid-column:1}
+ .fine :is(a,button){width:100%}
+ h3{font-size:24px}.inizio p:first-child{font-size:20px}
+}
+@media(max-width:560px){
+ main,footer,body>nav{margin-left:1cm;width:calc(100% - 1.5cm)}
+ .foglio{padding:.7cm .6cm .3cm}.due{padding:.6cm}.chiudi{right:.3cm;top:.3cm}
+ .logo{width:5.4cm}.frase{font-size:26px;margin-top:.5cm}.sotto{font-size:17px}
+ .quotato{zoom:.72} .tavolo{gap:1.8cm}
+}
+@media(max-width:350px){.quotato{zoom:.6}}
