@@ -7,7 +7,6 @@ Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHu
 - La pagina dice a cosa serve Twice, dove stanno i dati e come si installa. I testi stanno su fogli di carta, appoggiati a un tappetino da taglio; le schermate sono in tema scuro. Niente slogan.
 - `img/` contiene le fotografie della pagina, prese da Twice con dati di esempio. Non si modifica a mano: si rifà a ogni versione con `cd aggiorna && npm install && npm run aggiorna -- v4.4.0`, con il numero della versione pubblicata (serve Chrome, o il suo percorso nella variabile `CHROME`, e la repo di Twice, con i suoi `node_modules`, accanto a questa).
 - Le fotografie sono elencate in `aggiorna/foto.mjs`: per ognuna la finestra, la strada per arrivarci e il pezzo da tagliare.
-- Sotto gli 860 pixel, al posto della schermata grande c'è la pagina Oggi in una colonna sola (`oggi-telefono`).
 - `aggiorna/avvio.js` prepara Twice per le fotografie: dati, lingua, tema scuro, giorno. Se in una versione nuova i pulsanti perdono il nome, `npm run aggiorna` si ferma e lo dice.
 - I dati di esempio sono in `aggiorna/dati.mjs`. Nelle fotografie è sempre il giorno scritto lì in `OGGI`.
 - `favicon.svg` e `twice.svg` vengono dalla repo di Twice (`public/favicon.svg` e `brand/wordmark-on-light.svg`).
