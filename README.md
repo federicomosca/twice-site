@@ -14,3 +14,5 @@ Il sito di [Twice](https://github.com/federicomosca/twice), pubblicato con GitHu
 - Prima di pubblicare, esegui `python3 versione.py`: così chi ha già visitato il sito riceve i file nuovi.
 
 Il carattere è Bahnschrift, che è già in Windows; altrove [DINish](https://github.com/playbeing/dinish), con licenza SIL Open Font License 1.1 (`font/LICENSE.txt`).
+
+La console dei bottoni non è una fotografia: è disegnata in HTML con le icone di Twice (`src` della repo dell'app). Se nell'app cambiano icone, nomi o ordine, va aggiornata a mano in entrambe le pagine. I nomi usano [Inter](https://github.com/rsms/inter), ridotto alle sole lettere che servono (`font/inter-console.woff2`), con licenza SIL Open Font License 1.1 (`font/LICENSE-Inter.txt`).
