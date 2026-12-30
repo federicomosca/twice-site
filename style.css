@@ -20,11 +20,14 @@ nav :focus-visible,footer :focus-visible{outline-color:#fff}
 .misure{z-index:5;fill:#fff;font-size:20px;text-anchor:middle;paint-order:stroke;stroke:var(--tappeto);stroke-width:5px;stroke-linejoin:round}
 .misure path{fill:none;stroke:#fff;stroke-width:2;paint-order:normal}
 
-body>nav{position:absolute;z-index:1;top:1cm;right:1cm;height:1cm;display:flex;gap:4px;align-items:center;color:var(--chiaro)}
-nav a{padding:7px 12px;text-decoration:none}body>nav a:last-child{margin-right:-12px}nav a:hover{text-decoration:underline}
-main,footer{position:relative;margin-left:2cm;width:calc(100% - 3cm)}
-main,footer{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:round(down,min(100% - 3cm,46cm),1cm)}
-.tavolo{display:grid;grid-template-columns:11cm minmax(0,1fr);gap:1cm;padding-top:2cm}
+body>nav{position:absolute;z-index:1;top:1cm;left:0;height:2cm;display:flex;justify-content:flex-end;gap:.6cm;align-items:center;color:var(--chiaro)}
+nav a{padding:7px 12px;text-decoration:none}nav a:hover{text-decoration:underline}
+/* Due etichette di carta, come i fogli */
+body>nav a{padding:4px 14px;background:var(--carta);color:var(--ink);font-size:19px;line-height:1.2;font-weight:700;box-shadow:4px 5px 0 #0b2f2255}
+main,footer{position:relative}
+main,footer,body>nav{margin-left:2cm;width:calc(100% - 3cm)}
+main,footer,body>nav{margin-left:max(2cm,round(down,(100% - 46cm)/2,1cm));width:round(down,min(100% - 3cm,46cm),1cm)}
+.tavolo{display:grid;grid-template-columns:11cm minmax(0,1fr);gap:1cm;padding-top:3cm}
 
 /* Il foglio, con il lembo che si taglia */
 .uno{position:relative;z-index:2;display:flex;flex-direction:column}
@@ -75,7 +78,12 @@ u.qui{margin-left:4px;margin-bottom:6px}
 .blocco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13cm);gap:1cm;align-items:start}
 .blocco+*{margin-top:1cm;padding-top:1cm;border-top:3px dashed var(--tappeto)}
 .blocco p{max-width:60ch}.blocco p+p{margin-top:.3cm}
-.blocco img{display:block;width:auto;max-width:100%;height:auto;max-height:12cm;margin-inline:auto;border-radius:8px}
+.blocco img{display:block;width:auto;max-width:100%;height:auto;max-height:12cm;margin-inline:auto 0;border-radius:8px;box-shadow:0 0 0 2px var(--tappeto)}
+/* Le fotografie si alternano: una a destra, una a sinistra (il primo figlio è il titolo) */
+@media(min-width:860px){
+ .blocco:nth-child(odd):has(img){grid-template-columns:minmax(0,13cm) minmax(0,1fr)}
+ .blocco:nth-child(odd)>:is(img,picture){order:-1}.blocco:nth-child(odd) img{margin-inline:0 auto}
+}
 h3{font-size:23px;line-height:1.2;margin-bottom:6px}
 details{margin-top:.4cm}
 summary{display:flex;align-items:baseline;gap:10px;width:fit-content;padding:6px 0;cursor:pointer;font-weight:600;list-style:none}
@@ -122,7 +130,7 @@ small{grid-column:1/-1;max-width:110ch;font-size:13px;line-height:1.6}
  .blocco{grid-template-columns:minmax(0,1fr);gap:.6cm}.blocco img{margin-inline:0}
 }
 @media(max-width:560px){
- main,footer{margin-left:1cm;width:calc(100% - 1.5cm)}
+ main,footer,body>nav{margin-left:1cm;width:calc(100% - 1.5cm)}
  .foglio{padding:.7cm .6cm .3cm}.due{padding:.6cm}
  h1 img{width:5.4cm}.frase{font-size:25px;margin-top:.6cm}
  .quotato{zoom:.72} .tavolo{gap:1.8cm}.indice{margin-top:1.4cm}

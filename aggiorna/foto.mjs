@@ -29,8 +29,9 @@ const apri = async (foto, testo) => {
 }
 
 export const FOTO = {
-  // La finestra intera, grande come alla prima apertura
-  home: { finestra: [1280, 800] },
+  // La finestra intera, grande come alla prima apertura. Sta sul tappetino, quindi è scura;
+  // le altre stanno sui fogli di carta e sono chiare
+  home: { finestra: [1280, 800], tema: 'dark' },
 
   console: {
     finestra: [1280, 1000],
@@ -71,7 +72,7 @@ export const FOTO = {
   'rilasci-stretta': {
     finestra: STRETTA,
     vai: pagina('Rilasci', 'Pipeline'),
-    taglia: (foto) => intorno((f) => f.locator('.pipeline-col').nth(1))(foto, 14),
+    taglia: (foto) => intorno((f) => f.locator('.pipeline-col').nth(1))(foto, 9),
   },
   sal: {
     finestra: STRETTA,
@@ -95,7 +96,7 @@ export const FOTO = {
     taglia: async (foto) => {
       const libro = foto.locator('.book-section:not(.knowledge-book)').first()
       const fine = await libro.locator('button').last().boundingBox()
-      const clip = await intorno(() => libro)(foto, 12)
+      const clip = await intorno(() => libro)(foto, 9)
       return { ...clip, height: fine.y + fine.height + 14 - clip.y }
     },
   },

@@ -111,15 +111,15 @@ try {
       for (const [chiave, valore] of Object.entries(scelte)) localStorage.setItem(chiave, valore)
     }, {
       'twice.vault.default.sqlite.v5': Buffer.from(db.export()).toString('base64'),
-      'twice.theme': 'dark',
       'twice.language.v1': lingua,
       'twice.defaultPage.v1': 'home',
       'twice.whatsNew.lastSeenVersion': version,
       'twice.timeDash.v2': '{"period":"month","group":"project"}',
       'twice.pageHelp.v1': 'false',
     })
-    for (const [nome, { finestra, vai, taglia }] of Object.entries(FOTO)) {
+    for (const [nome, { finestra, tema = 'light', vai, taglia }] of Object.entries(FOTO)) {
       const foto = await contesto.newPage()
+      await foto.addInitScript((t) => localStorage.setItem('twice.theme', t), tema)
       await foto.setViewportSize({ width: finestra[0], height: finestra[1] })
       await foto.goto(`${server.url}index.html`)
       await foto.locator('main h1').first().waitFor()
