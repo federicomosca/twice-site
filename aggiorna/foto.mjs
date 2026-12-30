@@ -74,13 +74,14 @@ export const FOTO = {
     taglia: (foto) => intorno('main .page-title', 'main .cal-grid', 'main .cal-topic-list')(foto, 11, 858),
   },
   nota: {
-    finestra: STRETTA,
+    finestra: LARGA,
     vai: async (foto, t) => {
       await pagina('Note', 'Notes')(foto, t)
       await foto.locator('main button', { hasText: t('Query utili', 'Useful queries') }).first().click()
       await foto.mouse.move(0, 0)
     },
-    taglia: (foto) => intorno('.notes-editor')(foto, 12, 250),
+    // Dal titolo ai documenti della nota
+    taglia: (foto) => intorno('main .record-title', 'main .notes-editor', 'main .project-docs-section')(foto, 11),
   },
   tempo: {
     finestra: LARGA,
