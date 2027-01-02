@@ -3,140 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twice, uno strumento personale per i tuoi progetti IT</title>
-<meta name="claude:search" content="Pagina di Twice, app gratuita e open source per Windows per organizzare i propri progetti IT: attività, scadenze, note, ore. Dice a cosa serve, come si comincia, dove stanno i dati e come si installa. Sembra un tappetino da taglio verde con righelli, fogli di carta, un taglierino arancione e schermate dell’app in tema scuro.">
-<meta name="description" content="Uno strumento personale per i tuoi progetti IT: attività, scadenze, note e ore di lavoro. Gratuito e open source, per Windows. I dati restano sul tuo PC.">
+<title>Twice per Windows</title>
+<meta name="description" content="Hai un metodo. È lo strumento che ti manca. Twice funziona offline. I dati restano sul tuo PC.">
 <link rel="canonical" href="https://twice-app.com/">
 <link rel="alternate" hreflang="it" href="https://twice-app.com/">
 <link rel="alternate" hreflang="en" href="https://twice-app.com/en/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=788bedbd">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=f50a3b99">
 <!-- ?v= cambia a ogni pubblicazione con versione.py -->
-<link rel="stylesheet" href="style.css?v=788bedbd">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=f50a3b99">
 </head>
 <body>
-<svg class="righelli" aria-hidden="true"></svg>
-<nav aria-label="Collegamenti"><a href="https://github.com/federicomosca/twice">GitHub</a><a href="en/" lang="en" hreflang="en">English</a></nav>
-
+<header class="alto">
+  <img class="marchio" src="twice.svg?v=f50a3b99" alt="Twice" width="132" height="33">
+  <nav aria-label="Collegamenti">
+    <a href="https://github.com/federicomosca/twice">GitHub</a>
+    <a href="en/" lang="en" hreflang="en">English</a>
+    <a href="#scarica">Scarica</a>
+  </nav>
+</header>
 <main>
-<div class="tavolo">
- <section class="uno">
-  <div class="foglio">
-   <div class="testo">
-    <h1><img class="logo" src="twice.svg?v=788bedbd" alt="Twice" width="530" height="132"></h1>
-    <p class="frase">Uno strumento personale per i tuoi progetti IT.</p>
-   </div>
-   <div class="azione">
-    <div class="quotato">
-     <a class="btn" data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a>
-     <button class="btn" type="button" data-manda data-fatto="Link copiato" hidden>Condividi il link</button>
-     <svg class="quote" viewBox="0 0 9.2 4.8" role="img" aria-label="Windows 64 bit"><path d="M.1 1.3V.3M7.5 1.3V.3M.1.6H7.5M-.02.72l.24-.24M7.38.72l.24-.24M.1 3.5V4.5M7.5 3.5V4.5M.1 4.2H7.5M-.02 4.32l.24-.24M7.38 4.32l.24-.24"/><text x="3.8" y=".4" id="versione" data-testo="versione {}">ultima versione</text><text x="3.8" y="4.7">Windows 64 bit</text><g id="lato" visibility="hidden"><path d="M7.7 1.45H8.5M7.7 3.35H8.5M8.2 1.45V3.35M8.08 1.57l.24-.24M8.08 3.47l.24-.24"/><text id="peso" transform="translate(8.6 2.4) rotate(90)"></text></g></svg>
-    </div>
-    <a class="come" href="#installa">Come si installa</a>
-   </div>
-  </div>
-  <div class="lembo"></div>
-  <svg class="taglierino" viewBox="0 0 400 150" aria-hidden="true"><g transform="rotate(14 20 20)"><path class="ombra" d="M34 40 90 26H390a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H90L62 80Z"/><path fill="#dfe7ea" d="M2 10H100V50H30Z"/><path fill="#a9b7bd" d="M2 10 30 50H100V40H36L12 10Z"/><path stroke="#7d8c93" stroke-width="2" d="m40 10 14 40M62 10l14 40M84 10l12 34"/><path fill="#ff6a3d" d="M92 2H372a18 18 0 0 1 18 18V44a18 18 0 0 1-18 18H92L80 50V12Z"/><path fill="#c9431b" d="M80 44H390a18 18 0 0 1-18 18H92L80 50Z"/><rect fill="#4c1605" x="112" y="22" width="190" height="14" rx="7"/><rect fill="#20302a" x="150" y="14" width="46" height="30" rx="5"/><path stroke="#50665c" stroke-width="3" d="M160 18v22M168 18v22M176 18v22M184 18v22"/></g></svg>
- </section>
-
- <figure class="app">
-  <div class="finestra"><a href="img/oggi-it.webp?v=788bedbd"><img src="img/oggi-it.webp?v=788bedbd" srcset="img/oggi-it-100.webp?v=788bedbd 1x, img/oggi-it-125.webp?v=788bedbd 1.25x, img/oggi-it-150.webp?v=788bedbd 1.5x, img/oggi-it.webp?v=788bedbd 2x" width="944" height="784" alt="La pagina Oggi di Twice: l’attività da riprendere, il tempo registrato, le scadenze e i progetti in evidenza"></a></div>
- </figure>
-</div>
-
-<section class="due" id="installa">
- <h2 tabindex="-1" data-scarica="Si sta scaricando. Poi si installa così">Come si installa</h2><button class="chiudi" type="button" hidden>Chiudi</button>
- <ol>
-  <li><div class="scena file"><b id="file">TWICE_x64-setup.exe</b><span>Cartella Download</span></div><p data-altrove="Nella pagina di GitHub scarica il file che finisce per x64-setup.exe, poi aprilo.">Apri il file che hai scaricato. Se il browser lo trattiene, scegli di tenerlo.</p></li>
-  <li><div class="scena blu"><b>PC protetto da Windows</b><span>Microsoft Defender SmartScreen ha impedito l’avvio di un’app non riconosciuta.</span><u class="qui">Ulteriori informazioni</u></div><p>Windows non conosce ancora Twice. Premi «Ulteriori informazioni».</p></li>
-  <li><div class="scena blu"><b>PC protetto da Windows</b><span class="tasti"><i class="qui">Esegui comunque</i><i>Non eseguire</i></span></div><p>Poi «Esegui comunque», e segui l’installazione.</p></li>
- </ol>
- <p class="perche">L’avviso compare perché l’installer non ha ancora una firma digitale. Se vuoi controllare cosa fa Twice, <a href="https://github.com/federicomosca/twice">il codice è su GitHub</a>.</p>
-</section>
-
-<section class="capitolo">
- <h2>A cosa serve</h2>
- <article style="--f:2/12;--s:14/25;--gf:-1.7deg"><svg class="cosa matita" style="--tx:7.5cm;--ty:-4.9cm;--b:-510px;--mtx:-0.9cm;--mty:-2.4cm;--mb:-179px;--x:9%;--y:72%;--w:8.5cm;--r:57deg;--mx:52%;--my:-1cm;--mw:7cm;--mr:-21deg" viewBox="0 0 482 42" aria-hidden="true"><path fill="#e9c08e" d="M0 21 62 0h9v42h-9Z"/><path fill="#26302b" d="M0 21 20 14.2q3 7 0 13.6Z"/><clipPath id="corpo"><path d="M62 0H430V42H62q8-7 0-14 8-7 0-14 8-7 0-14Z"/></clipPath><g clip-path="url(#corpo)"><g class="facce"><path fill="#ffd06b" d="M54 0H430v14H54ZM54 42H430v14H54ZM54 84H430v14H54ZM54 126H430v14H54ZM54 168H430v14H54ZM54 210H430v14H54ZM54 252H430v14H54ZM54 294H430v14H54ZM54 336H430v14H54ZM54 378H430v14H54ZM54 420H430v14H54ZM54 462H430v14H54ZM54 504H430v14H54ZM54 546H430v14H54Z"/><path fill="#f4b63a" d="M54 14H430v14H54ZM54 56H430v14H54ZM54 98H430v14H54ZM54 140H430v14H54ZM54 182H430v14H54ZM54 224H430v14H54ZM54 266H430v14H54ZM54 308H430v14H54ZM54 350H430v14H54ZM54 392H430v14H54ZM54 434H430v14H54ZM54 476H430v14H54ZM54 518H430v14H54ZM54 560H430v14H54Z"/><path fill="#e59a1f" d="M54 28H430v14H54ZM54 70H430v14H54ZM54 112H430v14H54ZM54 154H430v14H54ZM54 196H430v14H54ZM54 238H430v14H54ZM54 280H430v14H54ZM54 322H430v14H54ZM54 364H430v14H54ZM54 406H430v14H54ZM54 448H430v14H54ZM54 490H430v14H54ZM54 532H430v14H54ZM54 574H430v14H54Z"/></g></g><path fill="#b9c4c8" d="M430 0h30v42h-30Z"/><path stroke="#87959b" stroke-width="3" d="M437 0v42M445 0v42M453 0v42"/><path fill="#e58a86" d="M460 1h20q12 0 12 12v16q0 12-12 12h-20Z"/></svg>
-  <div><h3>Riprendi</h3><p>Tutte le attività ancora aperte, progetto per progetto.</p></div>
-  <img src="img/riprendi-it.webp?v=788bedbd" srcset="img/riprendi-it-100.webp?v=788bedbd 1x, img/riprendi-it-125.webp?v=788bedbd 1.25x, img/riprendi-it-150.webp?v=788bedbd 1.5x, img/riprendi-it.webp?v=788bedbd 2x" width="444" height="388" loading="lazy" alt="Riprendi: un progetto con i suoi Topic e le attività aperte">
- </article>
- <article style="--f:14/24;--s:3/14;--gs:1.1deg;--mf:.9cm;--ms:0cm">
-  <div><h3>La console</h3><p>Nove bottoni, le funzionalità principali a portata di click.</p></div>
-  <div class="console" role="img" aria-label="I nove bottoni di Twice: Tempo, Rilasci, Calendario, Libri, SAL, Note, Documenti, Portfolio, Riprendi">
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"></circle><path d="M12 13.5V9.5M9.5 2.8h5M12 2.8V6M18 6.5l1.5-1.5"></path></g></svg>Tempo</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="3.6" height="10" rx="1.2"></rect><rect x="11" y="17.9" width="10" height="3.6" rx="1.2"></rect><path d="M6.1 4.5H11a8.5 8.5 0 0 1 8.5 8.5v4.9M6.1 11.5H11a1.5 1.5 0 0 1 1.5 1.5v4.9"></path></g></svg>Rilasci</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M3.5 10.2h17M8 3v4M16 3v4"></path><rect x="13" y="13" width="4.5" height="4.5" rx="1" fill="currentColor"></rect></g></svg>Calendario</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 22 9l-10 4.5L2 9Z"></path><path d="M6.5 11.2v5c3 2.8 8 2.8 11 0v-5M21.5 9.5v6"></path></g></svg>Libri</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" opacity="0.3" d="M4.5 6h15M4.5 12h15M4.5 18h15"></path><path stroke-width="3" d="M4.5 6h12M4.5 12h8M4.5 18h4"></path></g></svg>SAL</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h13a2 2 0 0 1 2 2V14L14 20.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"></path><path d="M20.5 14H16a2 2 0 0 0-2 2v4.5"></path></g></svg>Note</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"></path></g></svg>Documenti</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"></rect><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18M12 11v3"></path></g></svg>Portfolio</span>
-   <span><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M5 5v14"></path><path d="M10 5.5 20 12l-10 6.5Z"></path></g></svg>Riprendi</span>
-  </div>
- </article>
- <article class="ampio" style="--f:11/23;--mf:.9cm">
-  <div><h3>Topic</h3><p>Un problema da risolvere o un nuovo sviluppo. Tutte le informazioni più importanti in primo piano.</p></div>
-  <a href="img/topic-it.webp?v=788bedbd"><img src="img/topic-it.webp?v=788bedbd" srcset="img/topic-it-100.webp?v=788bedbd 1x, img/topic-it-125.webp?v=788bedbd 1.25x, img/topic-it-150.webp?v=788bedbd 1.5x, img/topic-it.webp?v=788bedbd 2x" width="848" height="872" loading="lazy" alt="La pagina di un Topic: stato, stage, scadenza, timer, gli Item divisi per stato e le note"></a>
- </article>
- <article class="ampio dx fianco" style="--f:1/13;--giu:2.4cm;--gf:2.1deg;--ms:.3cm">
-  <div><h3>Item</h3><p>Gli step da compiere per la risoluzione di un Topic.</p></div>
-  <a href="img/item-it.webp?v=788bedbd"><img src="img/item-it.webp?v=788bedbd" srcset="img/item-it-100.webp?v=788bedbd 1x, img/item-it-125.webp?v=788bedbd 1.25x, img/item-it-150.webp?v=788bedbd 1.5x, img/item-it.webp?v=788bedbd 2x" width="848" height="612" loading="lazy" alt="La pagina di un Item: stato, stage, scadenza, timer, Item collegati e note"></a>
- </article>
- <article class="ampio fianco" style="--f:13/25;--giu:1.2cm;--o:0.5cm;--gf:-0.8deg;--mf:.9cm">
-  <div data-scena="evidenzia"><h3>Calendario</h3><p>Attività e appuntamenti, mese per mese. Le scadenze sempre bene in vista.</p><svg class="attrezzo evidenziatore" viewBox="0 0 400 74" aria-hidden="true"><path fill="#e8c400" d="M0 26 34 20V54L8 50Z"/><path fill="#26302b" d="M34 14 84 6V68L34 60Z"/><path fill="#ffe14a" d="M84 4H366q14 0 14 14V56q0 14-14 14H84Z"/><path fill="#fff0a0" d="M84 14H378v11H84Z"/><path fill="#d9b900" d="M84 55H380q0 15-14 15H84Z"/><path fill="#26302b" d="M344 4h22q14 0 14 14V56q0 14-14 14h-22Z"/></svg></div>
-  <a href="img/calendario-it.webp?v=788bedbd"><img src="img/calendario-it.webp?v=788bedbd" srcset="img/calendario-it-100.webp?v=788bedbd 1x, img/calendario-it-125.webp?v=788bedbd 1.25x, img/calendario-it-150.webp?v=788bedbd 1.5x, img/calendario-it.webp?v=788bedbd 2x" width="880" height="884" loading="lazy" alt="Il calendario di dicembre con le scadenze e, sotto, le attività con una barra che va dall’inizio alla scadenza"></a>
- </article>
- <article class="ampio dx" style="--f:5/16;--ms:.3cm">
-  <div><h3>Tempo</h3><p>Tieni traccia del tempo impiegato per ogni lavoro.</p></div>
-  <a href="img/tempo-it.webp?v=788bedbd"><img src="img/tempo-it.webp?v=788bedbd" srcset="img/tempo-it-100.webp?v=788bedbd 1x, img/tempo-it-125.webp?v=788bedbd 1.25x, img/tempo-it-150.webp?v=788bedbd 1.5x, img/tempo-it.webp?v=788bedbd 2x" width="880" height="444" loading="lazy" alt="La pagina Tempo: un grafico ad anello divide le ore del mese tra quattro progetti"></a>
- </article>
- <article class="ampio" style="--f:13/24;--o:2cm;--gf:1.3deg;--mf:.9cm">
-  <div data-scena="taglia"><h3>Rilasci</h3><p>Segui gli sviluppi attraverso tutte le fasi <span class="coda">e niente resta indietro.</span></p><svg class="attrezzo lama" viewBox="0 0 400 150" aria-hidden="true"><g transform="rotate(14 20 20)"><path class="ombra" d="M34 40 90 26H390a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H90L62 80Z"/><path fill="#dfe7ea" d="M2 10H100V50H30Z"/><path fill="#a9b7bd" d="M2 10 30 50H100V40H36L12 10Z"/><path stroke="#7d8c93" stroke-width="2" d="m40 10 14 40M62 10l14 40M84 10l12 34"/><path fill="#ff6a3d" d="M92 2H372a18 18 0 0 1 18 18V44a18 18 0 0 1-18 18H92L80 50V12Z"/><path fill="#c9431b" d="M80 44H390a18 18 0 0 1-18 18H92L80 50Z"/><rect fill="#4c1605" x="112" y="22" width="190" height="14" rx="7"/><rect fill="#20302a" x="150" y="14" width="46" height="30" rx="5"/><path stroke="#50665c" stroke-width="3" d="M160 18v22M168 18v22M176 18v22M184 18v22"/></g></svg></div>
-  <a href="img/rilasci-it.webp?v=788bedbd"><img src="img/rilasci-it.webp?v=788bedbd" srcset="img/rilasci-it-100.webp?v=788bedbd 1x, img/rilasci-it-125.webp?v=788bedbd 1.25x, img/rilasci-it-150.webp?v=788bedbd 1.5x, img/rilasci-it.webp?v=788bedbd 2x" width="880" height="476" loading="lazy" alt="La pagina Rilasci: tre colonne, Sviluppo, Collaudo e Produzione, con i componenti di ogni Topic"></a>
- </article>
- <article class="ampio dx fianco" style="--f:2/13;--giu:5cm;--o:1cm;--ms:.3cm">
-  <div><h3>SAL</h3><p>Lo stato di avanzamento di ogni progetto. Pronto per la prossima riunione.</p></div>
-  <a href="img/sal-it.webp?v=788bedbd"><img src="img/sal-it.webp?v=788bedbd" srcset="img/sal-it-100.webp?v=788bedbd 1x, img/sal-it-125.webp?v=788bedbd 1.25x, img/sal-it-150.webp?v=788bedbd 1.5x, img/sal-it.webp?v=788bedbd 2x" width="880" height="744" loading="lazy" alt="Il SAL del giorno: per tre progetti la fase e le note"></a>
- </article>
- <article class="ampio fianco" style="--f:14/25;--giu:3.2cm;--o:3cm;--gf:-2.3deg;--mf:.9cm">
-  <div><h3>Note</h3><p>Apri la pagina e inizi a scrivere.</p></div>
-  <a href="img/nota-it.webp?v=788bedbd"><img src="img/nota-it.webp?v=788bedbd" srcset="img/nota-it-100.webp?v=788bedbd 1x, img/nota-it-125.webp?v=788bedbd 1.25x, img/nota-it-150.webp?v=788bedbd 1.5x, img/nota-it.webp?v=788bedbd 2x" width="880" height="592" loading="lazy" alt="Una nota con un link a un Item, un blocco di codice SQL, una lista da spuntare e un documento"></a>
- </article>
- <article class="ampio dx" style="--f:4/16;--ms:.3cm">
-  <div data-scena="sottolinea"><h3>Libri</h3><p>Quello che impari mentre lavori è prezioso. Annota come hai risolto un problema e la prossima volta sai dove trovare la soluzione.</p><svg class="attrezzo righello" viewBox="0 0 1000 110" aria-hidden="true"><path fill="#d3dbde" d="M6 0H994q6 0 6 6v98q0 6-6 6H6q-6 0-6-6V6q0-6 6-6Z"/><path fill="#b4c0c5" d="M0 88h1000v16q0 6-6 6H6q-6 0-6-6Z"/><path fill="none" stroke="#33413c" stroke-width="2.4" d="M50 0v34M60 0v16M70 0v16M80 0v16M90 0v16M100 0v25M110 0v16M120 0v16M130 0v16M140 0v16M150 0v34M160 0v16M170 0v16M180 0v16M190 0v16M200 0v25M210 0v16M220 0v16M230 0v16M240 0v16M250 0v34M260 0v16M270 0v16M280 0v16M290 0v16M300 0v25M310 0v16M320 0v16M330 0v16M340 0v16M350 0v34M360 0v16M370 0v16M380 0v16M390 0v16M400 0v25M410 0v16M420 0v16M430 0v16M440 0v16M450 0v34M460 0v16M470 0v16M480 0v16M490 0v16M500 0v25M510 0v16M520 0v16M530 0v16M540 0v16M550 0v34M560 0v16M570 0v16M580 0v16M590 0v16M600 0v25M610 0v16M620 0v16M630 0v16M640 0v16M650 0v34M660 0v16M670 0v16M680 0v16M690 0v16M700 0v25M710 0v16M720 0v16M730 0v16M740 0v16M750 0v34M760 0v16M770 0v16M780 0v16M790 0v16M800 0v25M810 0v16M820 0v16M830 0v16M840 0v16M850 0v34M860 0v16M870 0v16M880 0v16M890 0v16M900 0v25M910 0v16M920 0v16M930 0v16M940 0v16M950 0v34"/><g fill="#33413c" font-size="27" text-anchor="middle"><text x="50" y="64">0</text><text x="150" y="64">1</text><text x="250" y="64">2</text><text x="350" y="64">3</text><text x="450" y="64">4</text><text x="550" y="64">5</text><text x="650" y="64">6</text><text x="750" y="64">7</text><text x="850" y="64">8</text><text x="950" y="64">9</text></g><circle cx="972" cy="55" r="11" fill="#1f6249"/></svg><svg class="attrezzo matita" viewBox="0 0 482 42" aria-hidden="true"><path fill="#e9c08e" d="M0 21 62 0h9v42h-9Z"/><path fill="#26302b" d="M0 21 20 14.2q3 7 0 13.6Z"/><clipPath id="corpo2"><path d="M62 0H430V42H62q8-7 0-14 8-7 0-14 8-7 0-14Z"/></clipPath><g clip-path="url(#corpo2)"><g class="facce"><path fill="#ffd06b" d="M54 0H430v14H54ZM54 42H430v14H54ZM54 84H430v14H54ZM54 126H430v14H54ZM54 168H430v14H54ZM54 210H430v14H54ZM54 252H430v14H54ZM54 294H430v14H54ZM54 336H430v14H54ZM54 378H430v14H54ZM54 420H430v14H54ZM54 462H430v14H54ZM54 504H430v14H54ZM54 546H430v14H54Z"/><path fill="#f4b63a" d="M54 14H430v14H54ZM54 56H430v14H54ZM54 98H430v14H54ZM54 140H430v14H54ZM54 182H430v14H54ZM54 224H430v14H54ZM54 266H430v14H54ZM54 308H430v14H54ZM54 350H430v14H54ZM54 392H430v14H54ZM54 434H430v14H54ZM54 476H430v14H54ZM54 518H430v14H54ZM54 560H430v14H54Z"/><path fill="#e59a1f" d="M54 28H430v14H54ZM54 70H430v14H54ZM54 112H430v14H54ZM54 154H430v14H54ZM54 196H430v14H54ZM54 238H430v14H54ZM54 280H430v14H54ZM54 322H430v14H54ZM54 364H430v14H54ZM54 406H430v14H54ZM54 448H430v14H54ZM54 490H430v14H54ZM54 532H430v14H54ZM54 574H430v14H54Z"/></g></g><path fill="#b9c4c8" d="M430 0h30v42h-30Z"/><path stroke="#87959b" stroke-width="3" d="M437 0v42M445 0v42M453 0v42"/><path fill="#e58a86" d="M460 1h20q12 0 12 12v16q0 12-12 12h-20Z"/></svg></div>
-  <a href="img/libro-it.webp?v=788bedbd"><img src="img/libro-it.webp?v=788bedbd" srcset="img/libro-it-100.webp?v=788bedbd 1x, img/libro-it-125.webp?v=788bedbd 1.25x, img/libro-it-150.webp?v=788bedbd 1.5x, img/libro-it.webp?v=788bedbd 2x" width="880" height="720" loading="lazy" alt="Un Libro sull’autenticazione: la descrizione e i capitoli con le loro pagine"></a>
- </article>
- <article class="ampio fianco" style="--f:13/25;--giu:4cm;--gf:1.6deg;--mf:.9cm">
-  <div><h3>Manuale</h3><p>La documentazione del progetto, scritta un pezzo alla volta mentre lavori.</p></div>
-  <a href="img/manuale-it.webp?v=788bedbd"><img src="img/manuale-it.webp?v=788bedbd" srcset="img/manuale-it-100.webp?v=788bedbd 1x, img/manuale-it-125.webp?v=788bedbd 1.25x, img/manuale-it-150.webp?v=788bedbd 1.5x, img/manuale-it.webp?v=788bedbd 2x" width="792" height="868" loading="lazy" alt="Il Manuale di un progetto: proprietà, link, documenti e una prima area con il suo Topic"></a>
- </article>
- <article class="ampio dx" style="--f:2/13;--o:3cm;--gf:-1.1deg;--ms:.3cm">
-  <div data-scena="attacca"><h3>Documenti</h3><p>Tutti gli allegati in una pagina sola.</p><svg class="attrezzo graffetta" viewBox="8 -4 50 108" aria-hidden="true"><path transform="translate(0 0) rotate(0)" fill="none" stroke="#ff6a3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M22 22V74a11 11 0 0 0 22 0V16a16 16 0 0 0-32 0V80a21 21 0 0 0 42 0V26"/></svg></div>
-  <a href="img/documenti-it.webp?v=788bedbd"><img src="img/documenti-it.webp?v=788bedbd" srcset="img/documenti-it-100.webp?v=788bedbd 1x, img/documenti-it-125.webp?v=788bedbd 1.25x, img/documenti-it-150.webp?v=788bedbd 1.5x, img/documenti-it.webp?v=788bedbd 2x" width="880" height="716" loading="lazy" alt="La pagina Documenti: i file divisi per progetto, ognuno con il Topic, l’Item o la nota a cui è collegato"></a>
- </article>
-</section>
-
-<section class="largo dati">
- <h2>I tuoi dati</h2>
- <dl>
-  <div><dt>Sul tuo PC</dt><dd>I tuoi dati in locale. Niente account, niente cloud. Completamente offline: l’app si connette a internet solo per le nuove versioni.</dd></div>
-  <div><dt>Con una password</dt><dd>Se vuoi proteggere i tuoi dati, puoi cifrare l’archivio.</dd></div>
-  <div><dt>Non perdere neanche un byte</dt><dd>Il backup può essere periodico o live, in qualsiasi cartella, anche quella del tuo drive.</dd></div>
- </dl>
- <p class="fine"><a data-download href="https://github.com/federicomosca/twice/releases/latest">Scarica Twice</a><button type="button" data-manda data-fatto="Link copiato" hidden>Condividi il link</button></p>
-</section>
-
-<section class="largo dati sicurezza">
- <h2>Sicurezza</h2>
- <dl>
-  <div><dt>Come vengono cifrati</dt><dd>Con una password, l’archivio, gli allegati e i backup sono cifrati con AES a 256 bit. La password non viene mai salvata: senza, i dati non si recuperano.</dd></div>
-  <div><dt>Il codice</dt><dd>È pubblico. È stato revisionato e ottimizzato, cercando le vulnerabilità.</dd></div>
- </dl>
-</section>
+  <section class="domanda">
+    <h1>Hai un metodo.<br>È lo strumento che ti manca.</h1>
+    <p class="azione" id="scarica">
+      <a class="btn" href="https://github.com/federicomosca/twice/releases/latest">Scarica per Windows</a>
+      <span>Funziona offline. I dati restano sul tuo PC.</span>
+    </p>
+  </section>
+  <figure class="prova">
+    <img src="img/oggi-it.webp?v=f50a3b99" width="2880" height="1800" alt="La pagina Oggi di Twice">
+  </figure>
 </main>
-
-<footer><small>Twice è di Federico Mosca, con licenza MIT. <a href="https://github.com/federicomosca/twice">Codice</a>, <a href="https://github.com/federicomosca/twice/releases">versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">code signing policy</a>. Questo sito non usa cookie né statistiche. È ospitato su GitHub e gli chiede qual è l’ultima versione di Twice, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>).</small></footer>
-
-<script src="page.js?v=788bedbd"></script>
+<footer>
+  <small>Twice è di Federico Mosca, con licenza MIT. <a href="https://github.com/federicomosca/twice">Codice</a>, <a href="https://github.com/federicomosca/twice/releases">versioni</a>, <a href="https://github.com/federicomosca/twice#code-signing-policy" lang="en">code signing policy</a>. Questo sito non usa cookie né statistiche. È ospitato su GitHub, quindi GitHub riceve il tuo indirizzo IP (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" lang="en">GitHub Privacy Statement</a>).</small>
+</footer>
 </body>
 </html>
