@@ -204,3 +204,69 @@ It stays on your PC. Twice asks for no account, uses no cloud and has no agent i
 Close: Twice is free, for 64-bit Windows.
 
 Footer: Your data stays on your PC. The code is open, on GitHub. This site uses no cookies and no analytics.
+
+## Sito online prima di questa pubblicazione
+
+### Italiano
+
+Frase: Uno strumento personale per i tuoi progetti IT.
+
+**Riprendi.** Tutte le attività ancora aperte, progetto per progetto.
+
+**La console.** Nove bottoni, le funzionalità principali a portata di click.
+
+**Topic.** Un problema da risolvere o un nuovo sviluppo. Tutte le informazioni più importanti in primo piano.
+
+**Item.** Gli step da compiere per la risoluzione di un Topic.
+
+**Calendario.** Attività e appuntamenti, mese per mese. Le scadenze sempre bene in vista.
+
+**Tempo.** Tieni traccia del tempo impiegato per ogni lavoro.
+
+**Rilasci.** Segui gli sviluppi attraverso tutte le fasi e niente resta indietro.
+
+**SAL.** Lo stato di avanzamento di ogni progetto. Pronto per la prossima riunione.
+
+**Note.** Apri la pagina e inizi a scrivere.
+
+**Libri.** Quello che impari mentre lavori è prezioso. Annota come hai risolto un problema e la prossima volta sai dove trovare la soluzione.
+
+**Manuale.** La documentazione del progetto, scritta un pezzo alla volta mentre lavori.
+
+**Documenti.** Tutti gli allegati in una pagina sola.
+
+**I tuoi dati.** Sul tuo PC: I tuoi dati in locale. Niente account, niente cloud. Completamente offline: l’app si connette a internet solo per le nuove versioni. Con una password: Se vuoi proteggere i tuoi dati, puoi cifrare l’archivio. Non perdere neanche un byte: Il backup può essere periodico o live, in qualsiasi cartella, anche quella del tuo drive.
+
+**Sicurezza.** Come vengono cifrati: Con una password, l’archivio, gli allegati e i backup sono cifrati con AES a 256 bit. La password non viene mai salvata: senza, i dati non si recuperano. Il codice: È pubblico. È stato revisionato e ottimizzato, cercando le vulnerabilità.
+
+### English
+
+Line: A personal tool for your IT projects.
+
+**Pickup.** All the tasks still open, project by project.
+
+**The console.** Nine buttons, the main features one click away.
+
+**Topics.** A problem to solve or something new to develop. All the most important information up front.
+
+**Items.** The steps to take to resolve a Topic.
+
+**Calendar.** Tasks and appointments, month by month. Deadlines always in plain sight.
+
+**Time.** Keep track of the time spent on each job.
+
+**Pipeline.** Follow your developments through every stage and nothing is left behind.
+
+**Progress.** The progress of each project. Ready for the next meeting.
+
+**Notes.** Open the page and start writing.
+
+**Books.** What you learn while you work is valuable. Write down how you solved a problem and next time you know where to find the solution.
+
+**Knowledge.** The documentation of the project, written a piece at a time while you work.
+
+**Documents.** All the attachments on a single page.
+
+**Your data.** On your PC: Your data, local. No account, no cloud. Completely offline: the app connects to the internet only for new versions. With a password: If you want to protect your data, you can encrypt the archive. Don’t lose a single byte: The backup can be scheduled or live, in any folder, even the one of your cloud drive.
+
+**Security.** How they are encrypted: With a password, the archive, the attachments and the backups are encrypted with 256-bit AES. The password is never saved: without it, the data can’t be recovered. The code: It is public. It has been reviewed and optimized, looking for vulnerabilities.
